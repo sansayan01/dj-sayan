@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg2" width="32" height="32" version="1.1" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+	<path id="path1" d="m0 10h10.4719c0.8809 0 1.39326 0.75955 1.39326 1.66293v10.2921h-2.92135v-8.94382h-1.70786v8.94382h-2.65169v-8.94382h-1.66292v8.94382h-2.92135z" stroke-width=".0449438" aria-label="M" text-data="M"/>
+	<rect id="rect1" x="13.3034" y="10" width="2.92135" height="11.9551" stroke-width=".0449438" aria-label="I" text-data="I"/>
+	<path id="path2" d="m17.618 10h8.67416c0.8809 0 1.39326 0.75955 1.39326 1.66293v8.80898c0 1.11911-0.46742 1.48315-1.48315 1.48315h-8.58427v-7.59551h2.9663v4.67416h4.17977v-6.33708h-7.14607z" stroke-width=".0449438" aria-label="D" text-data="D"/>
+	<rect id="rect2" x="29.0337" y="10" width="2.96629" height="11.9551" stroke-width=".0449438" aria-label="I" text-data="I"/>
+</svg>

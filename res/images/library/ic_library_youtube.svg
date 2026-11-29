@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ic_library_youtube" width="32" height="32" version="1.1" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ytGrad" x1="16" x2="16" y1="4" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" offset="0"/><stop stop-color="#de5800" offset="1"/></linearGradient></defs><rect x="3" y="7" width="26" height="18" rx="5" ry="5" fill="url(#ytGrad)"/><polygon points="13 11 13 21 22 16" fill="#fff"/></svg>

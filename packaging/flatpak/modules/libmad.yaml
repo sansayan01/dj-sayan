@@ -1,0 +1,20 @@
+name: libmad
+buildsystem: cmake-ninja
+config-opts:
+  - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+  - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+sources:
+  - type: archive
+    url: https://downloads.sourceforge.net/project/mad/libmad/0.15.1b/libmad-0.15.1b.tar.gz
+    sha256: bbfac3ed6bfbc2823d3775ebb931087371e142bb0e9bb1bee51a76a6e0078690
+    x-checker-data:
+      type: json
+      url: https://codeberg.org/api/v1/repos/tenacityteam/libmad/releases/latest
+      version-query: .tag_name
+      url-query: .tarball_url
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+post-install:
+  - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/libmad COPYING COPYRIGHT
