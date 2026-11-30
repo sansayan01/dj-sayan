@@ -512,7 +512,7 @@ Item {
             height: root.compact ? 26 : 34
             spacing: root.width < 760 ? 3 : 6
 
-            Skin.SugarLogo {
+            Skin.SayanLogo {
                 anchors.verticalCenter: parent.verticalCenter
                 showWordmark: root.width >= 1000
                 size: root.compact ? 24 : 30

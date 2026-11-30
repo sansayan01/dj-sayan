@@ -94,7 +94,7 @@ CmdlineArgs::CmdlineArgs()
                   QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)
                           .append("/Library/Application Support/Mixxx"))
 #elif defined(Q_OS_ANDROID)
-          // DJ Sugar: on Android place settings (including logs) under the
+          // DJ Sayan: on Android place settings (including logs) under the
           // app's user-visible "documents" folder:
           //
           //     /data/data/org.mixxx.Mixxx/files/documents/Mixxx

@@ -8,7 +8,7 @@ from the zip, Python inflates and compiles every yt-dlp module on every run
 an ARM server, more on a phone. The __main__.py below therefore unpacks the
 packages next to the blob once, so later runs import files with cached .pyc.
 
-Auto-update: run with `--djsugar-update` (YouTubeService does this in the
+Auto-update: run with `--djsayan-update` (YouTubeService does this in the
 background at most once a day) it fetches the newest yt-dlp and yt-dlp-ejs
 wheels from PyPI into `<blob dir>/updates/`. Normal runs prefer that copy and
 fall back to the bundled one if it fails to import.
@@ -87,7 +87,7 @@ def _update(blob):
         ctx = ssl.create_default_context()
 
     def get(url):
-        req = urllib.request.Request(url, headers={"User-Agent": "djsugar"})
+        req = urllib.request.Request(url, headers={"User-Agent": "djsayan"})
         with urllib.request.urlopen(req, timeout=30, context=ctx) as r:
             return r.read()
 
@@ -102,7 +102,7 @@ def _update(blob):
     updates = _updates_dir(blob)
     target = os.path.join(updates, name)
     if _updated(blob) == target:
-        print("djsugar-update: up to date", name)
+        print("djsayan-update: up to date", name)
         return 0
     import hashlib as _hashlib
 
@@ -130,7 +130,7 @@ def _update(blob):
         if old not in (name, "current"):
             p = os.path.join(updates, old)
             shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
-    print("djsugar-update: installed", name)
+    print("djsayan-update: installed", name)
     return 0
 
 
@@ -139,7 +139,7 @@ def _main():
     bundled = _unpacked(blob) if zipfile.is_zipfile(blob) else None
     if bundled:
         sys.path.insert(0, bundled)
-    if "--djsugar-update" in sys.argv:
+    if "--djsayan-update" in sys.argv:
         sys.exit(_update(blob))
     update = _updated(blob)
     if update:

@@ -516,7 +516,7 @@ Item {
         anchors.topMargin: 3
         visible: !root.streaming
 
-        // The sources, as the column of a player's browser — Sugar Night gradient rail
+        // The sources, as the column of a player's browser — Sayan Night gradient rail
         Rectangle {
             id: sectionColumn
 

@@ -1,6 +1,6 @@
 name: deep analysis
 
-# Whole-codebase bug hunt (Mixxx + djsugar): clang static analyzer and the
+# Whole-codebase bug hunt (Mixxx + djsayan): clang static analyzer and the
 # bugprone/performance/concurrency clang-tidy checks, spread over 8 runners.
 # Report only, never fails the build. Run by hand or by pushing analysis/*.
 on:

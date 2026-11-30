@@ -4,7 +4,7 @@
 
 # Mixxx community mappings
 
-Controller mappings for Mixxx that are not included with DJ Sugar yet, collected so that users can download the one for their controller.
+Controller mappings for Mixxx that are not included with DJ Sayan yet, collected so that users can download the one for their controller.
 
 ## How to install one
 
@@ -16,9 +16,9 @@ Controller mappings for Mixxx that are not included with DJ Sugar yet, collected
 
 This collection contains three folders:
 
-- **`github-pull-requests/` (40 mappings):** Proposed to the Mixxx project by their authors (GitHub pull requests) and **not merged into Mixxx yet**. They may be incomplete, need a recent Mixxx version, or change before being merged. **Not tested with DJ Sugar.**
-- **`github-repos/` (15 mappings):** Community mappings published in authors' own GitHub repositories under redistributable licenses. Keep each folder's `SOURCE.txt` and `LICENSE` (for `Pioneer DDJ-FLX6` and `Pioneer DDJ-RB`, upstream license headers are documented in `SOURCE.txt`). **Not tested with DJ Sugar.**
-- **`generated-mappings/` (13 mappings):** Mixxx 2.5/2.6+ mappings generated from official manufacturer MIDI implementation PDFs / verified USB protocol captures (plus `Pioneer XDJ-RX3`, adapted from `openwave-studio/opendj` for Mixxx 2.6+). **IMPORTANT: None of these generated mappings have been tested on physical DJ hardware or DJ Sugar yet** — treat them as experimental and verify controls carefully with real hardware before live use.
+- **`github-pull-requests/` (40 mappings):** Proposed to the Mixxx project by their authors (GitHub pull requests) and **not merged into Mixxx yet**. They may be incomplete, need a recent Mixxx version, or change before being merged. **Not tested with DJ Sayan.**
+- **`github-repos/` (15 mappings):** Community mappings published in authors' own GitHub repositories under redistributable licenses. Keep each folder's `SOURCE.txt` and `LICENSE` (for `Pioneer DDJ-FLX6` and `Pioneer DDJ-RB`, upstream license headers are documented in `SOURCE.txt`). **Not tested with DJ Sayan.**
+- **`generated-mappings/` (13 mappings):** Mixxx 2.5/2.6+ mappings generated from official manufacturer MIDI implementation PDFs / verified USB protocol captures (plus `Pioneer XDJ-RX3`, adapted from `openwave-studio/opendj` for Mixxx 2.6+). **IMPORTANT: None of these generated mappings have been tested on physical DJ hardware or DJ Sayan yet** — treat them as experimental and verify controls carefully with real hardware before live use.
 
 Each folder includes a `SOURCE.txt` with the author, source URL, and license details.
 

@@ -22,6 +22,31 @@ Popup {
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
     dim: true
 
+    // Loading any track closes the drawer at once, giving the full screen
+    // back to the decks (both Load buttons below may target either deck).
+    // Hidden: it must not take a row in the header layout.
+    Repeater {
+        visible: false
+        model: ["[Channel1]", "[Channel2]"]
+
+        Item {
+            id: deckWatcher
+
+            required property string modelData
+            readonly property var player: Mixxx.PlayerManager.getPlayer(modelData)
+
+            Connections {
+                target: deckWatcher.player
+
+                function onTrackChanged() {
+                    if (root.opened && deckWatcher.player?.currentTrack) {
+                        Qt.callLater(root.close);
+                    }
+                }
+            }
+        }
+    }
+
     background: Rectangle {
         color: "#12151c"
         border.color: root.deckColor
@@ -59,14 +84,14 @@ Popup {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                spacing: 10
+                anchors.leftMargin: root.width < 500 ? 6 : 12
+                anchors.rightMargin: root.width < 500 ? 6 : 12
+                spacing: root.width < 500 ? 4 : 10
 
                 // Deck target pill
                 Rectangle {
                     Layout.preferredHeight: 32
-                    Layout.preferredWidth: 80
+                    Layout.preferredWidth: root.width < 500 ? 58 : 80
                     radius: 4
                     color: root.deckBgColor
                     border.color: root.deckColor
@@ -83,6 +108,7 @@ Popup {
                 }
 
                 Text {
+                    visible: root.width >= 500
                     text: qsTr("Load track into %1").arg(root.deckName)
                     color: "#ffffff"
                     font.bold: true
@@ -92,12 +118,14 @@ Popup {
                 // Switch deck button
                 Skin.Button {
                     Layout.preferredHeight: 30
-                    Layout.preferredWidth: 130
+                    Layout.preferredWidth: root.width < 500 ? 66 : 130
                     activeColor: root.isDeck1 ? "#ff6d00" : "#00b0ff"
                     normalColor: root.isDeck1 ? "#ffb74d" : "#80d8ff"
                     font.bold: true
-                    font.pixelSize: 10
-                    text: root.isDeck1 ? qsTr("GO TO DECK 2") : qsTr("GO TO DECK 1")
+                    font.pixelSize: root.width < 500 ? 8 : 10
+                    text: root.width < 500
+                        ? (root.isDeck1 ? qsTr("DECK 2") : qsTr("DECK 1"))
+                        : (root.isDeck1 ? qsTr("GO TO DECK 2") : qsTr("GO TO DECK 1"))
                     onClicked: {
                         root.targetDeck = root.isDeck1 ? "[Channel2]" : "[Channel1]";
                     }
@@ -108,7 +136,7 @@ Popup {
                 // Source Tabs
                 Skin.Button {
                     Layout.preferredHeight: 30
-                    Layout.preferredWidth: 110
+                    Layout.preferredWidth: root.width < 500 ? 72 : 110
                     activeColor: "#00e5ff"
                     normalColor: root.activeTab === 0 ? "#00e5ff" : "#90a4ae"
                     font.bold: true
@@ -119,7 +147,7 @@ Popup {
 
                 Skin.Button {
                     Layout.preferredHeight: 30
-                    Layout.preferredWidth: 120
+                    Layout.preferredWidth: root.width < 500 ? 84 : 120
                     activeColor: "#00ffff"
                     normalColor: root.activeTab === 1 ? "#00ffff" : "#80deea"
                     font.bold: true
@@ -131,12 +159,12 @@ Popup {
                 // Close Button
                 Skin.Button {
                     Layout.preferredHeight: 30
-                    Layout.preferredWidth: 72
+                    Layout.preferredWidth: root.width < 500 ? 42 : 72
                     activeColor: "#ff5252"
                     normalColor: "#ffffff"
                     font.bold: true
-                    font.pixelSize: 10
-                    text: qsTr("CLOSE")
+                    font.pixelSize: root.width < 500 ? 8 : 10
+                    text: root.width < 500 ? qsTr("X") : qsTr("CLOSE")
                     onClicked: root.close()
                 }
             }

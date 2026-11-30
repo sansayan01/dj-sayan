@@ -3,7 +3,7 @@ name = "spotify-bridge"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-2.0-or-later"
-description = "Downloads Spotify tracks (librespot) for the DJ Sugar decks"
+description = "Downloads Spotify tracks (librespot) for the DJ Sayan decks"
 publish = false
 
 [lib]
@@ -37,7 +37,7 @@ codegen-units = 1
 panic = "unwind"
 strip = "debuginfo"
 
-# librespot-core 0.8.0 with changes marked "DJ Sugar": Android reports as
+# librespot-core 0.8.0 with changes marked "DJ Sayan": Android reports as
 # Linux (src/config.rs), audio key refusal codes (src/audio_key.rs), no exit
 # of the app for non-Premium accounts (src/session.rs)
 [patch.crates-io]

@@ -10,294 +10,201 @@ Item {
     required property var groups
     property bool show4decks: false
 
-    implicitHeight: content.height + crossfader.height
-    implicitWidth: 190
+    implicitHeight: 132
+    implicitWidth: 320
     height: implicitHeight
-    width: implicitWidth
 
-    Skin.SectionBackground {
+    Rectangle {
         anchors.fill: parent
+        color: "#11141b"
+        border.color: "#252b36"
+        border.width: 1
     }
-    Column {
-        anchors.fill: parent
 
-        Item {
-            id: content
+    RowLayout {
+        id: channels
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: crossfader.top
+        anchors.leftMargin: 8
+        anchors.rightMargin: 8
+        anchors.topMargin: 5
+        anchors.bottomMargin: 2
+        spacing: 8
 
-            height: (root.show4decks ? eqDeck1.height * 2 : eqDeck1.height) + 10
-            width: root.implicitWidth
+        ChannelStrip {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            accent: Theme.libraryDeck1Background
+            group: root.groups[0]
+            label: "1"
+        }
 
-            Skin.SectionBackground {
-                anchors.fill: parent
+        Rectangle {
+            Layout.fillHeight: true
+            Layout.preferredWidth: 1
+            color: "#303744"
+        }
+
+        ChannelStrip {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            accent: Theme.libraryDeck2Background
+            group: root.groups[1]
+            label: "2"
+        }
+    }
+
+    Item {
+        id: crossfader
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 39
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            height: 1
+            color: "#252b36"
+        }
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 9
+            anchors.rightMargin: 9
+            spacing: 5
+
+            AssignmentButtons {
+                Layout.preferredWidth: 19
+                count: root.show4decks ? 4 : 2
+                side: "left"
             }
-            Item {
-                anchors.fill: parent
-                anchors.margins: 5
 
-                states: [
-                    State {
-                        name: "2decks"
-                        when: root.show4decks
+            Skin.ControlFader {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 34
+                bar.color: Theme.crossfaderBarColor
+                bar.start: 0.5
+                bg: Theme.imgCrossfaderBackground
+                fg: Theme.imgCrossfaderHandle
+                group: "[Master]"
+                key: "crossfader"
+                orientation: Qt.Horizontal
 
-                        AnchorChanges {
-                            target: eqDeck1
-
-                            anchors {
-                                left: eqDeck3.right
-                                top: parent.top
-                            }
-                        }
-                        AnchorChanges {
-                            target: mixerDeck1
-
-                            anchors {
-                                left: mixerDeck3.right
-                                top: eqDeck1.bottom
-                            }
-                        }
-                        AnchorChanges {
-                            target: mixerDeck2
-
-                            anchors {
-                                right: mixerDeck4.left
-                                top: eqDeck2.bottom
-                            }
-                        }
-                        AnchorChanges {
-                            target: eqDeck2
-
-                            anchors {
-                                right: eqDeck4.left
-                                top: parent.top
-                            }
-                        }
-                    }
-                ]
-
-                Skin.EqColumn {
-                    id: eqDeck3
-
-                    group: root.groups[2]
-                    visible: root.show4decks
-                    width: 42
-
-                    anchors {
-                        left: parent.left
-                        rightMargin: 4
-                        top: parent.top
-                    }
+                handleImage {
+                    height: 30
                 }
-                Skin.EqColumn {
-                    id: eqDeck1
+            }
 
-                    group: root.groups[0]
-                    width: 42
+            AssignmentButtons {
+                Layout.preferredWidth: 19
+                count: root.show4decks ? 4 : 2
+                side: "right"
+            }
+        }
+    }
 
-                    anchors {
-                        left: parent.left
-                        leftMargin: root.show4decks ? 4 : 0
-                        rightMargin: 4
-                        top: parent.top
-                    }
-                }
-                Skin.MixerColumn {
-                    id: mixerDeck3
+    component ChannelStrip: RowLayout {
+        id: strip
 
-                    group: root.groups[2]
-                    height: eqDeck2.height
-                    visible: root.show4decks
-                    width: 42
+        required property color accent
+        required property string group
+        required property string label
+        spacing: 5
 
-                    anchors {
-                        left: parent.left
-                        rightMargin: 4
-                        top: eqDeck3.bottom
-                    }
-                }
-                Skin.MixerColumn {
-                    id: mixerDeck1
+        Rectangle {
+            Layout.fillHeight: true
+            Layout.preferredWidth: 28
+            color: "#171b23"
+            radius: 5
+            border.color: "#303744"
 
-                    group: root.groups[0]
-                    height: eqDeck1.height
-                    width: 42
+            Text {
+                anchors.top: parent.top
+                anchors.topMargin: 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: strip.accent
+                font.bold: true
+                font.pixelSize: 9
+                text: strip.label
+            }
 
-                    anchors {
-                        left: eqDeck1.right
-                        leftMargin: 4
-                        rightMargin: 2
-                        top: parent.top
-                    }
-                }
-                Skin.MixerColumn {
-                    id: mixerDeck2
+            Skin.ControlFader {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.topMargin: 12
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 2
+                width: 23
+                bar.color: strip.accent
+                bg: Theme.imgVolumeSliderBackground
+                group: strip.group
+                key: "volume"
+                orientation: Qt.Vertical
 
-                    group: root.groups[1]
-                    height: eqDeck2.height
-                    width: 42
-
-                    anchors {
-                        leftMargin: 2
-                        right: eqDeck2.left
-                        rightMargin: 4
-                        top: parent.top
-                    }
-                }
-                Skin.MixerColumn {
-                    id: mixerDeck4
-
-                    group: root.groups[3]
-                    height: eqDeck2.height
-                    visible: root.show4decks
-                    width: 42
-
-                    anchors {
-                        leftMargin: 4
-                        right: parent.right
-                        top: eqDeck4.bottom
-                    }
-                }
-                Skin.EqColumn {
-                    id: eqDeck2
-
-                    group: root.groups[1]
-                    width: 42
-
-                    anchors {
-                        right: parent.right
-                        // leftMargin: 4
-                        rightMargin: root.show4decks ? 4 : 0
-                        top: parent.top
-                    }
-                }
-                Skin.EqColumn {
-                    id: eqDeck4
-
-                    group: root.groups[3]
-                    visible: root.show4decks
-                    width: 42
-
-                    anchors {
-                        leftMargin: 4
-                        right: parent.right
-                        top: parent.top
-                    }
+                handleImage {
+                    width: 21
                 }
             }
         }
-        Item {
-            id: crossfader
 
-            height: 40
-            width: root.implicitWidth
+        Repeater {
+            model: [
+                { label: "H", key: "parameter3", status: "button_parameter3" },
+                { label: "M", key: "parameter2", status: "button_parameter2" },
+                { label: "L", key: "parameter1", status: "button_parameter1" }
+            ]
 
-            Skin.SectionBackground {
-                anchors.fill: parent
+            ColumnLayout {
+                required property var modelData
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+                spacing: 0
+
+                Skin.EqKnob {
+                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                    knob.color: strip.accent
+                    knob.group: "[EqualizerRack1_" + strip.group + "_Effect1]"
+                    knob.key: modelData.key
+                    statusKey: modelData.status
+                    width: Math.min(38, parent.width)
+                    height: Math.min(38, parent.width)
+                }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    color: "#9aa4b3"
+                    font.bold: true
+                    font.pixelSize: 8
+                    text: modelData.label
+                }
             }
-            Item {
-                anchors.fill: parent
-                anchors.margins: 3
+        }
+    }
 
-                Skin.SectionBackground {
-                    anchors.fill: parent
-                }
-                GridLayout {
-                    id: leftDeckAssignment
+    component AssignmentButtons: GridLayout {
+        required property int count
+        required property string side
+        columns: count > 2 ? 2 : 1
+        rows: count > 2 ? 2 : count
+        rowSpacing: 0
+        columnSpacing: 0
 
-                    anchors.left: parent.left
-                    columnSpacing: 0
-                    rowSpacing: 0
-                    width: root.show4decks ? 34 : 17
+        Repeater {
+            model: count
 
-                    Repeater {
-                        model: root.show4decks ? 4 : 2
-
-                        Item {
-                            required property int index
-
-                            Layout.column: show4decks ? index % 2 : 0
-                            Layout.row: root.show4decks ? parseInt(index / 2) : index
-                            implicitHeight: 17
-                            implicitWidth: 17
-
-                            Skin.SectionBackground {
-                                anchors.fill: parent
-                            }
-                            Skin.ControlButton {
-                                id: deckButton
-
-                                activeColor: Theme.deckActiveColor
-                                group: `[Channel${index + 1}]`
-                                key: "orientation_left"
-                                text: `${index + 1}`
-                                toggleable: true
-
-                                anchors {
-                                    fill: parent
-                                    margins: 1
-                                }
-                            }
-                        }
-                    }
-                }
-                Skin.ControlFader {
-                    id: crossfaderSlider
-
-                    bar.color: Theme.crossfaderBarColor
-                    bar.start: 0.5
-                    bg: Theme.imgCrossfaderBackground
-                    fg: Theme.imgCrossfaderHandle
-                    group: "[Master]"
-                    key: "crossfader"
-                    orientation: Qt.Horizontal
-
-                    anchors {
-                        left: leftDeckAssignment.right
-                        right: rightDeckAssignment.left
-                        verticalCenter: parent.verticalCenter
-                    }
-                    handleImage {
-                        height: 34
-                    }
-                }
-                GridLayout {
-                    id: rightDeckAssignment
-
-                    anchors.right: parent.right
-                    columnSpacing: 0
-                    rowSpacing: 0
-                    width: root.show4decks ? 34 : 17
-
-                    Repeater {
-                        model: root.show4decks ? 4 : 2
-
-                        Item {
-                            required property int index
-
-                            Layout.column: show4decks ? index % 2 : 0
-                            Layout.row: root.show4decks ? parseInt(index / 2) : index
-                            implicitHeight: 17
-                            implicitWidth: 17
-
-                            Skin.SectionBackground {
-                                anchors.fill: parent
-                            }
-                            Skin.ControlButton {
-                                id: deckButton
-
-                                activeColor: Theme.deckActiveColor
-                                group: `[Channel${index + 1}]`
-                                key: "orientation_right"
-                                text: `${index + 1}`
-                                toggleable: true
-
-                                anchors {
-                                    fill: parent
-                                    margins: 1
-                                }
-                            }
-                        }
-                    }
-                }
+            Skin.ControlButton {
+                required property int index
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                activeColor: Theme.deckActiveColor
+                group: `[Channel${index + 1}]`
+                key: side === "left" ? "orientation_left" : "orientation_right"
+                text: `${index + 1}`
+                toggleable: true
             }
         }
     }

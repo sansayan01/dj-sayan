@@ -1,7 +1,7 @@
 import "Theme"
 import QtQuick
 
-// DJ Sugar logo: donut record + wordmark, drawn at any size from rectangles.
+// DJ Sayan logo: donut record + wordmark, drawn at any size from rectangles.
 Item {
     id: root
 
@@ -33,7 +33,7 @@ Item {
                 color: "#d5944a"
                 radius: 33
             }
-            // Pink sugar glaze
+            // Pink glaze
             Rectangle {
                 anchors.centerIn: parent
                 border.color: "#ff99ca"
@@ -82,7 +82,7 @@ Item {
         }
     }
 
-    // DJ in white, SUGAR in the glaze pink
+    // DJ in white, SAYAN in the glaze pink
     Row {
         id: wordmark
 
@@ -104,7 +104,7 @@ Item {
             font.bold: true
             font.letterSpacing: root.size * 0.08
             font.pixelSize: root.size * 0.5
-            text: "SUGAR"
+            text: "SAYAN"
         }
     }
 }

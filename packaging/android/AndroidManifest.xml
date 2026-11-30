@@ -55,7 +55,7 @@
         android:hardwareAccelerated="true"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="DJ Sugar"
+        android:label="DJ Sayan"
         android:theme="@style/MixxxFullScreenTheme"
         android:requestLegacyExternalStorage="true"
         android:allowBackup="true"
@@ -72,7 +72,7 @@
             android:name="org.mixxx.AccountLoginActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
-        <!-- djsugar://back: the Spotify login page's way back into the app
+        <!-- djsayan://back: the Spotify login page's way back into the app
              (BackToAppActivity) -->
         <activity
             android:name="org.mixxx.BackToAppActivity"
@@ -85,7 +85,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="djsugar" android:host="back" />
+                <data android:scheme="djsayan" android:host="back" />
             </intent-filter>
         </activity>
         <activity

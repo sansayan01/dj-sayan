@@ -22,7 +22,7 @@ import android.widget.FrameLayout;
 import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewFeature;
 
-/// A service's own sign-in page inside DJ Sugar (YouTube, SoundCloud): once
+/// A service's own sign-in page inside DJ Sayan (YouTube, SoundCloud): once
 /// the page lands back on the service with the sign-in cookie set, the
 /// service's cookies go to the app and the page closes. The device's saved
 /// passwords and passkeys (Google Password Manager, Samsung Pass) are

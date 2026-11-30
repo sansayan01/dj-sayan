@@ -7,7 +7,7 @@
 # controller auto-launches the app (USB_DEVICE_ATTACHED intent filter in the
 # manifest points at @xml/usb_device_filter).
 #
-# DJ Sugar keeps hand-written generic entries (class 1/subclass 3 MIDI,
+# DJ Sayan keeps hand-written generic entries (class 1/subclass 3 MIDI,
 # class 3 HID) in the .in template; the generated per-device lines are
 # substituted at @USB_DEVICE_ENTRIES@.
 

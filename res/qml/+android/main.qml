@@ -216,7 +216,7 @@ ApplicationWindow {
 
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Quit DJ Sugar?")
+                text: qsTr("Quit DJ Sayan?")
                 font.bold: true
                 font.pixelSize: 15
                 color: Theme.white
@@ -353,7 +353,7 @@ ApplicationWindow {
                         border.width: 2
                     }
 
-                    // Pink sugar frosting glaze
+                    // Pink frosting glaze
                     Rectangle {
                         anchors.centerIn: parent
                         width: 56
@@ -480,7 +480,7 @@ ApplicationWindow {
                 }
             }
 
-            // Clean DJ SUGAR wordmark
+            // Clean DJ SAYAN wordmark
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 8
@@ -493,7 +493,7 @@ ApplicationWindow {
                     color: "#ffffff"
                 }
                 Text {
-                    text: "SUGAR"
+                    text: "SAYAN"
                     font.pixelSize: 24
                     font.bold: true
                     font.letterSpacing: 3

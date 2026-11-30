@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow
-# Publishes DJ Sugar builds to GitHub Releases.
+# Publishes DJ Sayan builds to GitHub Releases.
 #
 #   - Push to main: pre-release v2.7-alpha-<hash>.
 #   - Version tag (vX.Y.Z) or manual run: versioned release.
@@ -105,7 +105,7 @@ jobs:
           echo "version=${DISPLAY}"      >> "$GITHUB_OUTPUT"
           echo "tag_name=${TAG}"         >> "$GITHUB_OUTPUT"
           echo "is_prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
-          echo "release_name=DJ Sugar ${DISPLAY}" >> "$GITHUB_OUTPUT"
+          echo "release_name=DJ Sayan ${DISPLAY}" >> "$GITHUB_OUTPUT"
 
           echo "Version : ${DISPLAY}"
           echo "Tag     : ${TAG}"

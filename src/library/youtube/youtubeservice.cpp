@@ -93,7 +93,7 @@ const QString kDefaultRegion = QStringLiteral("GR");
 // Set to empty string to disable remote updates.
 const QString kRemoteConfigUrl =
         QStringLiteral(
-                "https://raw.githubusercontent.com/winnerspiros/djsugar/main/"
+                "https://raw.githubusercontent.com/sansayan01/dj-sayan/main/"
                 "res/youtube/inner_tube_clients.json");
 // How often to re-fetch the remote config (24 hours).
 constexpr int kRemoteConfigRefreshMs = 24 * 60 * 60 * 1000;
@@ -890,7 +890,7 @@ void YouTubeService::fetchRemoteClientConfig() {
     QNetworkRequest req{QUrl(kRemoteConfigUrl)};
     req.setTransferTimeout(kRemoteConfigTimeoutMs);
     req.setHeader(QNetworkRequest::UserAgentHeader,
-            QStringLiteral("Mixxx-DJ-Sugar/2.7"));
+            QStringLiteral("Mixxx-DJ-Sayan/2.7"));
     QNetworkReply* reply = m_pNam->get(req);
     connect(reply, &QNetworkReply::finished, this, [reply, this]() {
         onRemoteConfigReply(reply);
@@ -3570,7 +3570,7 @@ void YouTubeService::prewarmAndroidBundled() {
                 QJniObject::fromString(QStringLiteral("https://example.invalid/")).object());
         request.callMethod<QJniObject>("addOption",
                 "(Ljava/lang/String;)Lcom/yausername/youtubedl_android/YoutubeDLRequest;",
-                QJniObject::fromString(QStringLiteral("--djsugar-update")).object());
+                QJniObject::fromString(QStringLiteral("--djsayan-update")).object());
         QJniObject response = ytdl.callObjectMethod("execute",
                 "(Lcom/yausername/youtubedl_android/YoutubeDLRequest;)"
                 "Lcom/yausername/youtubedl_android/YoutubeDLResponse;",

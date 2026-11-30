@@ -1,4 +1,4 @@
-//! Spotify for the DJ Sugar decks, on librespot (Spotify's own client
+//! Spotify for the DJ Sayan decks, on librespot (Spotify's own client
 //! protocol, no developer app or client id to register):
 //! - login on Spotify's web login page (Wi-Fi or mobile data)
 //! - the account is kept as reusable credentials in the cache directory
@@ -232,15 +232,15 @@ fn form_encode(pairs: &[(&str, &str)]) -> String {
         .join("&")
 }
 
-/// Opens DJ Sugar again (BackToAppActivity)
-const BACK_TO_APP: &str = "djsugar://back";
+/// Opens DJ Sayan again (BackToAppActivity)
+const BACK_TO_APP: &str = "djsayan://back";
 
 fn html_page(title: &str, text: &str) -> String {
     format!(
         "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width\">\
          </head><body style=\"font-family:sans-serif;text-align:center;margin-top:30vh;\
          background:#121212;color:#fff\"><h2>{title}</h2><p>{text}</p>\
-         <p><a href=\"{BACK_TO_APP}\" style=\"color:#1ed760;font-size:1.2em\">Back to DJ Sugar</a></p>\
+         <p><a href=\"{BACK_TO_APP}\" style=\"color:#1ed760;font-size:1.2em\">Back to DJ Sayan</a></p>\
          <script>location.href=\"{BACK_TO_APP}\";</script></body></html>"
     )
 }
@@ -323,9 +323,9 @@ async fn wait_for_code(
         // but the login keeps waiting for its own
         let result = answer(query, state);
         let body = if matches!(result, Some(Ok(_))) {
-            html_page("Logged in to Spotify", "Go back to DJ Sugar.")
+            html_page("Logged in to Spotify", "Go back to DJ Sayan.")
         } else {
-            html_page("Spotify login failed", "Go back to DJ Sugar and try again.")
+            html_page("Spotify login failed", "Go back to DJ Sayan and try again.")
         };
         let _ = stream
             .write_all(

@@ -1,6 +1,6 @@
 #pragma once
 
-// Shared plumbing for DJ Sugar built-in effects: manifest helpers,
+// Shared plumbing for DJ Sayan built-in effects: manifest helpers,
 // beat-division table, state base with beat clock.
 // Conventions: dry+wet output, state cleared on Enabling (ring-out on
 // unassign), per-sample smoothing, no allocations in process, super knob
@@ -43,7 +43,7 @@ inline EffectManifestPointer manifest(const QString& id,
     pManifest->setId(id);
     pManifest->setName(name);
     pManifest->setShortName(shortName);
-    pManifest->setAuthor(QStringLiteral("DJ Sugar"));
+    pManifest->setAuthor(QStringLiteral("DJ Sayan"));
     pManifest->setVersion(QStringLiteral("3.0"));
     pManifest->setDescription(description);
     pManifest->setEffectRampsFromDry(false);

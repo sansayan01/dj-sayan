@@ -180,23 +180,23 @@ QStringList defaultSamplerKit(const UserSettingsPointer& pConfig) {
     }
     const QStringList kit = {
             // Bank A: drums
-            QStringLiteral("djsugar/01_kick.ogg"),
-            QStringLiteral("djsugar/02_snare.ogg"),
-            QStringLiteral("djsugar/03_clap.ogg"),
-            QStringLiteral("djsugar/04_hat_closed.ogg"),
-            QStringLiteral("djsugar/05_hat_open.ogg"),
-            QStringLiteral("djsugar/06_rim.ogg"),
-            QStringLiteral("djsugar/12_808.ogg"),
-            QStringLiteral("djsugar/08_crash.ogg"),
+            QStringLiteral("djsayan/01_kick.ogg"),
+            QStringLiteral("djsayan/02_snare.ogg"),
+            QStringLiteral("djsayan/03_clap.ogg"),
+            QStringLiteral("djsayan/04_hat_closed.ogg"),
+            QStringLiteral("djsayan/05_hat_open.ogg"),
+            QStringLiteral("djsayan/06_rim.ogg"),
+            QStringLiteral("djsayan/12_808.ogg"),
+            QStringLiteral("djsayan/08_crash.ogg"),
             // Bank B: FX
-            QStringLiteral("djsugar/14_airhorn.ogg"),
-            QStringLiteral("djsugar/09_riser.ogg"),
-            QStringLiteral("djsugar/10_downlifter.ogg"),
-            QStringLiteral("djsugar/11_sub_drop.ogg"),
-            QStringLiteral("djsugar/16_noise_sweep.ogg"),
+            QStringLiteral("djsayan/14_airhorn.ogg"),
+            QStringLiteral("djsayan/09_riser.ogg"),
+            QStringLiteral("djsayan/10_downlifter.ogg"),
+            QStringLiteral("djsayan/11_sub_drop.ogg"),
+            QStringLiteral("djsayan/16_noise_sweep.ogg"),
             QStringLiteral("dj-scratch.opus"),
-            QStringLiteral("djsugar/15_vinyl_stop.ogg"),
-            QStringLiteral("djsugar/17_siren.ogg"),
+            QStringLiteral("djsayan/15_vinyl_stop.ogg"),
+            QStringLiteral("djsayan/17_siren.ogg"),
     };
     QStringList files;
     for (const auto& name : kit) {

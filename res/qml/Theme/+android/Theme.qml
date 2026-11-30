@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick 2.12
 
 QtObject {
-    // ---- DJ Sugar theme, OLED-dark (Sugar Night) ----
+    // ---- DJ Sayan theme, OLED-dark (Sayan Night) ----
     // Deep ink blacks, indigo-tinted surfaces, hot pink (#ff4fa8) accent,
     // electric violet (#7c5cff) active state. Deck 1 = cyan-blue, Deck 2 = orange.
     property color accentColor: "#ff4fa8"          // hot pink — brand accent
@@ -90,7 +90,7 @@ QtObject {
     property color white: "#eeeeee"
     property color yellow: "#ffd54f"               // proper amber for yellow roles
 
-    // ---- Android port: library colors (Sugar Night) ----
+    // ---- Android port: library colors (Sayan Night) ----
     property color libraryScrollHandle: "#333333"
     property color libraryScrollHandleHovered: "#7c5cff"
     property color libraryScrollHandlePressed: "#ff4fa8"

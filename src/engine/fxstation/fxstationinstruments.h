@@ -34,7 +34,7 @@ struct Bank {
 
 /// The sounds of the X-Pad, all loaded in the background. Bank 1 plays the
 /// app's kick/snare/clap/hat; banks 2-4 from storage. An empty Bank 2 plays
-/// the bundled DJ Sugar kit. A custom sound for a pad replaces the default
+/// the bundled DJ Sayan kit. A custom sound for a pad replaces the default
 /// of any bank. Engine reads atomically; replaced banks are kept until quit.
 class Instruments : public QObject {
     Q_OBJECT

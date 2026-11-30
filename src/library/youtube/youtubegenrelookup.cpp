@@ -31,7 +31,7 @@ bool isUselessGenre(const QString& genre) {
 
 QNetworkRequest makeRequest(const QUrl& url) {
     QNetworkRequest request(url);
-    request.setRawHeader("User-Agent", "DJSugar/GenreLookup");
+    request.setRawHeader("User-Agent", "DJSayan/GenreLookup");
     request.setTransferTimeout(kTimeoutMs);
     return request;
 }

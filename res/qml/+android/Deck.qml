@@ -62,78 +62,37 @@ Item {
     Drag.supportedActions: Qt.CopyAction
 
     Component.onCompleted: {
+        // Mobile-first deck: info bar, deck tools, a large jog wheel beside the
+        // tempo fader, thumb-reachable transport, then the pads row.
         itemModel.append({
             "type": "column",
             "items": [
+                { "type": "info" },
+                { "type": "toolbar" },
                 {
-                    "type": "info"
+                    "type": "row",
+                    "stretch": true,
+                    "items": [
+                        { "type": "spinny" },
+                        {
+                            "type": "tempo",
+                            "minWidth": 180
+                        }
+                    ]
                 },
                 {
                     "type": "row",
                     "items": [
-                        {
-                            "type": "column",
-                            "items": [
-                                {
-                                    "type": "waveformOverview"
-                                },
-                                {
-                                    "type": "row",
-                                    "items": [
-                                        {
-                                            "type": "column",
-                                            "items": [
-                                                {
-                                                    "type": "play"
-                                                },
-                                                {
-                                                    "type": "cue"
-                                                }
-                                            ]
-                                        },
-                                        {
-                                            "type": "column",
-                                            "items": [
-                                                {
-                                                    "type": "toolbar"
-                                                },
-                                                {
-                                                    "type": "row",
-                                                    "items": [
-                                                        {
-                                                            "type": "hotcueAndStem"
-                                                        },
-                                                        {
-                                                            "type": "beatjump",
-                                                            "minWidth": 650
-                                                        },
-                                                        {
-                                                            "type": "loop"
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "type": "column",
-                            "minWidth": 800,
-                            "items": [
-                                {
-                                    "type": "spinny"
-                                },
-                                {
-                                    "type": "fxAssign"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "tempo",
-                            "minWidth": 220
-                        }
+                        { "type": "play" },
+                        { "type": "cue" },
+                        { "type": "sync" }
+                    ]
+                },
+                {
+                    "type": "row",
+                    "items": [
+                        { "type": "hotcueAndStem" },
+                        { "type": "loop" }
                     ]
                 }
             ]
@@ -212,7 +171,7 @@ Item {
 
             LayoutItem {
                 Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 28 : 56
+                Layout.preferredHeight: root.minimized ? 28 : 44
                 editOverlay.visible: false
 
                 DeckComponent.InfoBar {
@@ -243,7 +202,7 @@ Item {
                 editLabel.font.capitalization: Font.AllUppercase
                 editLabel.text: "Loop"
                 editOverlay.color: Theme.midGray
-                height: 92
+                height: Math.min(72, Math.max(52, root.height * 0.18))
                 visible: root.width >= 520 || root.mobilePadView === 1
 
                 DeckComponent.Loop {
@@ -302,6 +261,7 @@ Item {
                 editLabel.font.capitalization: Font.AllUppercase
                 editLabel.text: qsTr("FX Assign")
                 editOverlay.color: Theme.darkGray2
+                visible: root.width >= 520
                 width: 135
 
                 DeckComponent.FXAssign {
@@ -331,8 +291,8 @@ Item {
             roleValue: "play"
 
             LayoutItem {
-                Layout.preferredHeight: root.minimized ? 32 : 60
-                Layout.preferredWidth: 60
+                Layout.fillWidth: true
+                Layout.preferredHeight: root.minimized ? 38 : 54
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Play\nButton")
@@ -351,8 +311,8 @@ Item {
             roleValue: "cue"
 
             LayoutItem {
-                Layout.preferredHeight: root.minimized ? 32 : 60
-                Layout.preferredWidth: 60
+                Layout.fillWidth: true
+                Layout.preferredHeight: root.minimized ? 38 : 54
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Cue\nButton")
@@ -371,16 +331,36 @@ Item {
             roleValue: "spinny"
 
             LayoutItem {
-                Layout.alignment: Qt.AlignTop
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+                Layout.minimumHeight: 110
+                blurRadius: 4
                 editLabel.color: Theme.midGray
                 editLabel.font.pixelSize: 14
                 editLabel.text: "Spinny"
                 editOverlay.color: "#BDBDBD"
                 editOverlay.radius: height
-                height: 140
-                width: 140
 
                 DeckComponent.Spinny {
+                    anchors.fill: parent
+                    group: root.group
+                }
+            }
+        }
+        DelegateChoice {
+            roleValue: "sync"
+
+            LayoutItem {
+                Layout.fillWidth: true
+                Layout.preferredHeight: root.minimized ? 38 : 54
+                editLabel.color: Theme.white
+                editLabel.horizontalAlignment: Text.AlignHCenter
+                editLabel.text: qsTr("Sync\nButton")
+                editOverlay.border.color: "#000000"
+                editOverlay.border.width: 2
+                editOverlay.color: Theme.darkGray2
+
+                Skin.SyncButton {
                     anchors.fill: parent
                     group: root.group
                 }
@@ -390,7 +370,9 @@ Item {
             roleValue: "row"
 
             LayoutContainer {
-                Layout.fillHeight: true
+                // Only rows marked "stretch" in the model absorb spare
+                // height, so it all goes to the jog wheel, not the buttons.
+                Layout.fillHeight: typeof stretch === "boolean" ? stretch : false
                 disposition: GridLayout.LeftToRight
             }
         }
@@ -398,6 +380,7 @@ Item {
             roleValue: "column"
 
             LayoutContainer {
+                Layout.fillHeight: true
                 Layout.fillWidth: true
                 disposition: GridLayout.TopToBottom
             }
@@ -432,7 +415,7 @@ Item {
                 editLabel.font.pixelSize: 14
                 editLabel.text: "Hotcue & Stem"
                 editOverlay.color: Qt.alpha('black', 0.5)
-                height: 92
+                height: Math.min(72, Math.max(52, root.height * 0.18))
                 visible: root.width >= 520 || root.mobilePadView === 0
 
                 DeckComponent.HotcueAndStem {

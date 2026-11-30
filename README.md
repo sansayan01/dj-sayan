@@ -1,10 +1,10 @@
-# DJ Sugar
+# DJ Sayan
 
-![DJ Sugar logo](https://raw.githubusercontent.com/winnerspiros/djsugar/main/res/images/icons/scalable/apps/mixxx.svg)
+![DJ Sayan logo](https://raw.githubusercontent.com/sansayan01/dj-sayan/main/res/images/icons/scalable/apps/mixxx.svg)
 
 **Open-source DJ software for Android, iOS, Windows, macOS and Linux.**
 
-DJ Sugar is a fork of [Mixxx](https://github.com/mixxxdj/mixxx) that adds streaming services,
+DJ Sayan is a fork of [Mixxx](https://github.com/mixxxdj/mixxx) that adds streaming services,
 on-device stem separation, a touch interface and mobile builds. It started from the Android port
 [JaviLabarumDJ/mixxx-android](https://github.com/JaviLabarumDJ/mixxx-android) and merges upstream
 Mixxx regularly, so every Mixxx feature and controller mapping is included.
@@ -13,7 +13,7 @@ Mixxx regularly, so every Mixxx feature and controller mapping is included.
 
 Every push to `main` that changes the app (code, resources, packaging or build files) builds all
 platforms and publishes a pre-release on the
-[Releases page](https://github.com/winnerspiros/djsugar/releases). Version tags (`vX.Y.Z`) publish
+[Releases page](https://github.com/sansayan01/dj-sayan/releases). Version tags (`vX.Y.Z`) publish
 full releases.
 
 | Platform | Architecture | File |
@@ -89,7 +89,7 @@ no HID/USB controller support yet.
 
 ## Building
 
-DJ Sugar builds with CMake and vcpkg, the same way as Mixxx. The general steps are in the
+DJ Sayan builds with CMake and vcpkg, the same way as Mixxx. The general steps are in the
 [Mixxx build instructions](https://github.com/mixxxdj/mixxx/blob/main/CONTRIBUTING.md).
 
 <details>
@@ -111,7 +111,7 @@ DJ Sugar builds with CMake and vcpkg, the same way as Mixxx. The general steps a
 
 ## Bug reports
 
-[Open an issue](https://github.com/winnerspiros/djsugar/issues/new/choose) and attach `mixxx.log`.
+[Open an issue](https://github.com/sansayan01/dj-sayan/issues/new/choose) and attach `mixxx.log`.
 
 <details>
 <summary>Where to find mixxx.log</summary>

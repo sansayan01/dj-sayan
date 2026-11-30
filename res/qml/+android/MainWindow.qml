@@ -38,7 +38,8 @@ Item {
     }
     onHiddenTopBarItemsChanged: root.leaveHiddenView()
     Component.onCompleted: root.leaveHiddenView()
-    property bool maximizeLibrary: viewMode === 2
+    // Library browsing is exclusively handled by the modal track drawer.
+    readonly property bool maximizeLibrary: false
     readonly property int numDecks: 4
     readonly property int numPreviewDecks: 1
     readonly property int numSamplers: 16
@@ -79,17 +80,7 @@ Item {
         commands: applicationMenuCommands
         numberOfDecks: root.show4decks ? root.numDecks : 2
 
-        onFocusLibrarySearchRequested: {
-            // The library stays loaded while hidden, show it first
-            if (!library.visible) {
-                root.viewMode = 2;
-            }
-            Qt.callLater(() => {
-                if (library.item) {
-                    library.item.focusSearch();
-                }
-            });
-        }
+        onFocusLibrarySearchRequested: root.openQuickLoad("[Channel1]")
     }
     Skin.LibraryScanSummaryDialog {
     }
@@ -152,7 +143,7 @@ Item {
             id: toolbar
 
             color: Theme.toolbarBackgroundColor
-            height: 36
+            height: 48
             radius: 1
             width: parent.width
             z: 20
@@ -164,7 +155,7 @@ Item {
                 target: toolbar
             }
 
-            Skin.SugarLogo {
+            Skin.SayanLogo {
                 id: logoText
 
                 anchors.left: parent.left
@@ -290,12 +281,12 @@ Item {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
                                 activeColor: Theme.accentColor
-                                backgroundColor: root.viewMode === 2 ? Theme.accentColor : "transparent"
-                                normalColor: root.viewMode === 2 ? "#ffffff" : Theme.lightGray3
-                                text: qsTr("LIB")
+                                backgroundColor: quickLoadDrawer.opened ? Theme.accentColor : "transparent"
+                                normalColor: quickLoadDrawer.opened ? "#ffffff" : Theme.lightGray3
+                                text: qsTr("MUSIC")
                                 font.bold: true
                                 font.pixelSize: 12
-                                onClicked: root.viewMode = 2
+                                onClicked: root.openQuickLoad("[Channel1]")
                                 visible: root.topBarItemShown("lib")
                             }
 
@@ -448,7 +439,7 @@ Item {
                         activeColor: Theme.white
                         checkable: true
                         text: "4D"
-                        visible: root.height > 515 && root.topBarItemShown("4d")
+                        visible: !root.applicationWindow.isMobile && root.height > 515 && root.topBarItemShown("4d")
                     }
                 }
             }
@@ -512,17 +503,14 @@ Item {
             Item {
                 id: waveforms
 
-                readonly property real waveDeckBarHeight: root.viewMode === 3 ? Math.min(115, Math.max(86, Math.round(parent.height * 0.38))) : 0
+                readonly property real waveDeckBarHeight: root.viewMode === 3 ? Math.min(100, Math.max(72, Math.round(parent.height * 0.2))) : 0
                 readonly property real scrollingHeight: Math.max(0, height - waveDeckBarHeight)
 
                 SplitView.fillHeight: root.viewMode === 3
-                SplitView.preferredHeight: {
-                    if (root.viewMode === 3) return splitView.height;
-                    if (root.viewMode === 0) return Math.round(splitView.height * 0.42);
-                    if (root.viewMode === 2 || root.maximizeLibrary) return 0;
-                    return Math.max(56, Math.min(96, Math.round(splitView.height * 0.22)));
-                }
-                visible: root.viewMode !== 2 && !root.maximizeLibrary
+                SplitView.preferredHeight: root.viewMode === 3
+                    ? Math.round(splitView.height * 0.7)
+                    : Math.min(88, Math.max(64, Math.round(splitView.height * 0.12)))
+                visible: root.viewMode !== 0
 
                 FadeBehavior on visible {
                     fadeTarget: waveforms
@@ -603,7 +591,8 @@ Item {
                 id: lowerSection
 
                 SplitView.fillHeight: root.viewMode !== 3
-                SplitView.minimumHeight: (root.viewMode === 1 && !root.maximizeLibrary) ? mixer.height : 60
+                SplitView.minimumHeight: mixer.height + 200
+                readonly property real deckHeight: Math.max(96, (height - mixer.height) / 2)
                 visible: root.viewMode !== 3
 
                 Deck {
@@ -611,9 +600,9 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel1]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : root.show4decks ? mixer.height / 2 : mixer.height
-                    minimized: root.viewMode === 2 || root.maximizeLibrary
-                    visible: root.viewMode === 1 || root.viewMode === 2
+                    height: lowerSection.deckHeight
+                    minimized: false
+                    visible: true
 
                     Behavior on height {
                         SpringAnimation {
@@ -624,16 +613,6 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.right: parent.horizontalCenter
-                                target: deck1
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
@@ -641,20 +620,21 @@ Item {
 
                     anchors {
                         left: parent.left
-                        right: mixer.left
+                        right: parent.right
                         top: parent.top
                     }
                 }
                 Mixer {
                     id: mixer
 
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: deck1.bottom
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
                     height: implicitHeight
                     show4decks: root.show4decks
-                    visible: root.viewMode === 1 && !root.maximizeLibrary
-                    width: implicitWidth
+                    visible: true
+                    width: parent.width
 
                     Behavior on height {
                         SpringAnimation {
@@ -663,37 +643,6 @@ Item {
                             damping: 0.2
                             duration: 500
                             spring: 2
-                        }
-                    }
-                    states: [
-                        State {
-                            when: (!root.focusedDeck || root.width > 1400) && !root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                        },
-                        State {
-                            when: root.maximizeLibrary || root.viewMode === 2
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck1
-                                width: root.width / 2
-                            }
-                            PropertyChanges {
-                                target: deck2
-                                width: root.width / 2
-                            }
-                        }
-                    ]
-                    transitions: Transition {
-                        AnchorAnimation {
-                            duration: 200
                         }
                     }
                     FadeBehavior on visible {
@@ -705,9 +654,9 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel2]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : root.show4decks ? mixer.height / 2 : mixer.height
-                    minimized: root.viewMode === 2 || root.maximizeLibrary
-                    visible: root.viewMode === 1 || root.viewMode === 2
+                    height: lowerSection.deckHeight
+                    minimized: false
+                    visible: true
 
                     Behavior on height {
                         SpringAnimation {
@@ -718,25 +667,15 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.left: parent.horizontalCenter
-                                target: deck2
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
                     }
 
                     anchors {
-                        left: mixer.right
+                        left: parent.left
                         right: parent.right
-                        top: parent.top
+                        top: mixer.bottom
                     }
                 }
                 Loader {
@@ -826,95 +765,11 @@ Item {
                     }
                 }
 
-                Loader {
+                // Library browsing lives in quickLoadDrawer; this placeholder
+                // keeps the controller-access references below valid.
+                Item {
                     id: library
-
-                    // Once loaded, the library stays loaded (only hidden) when
-                    // switching to another view, so it keeps its search,
-                    // selection and scroll position, like the deck loaders.
-                    // Hidden, it ignores the controller (see Library.qml).
-                    property bool keepLoaded: false
-
-                    active: keepLoaded || root.viewMode === 0 || root.viewMode === 2 || root.maximizeLibrary || root.height - mixer.height >= 400
-                    onLoaded: keepLoaded = true
-                    visible: root.viewMode === 0 || root.viewMode === 2 || root.maximizeLibrary || (root.viewMode === 1 && root.height - mixer.height >= 400)
-                    width: parent.width
-
-                    sourceComponent: Component {
-                        Skin.Library {
-                            anchors.fill: parent
-                            acceptsController: !quickLoadDrawer.opened && !settingsPopup.opened
-                        }
-                    }
-                    states: [
-                        State {
-                            when: root.viewMode === 0
-
-                            AnchorChanges {
-                                anchors.bottom: parent.bottom
-                                anchors.top: parent.top
-                                target: library
-                            }
-                            PropertyChanges {
-                                target: library
-                                visible: true
-                            }
-                        },
-                        State {
-                            when: (root.maximizeLibrary || root.viewMode === 2) && root.show4decks
-
-                            AnchorChanges {
-                                anchors.bottom: parent.bottom
-                                anchors.top: deck4.bottom
-                                target: library
-                            }
-                            PropertyChanges {
-                                target: library
-                                visible: true
-                            }
-                        },
-                        State {
-                            when: (root.maximizeLibrary || root.viewMode === 2) && !root.show4decks
-
-                            AnchorChanges {
-                                anchors.bottom: parent.bottom
-                                anchors.top: deck1.bottom
-                                target: library
-                            }
-                            PropertyChanges {
-                                target: library
-                                visible: true
-                            }
-                        },
-                        State {
-                            when: root.viewMode === 1 && root.height - mixer.height >= 400
-
-                            AnchorChanges {
-                                anchors.bottom: parent.bottom
-                                anchors.top: mixer.bottom
-                                target: library
-                            }
-                            PropertyChanges {
-                                target: library
-                                visible: true
-                            }
-                        },
-                        State {
-                            when: root.viewMode === 1 && root.height - mixer.height < 400
-
-                            PropertyChanges {
-                                target: library
-                                visible: false
-                            }
-                        }
-                    ]
-
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        bottom: parent.bottom
-                        top: root.viewMode === 0 ? parent.top : mixer.bottom
-                    }
+                    visible: false
                 }
             }
         }
@@ -965,11 +820,10 @@ Item {
     property bool mobileControlsCreated: false
 
     function toggleLibraryView() {
-        if (root.viewMode === 2) {
-            root.viewMode = root.viewModeBeforeLibrary === 2 ? 1 : root.viewModeBeforeLibrary;
+        if (quickLoadDrawer.opened) {
+            quickLoadDrawer.close();
         } else {
-            root.viewModeBeforeLibrary = root.viewMode;
-            root.viewMode = 2;
+            root.openQuickLoad("[Channel1]");
         }
     }
 
@@ -985,7 +839,6 @@ Item {
         key: root.mobileControlsCreated ? "mobile_library_toggle" : ""
         onValueChanged: value => {
             if (value > 0) {
-                quickLoadDrawer.close();
                 root.toggleLibraryView();
             }
         }
@@ -1074,16 +927,16 @@ Item {
         id: fxStationLoader
 
         // The same condition as the visibility of the library
-        readonly property bool docked: root.viewMode === 0 || root.viewMode === 2 || root.maximizeLibrary || (root.viewMode === 1 && root.height - mixer.height >= 400)
-        readonly property bool covering: active && !docked
+        readonly property bool docked: false
+        readonly property bool covering: active
 
         active: false
-        height: docked ? library.height : parent.height - 44
+        height: parent.height - 48
         width: parent.width
         x: 0
         // The position of the library in the window, also after the split
         // handle or the effects row moved it
-        y: docked ? library.mapToItem(root, 0, 0).y + 0 * (library.y + lowerSection.y + splitView.y + effects.height) : 44
+        y: 48
         z: 92
         sourceComponent: Skin.FxStation {
             onCloseRequested: fxStationLoader.active = false

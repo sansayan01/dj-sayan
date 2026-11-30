@@ -36,7 +36,7 @@ Item {
         color: "#181a20"
         border.color: trackLoadedControl.value ? root.deckAccentColor : "#353842"
         border.width: 2.5
-        height: Math.min(140, Math.max(80, Math.min(parent.width, parent.height) - 6))
+        height: Math.max(80, Math.min(parent.width, parent.height) - 8)
         width: height
         radius: width / 2
 

@@ -229,7 +229,7 @@ jobs:
             arch: arm64
           - name: Android 15 arm64
             os: ubuntu-24.04
-            # Build flags rationale (DJ Sugar personal-use Android target):
+            # Build flags rationale (DJ Sayan personal-use Android target):
             #
             #   Size / perf:
             #     CMAKE_BUILD_TYPE=MinSizeRel       prefer -Os over -O3
@@ -822,7 +822,7 @@ jobs:
           test -n "$APP" || { echo "no .app bundle"; exit 1; }
           rm -rf build/ipa && mkdir -p build/ipa/Payload
           cp -R "$APP" build/ipa/Payload/
-          (cd build/ipa && zip -qry "../djsugar-$(git describe --always)-ios-arm64.ipa" Payload)
+          (cd build/ipa && zip -qry "../djsayan-$(git describe --always)-ios-arm64.ipa" Payload)
           ls -lh build/*.ipa
 
       - name: "[AppImage] Upload AppImage"

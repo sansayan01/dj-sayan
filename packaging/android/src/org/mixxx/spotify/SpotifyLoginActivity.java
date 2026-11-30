@@ -18,7 +18,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
 
-/// Spotify login inside DJ Sugar: app stays in foreground, redirect caught locally
+/// Spotify login inside DJ Sayan: app stays in foreground, redirect caught locally
 public class SpotifyLoginActivity extends Activity {
     private static final String EXTRA_URL = "url";
     private static final String REDIRECT_PREFIX = "http://127.0.0.1:5588/";

@@ -26,7 +26,7 @@
 namespace {
 
 const QString kReleasesUrl = QStringLiteral(
-        "https://api.github.com/repos/winnerspiros/djsugar/releases?per_page=20");
+        "https://api.github.com/repos/sansayan01/dj-sayan/releases?per_page=20");
 // Releases of the app are tagged e.g. "v1.5.3-android"; others have no APK
 const QRegularExpression kReleaseTag(QStringLiteral("^v(\\d+\\.\\d+\\.\\d+)-android$"));
 // The version in the name of a downloaded APK, e.g. mixxx-android-v1.5.3.apk

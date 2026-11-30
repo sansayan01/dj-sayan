@@ -1,7 +1,7 @@
 package org.mixxx;
 
 // DISCLAIMER: AI-generated file. Human review, device testing, and
-// human commit required before use. See djsugar/AGENTS.md AI Agent Policy.
+// human commit required before use. See dj-sayan/AGENTS.md AI Agent Policy.
 // DISCLAIMER END.
 
 import android.app.Notification;
@@ -18,7 +18,7 @@ import android.os.PowerManager;
 import android.util.Log;
 
 /**
- * Foreground media-playback service for DJ Sugar on Android.
+ * Foreground media-playback service for DJ Sayan on Android.
  *
  * Android 8+ background-execution limits (stricter on Android 14+) kill audio
  * when backgrounded. Holds foreground service + partial wake lock + audio focus
@@ -30,8 +30,8 @@ import android.util.Log;
  * hooks only manage protection state.
  */
 public class PlaybackService extends Service {
-    private static final String TAG = "DJSugarPlayback";
-    private static final String CHANNEL_ID = "djsugar_playback";
+    private static final String TAG = "DJSayanPlayback";
+    private static final String CHANNEL_ID = "djsayan_playback";
     private static final int NOTIFICATION_ID = 1;
 
     public static final String ACTION_START =
@@ -151,7 +151,7 @@ public class PlaybackService extends Service {
         Notification.Builder builder =
             new Notification.Builder(this, CHANNEL_ID);
         return builder
-            .setContentTitle("DJ Sugar")
+            .setContentTitle("DJ Sayan")
             .setContentText("Mixing — playback protected in background")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setOngoing(true)
@@ -227,5 +227,5 @@ public class PlaybackService extends Service {
 }
 
 // DISCLAIMER: AI-generated file. Human review, device testing, and
-// human commit required before use. See djsugar/AGENTS.md AI Agent Policy.
+// human commit required before use. See dj-sayan/AGENTS.md AI Agent Policy.
 // DISCLAIMER END.

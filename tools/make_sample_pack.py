@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates the built-in djsugar sample pack (synthesised, no external asset).
+"""Generates the built-in djsayan sample pack (synthesised, no external asset).
 
-Output: res/samples/djsugar/*.wav, 44.1 kHz, 16-bit mono, peak -1 dBFS
+Output: res/samples/djsayan/*.wav, 44.1 kHz, 16-bit mono, peak -1 dBFS
 Deterministic: same input gives same bytes (fixed RNG seed).
 """
 
@@ -17,7 +17,7 @@ OUT = os.path.join(
     "..",
     "res",
     "samples",
-    "djsugar",
+    "djsayan",
 )
 rng = random.Random(1234)
 

@@ -47,7 +47,7 @@ class QmlPlayerManagerProxy : public QObject {
     /// Deletes one of the user's own samples.
     Q_INVOKABLE void deleteSample(const QString& path);
     /// Opens a sound for the trim popup: sampleOpened() or sampleError()
-    /// Puts the bundled DJ Sugar kit back on the sampler pads
+    /// Puts the bundled DJ Sayan kit back on the sampler pads
     Q_INVOKABLE void resetSamplers();
     Q_INVOKABLE void openSampleForTrim(const QUrl& url);
     /// Saves the part [start, end] (seconds) of the sound opened for the
