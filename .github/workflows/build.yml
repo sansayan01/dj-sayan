@@ -506,7 +506,15 @@ jobs:
       - name: "[android] Setup signing key"
         if: startsWith(matrix.artifacts_slug, 'android')
         run: |
-          if [ -z "${ANDROID_SIGNING_KEYSTORE_BASE64}" ]; then
+          if [ -z "${ANDROID_SIGNING_KEYSTORE_BASE64}" ] && [ -f tools/android-dev.keystore ]; then
+            # Personal fork: reuse the committed development keystore so every
+            # build shares one signature and "adb install -r" keeps app data.
+            cp tools/android-dev.keystore mixxx.keystore
+            echo "QT_ANDROID_KEYSTORE_ALIAS=mixxx" >> $GITHUB_ENV
+            echo "QT_ANDROID_KEYSTORE_KEY_PASS=djsayan2026" >> $GITHUB_ENV
+            echo "QT_ANDROID_KEYSTORE_STORE_PASS=djsayan2026" >> $GITHUB_ENV
+            echo "QT_ANDROID_KEYSTORE_PATH=${{ github.workspace }}/mixxx.keystore" >> $GITHUB_ENV
+          elif [ -z "${ANDROID_SIGNING_KEYSTORE_BASE64}" ]; then
             # If no signing key is available (e.g running on a fork), generate a temporary key
             keytool \
               -genkey \
