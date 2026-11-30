@@ -220,14 +220,13 @@ void adjustScaleFactor(CmdlineArgs* pArgs) {
     // maybeAutoDetectScaleFactor() still re-runs post-QApplication so the
     // skin parser pixmaps are correct even on first launch. Persisted value
     // matching the current display closes the Qt-widget-vs-skin scale gap.
-    // The phone UI is laid out for 0.45 (the deck shows its vinyl). The
-    // screen-fitted factor below was persisted after the first launch and
-    // used from the second one on: the UI came up bigger, without the vinyl,
-    // so the first launch and every later one looked different. 0.45 always.
+    // The phone layout is designed for 411 x 911 dp, which is the logical
+    // size at scale 1.0. Smaller values packed the desktop skin onto a
+    // phone and made the whole UI read like a desktop site.
     // Settings → Interface → UI size can pick another one ([Config]/
     // AndroidUiScale, its own key: the old ScaleFactor holds the screen-
     // fitted value of earlier builds).
-    constexpr double kAndroidDefaultScaleFactor = 0.45;
+    constexpr double kAndroidDefaultScaleFactor = 1.0;
     auto config = ConfigObject<ConfigValue>(
             QDir(pArgs->getSettingsPath()).filePath(MIXXX_SETTINGS_FILE),
             QString(),

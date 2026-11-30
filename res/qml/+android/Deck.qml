@@ -278,7 +278,7 @@ Item {
 
             LayoutItem {
                 Layout.fillHeight: true
-                Layout.preferredWidth: root.width < 320 ? 65 : 75
+                Layout.preferredWidth: 56
                 blurRadius: 4
                 editLabel.color: Theme.white
                 editLabel.text: "Tempo"
@@ -296,7 +296,7 @@ Item {
 
             LayoutItem {
                 Layout.fillWidth: true
-                Layout.minimumWidth: 96
+                Layout.minimumWidth: 72
                 Layout.preferredHeight: root.minimized ? 38 : 68
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
@@ -318,7 +318,7 @@ Item {
             LayoutItem {
                 Layout.fillWidth: false
                 Layout.preferredHeight: root.minimized ? 38 : 68
-                Layout.preferredWidth: 64
+                Layout.preferredWidth: 56
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Cue\nButton")
@@ -359,7 +359,7 @@ Item {
             LayoutItem {
                 Layout.fillWidth: false
                 Layout.preferredHeight: root.minimized ? 38 : 68
-                Layout.preferredWidth: 64
+                Layout.preferredWidth: 56
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Sync\nButton")

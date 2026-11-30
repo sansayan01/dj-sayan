@@ -37,10 +37,7 @@ Item {
         }
     }
     onHiddenTopBarItemsChanged: root.leaveHiddenView()
-    Component.onCompleted: {
-        root.leaveHiddenView();
-        console.warn("GEOMDBG win", width, height, "screen", Screen.width, Screen.height, "dpr", Screen.devicePixelRatio);
-    }
+    Component.onCompleted: root.leaveHiddenView()
     // Library browsing is exclusively handled by the modal track drawer.
     readonly property bool maximizeLibrary: false
     readonly property int numDecks: 4
@@ -558,7 +555,7 @@ Item {
                 // Portrait: deck 1 on top, the mixer below it, deck 2 at the
                 // bottom. The mixer turns into a vertical column in landscape.
                 readonly property bool landscape: root.isLandscape
-                readonly property real mixerWidth: 300
+                readonly property real mixerWidth: 121
                 readonly property real mixerHeight: mixer.implicitHeight
                 readonly property real deckWidth: landscape
                     ? Math.max(260, (width - mixerWidth) / 2)

@@ -289,13 +289,14 @@ void QmlMobileAppProxy::setGraphicsApi(const QString& api) {
 }
 
 double QmlMobileAppProxy::uiScale() const {
+    constexpr double kDefaultUiScale = 1.0;
     const UserSettingsPointer pConfig = QmlConfigProxy::get();
     const double scale = pConfig
             ? pConfig->getValue(ConfigKey(QStringLiteral("[Config]"),
                                         QStringLiteral("AndroidUiScale")),
-                      0.45)
-            : 0.45;
-    return (scale >= 0.3 && scale <= 1.5) ? scale : 0.45;
+                      kDefaultUiScale)
+            : kDefaultUiScale;
+    return (scale >= 0.3 && scale <= 1.5) ? scale : kDefaultUiScale;
 }
 
 void QmlMobileAppProxy::setUiScale(double scale) {

@@ -242,20 +242,19 @@ Category {
                                     Layout.preferredWidth: 220
                                     textRole: "label"
                                     valueRole: "value"
+                                    // The phone layout is designed for 411 x 911
+                                    // dp, which is what a scale of 1 shows.
                                     model: [{
-                                            "value": 0.38,
-                                            "label": qsTr("Smallest")
+                                            "value": 0.85,
+                                            "label": qsTr("Compact")
                                         }, {
-                                            "value": 0.41,
-                                            "label": qsTr("Small")
-                                        }, {
-                                            "value": 0.45,
+                                            "value": 1.0,
                                             "label": qsTr("Normal")
                                         }, {
-                                            "value": 0.5,
+                                            "value": 1.15,
                                             "label": qsTr("Large")
                                         }, {
-                                            "value": 0.58,
+                                            "value": 1.3,
                                             "label": qsTr("Largest")
                                         }]
                                     Component.onCompleted: {
