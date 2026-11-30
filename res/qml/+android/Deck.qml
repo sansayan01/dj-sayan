@@ -55,6 +55,141 @@ Item {
     signal toggleFocus
     signal loadRequested(string group)
 
+    // ================= TEMPO / KEY RAIL =================
+    component TempoRail: Item {
+        id: rail
+
+        required property string group
+        required property color accent
+        required property bool compact
+
+        Rectangle {
+            anchors.fill: parent
+            border.color: "#161a22"
+            border.width: 1
+            color: "#0a0c11"
+            radius: 8
+        }
+
+        Skin.Button {
+            id: keyButton
+
+            anchors.left: parent.left
+            anchors.leftMargin: 3
+            anchors.right: parent.right
+            anchors.rightMargin: 3
+            anchors.top: parent.top
+            anchors.topMargin: 3
+            backgroundColor: railKeylockControl.value > 0 ? Qt.alpha(rail.accent, 0.24) : "#151922"
+            font.pixelSize: rail.compact ? 8 : 9
+            height: rail.compact ? 20 : 26
+            normalColor: railKeylockControl.value > 0 ? rail.accent : "#8b95a5"
+            text: {
+                if (railKeyControl.value === "" || railKeyControl.value === undefined) {
+                    return qsTr("KEY");
+                }
+                return railKeyControl.value.toString();
+            }
+
+            onClicked: railKeylockControl.value = railKeylockControl.value > 0 ? 0 : 1
+        }
+
+        Item {
+            id: faderArea
+
+            anchors.bottom: bendRow.top
+            anchors.bottomMargin: 3
+            anchors.left: parent.left
+            anchors.leftMargin: 2
+            anchors.right: parent.right
+            anchors.rightMargin: 2
+            anchors.top: keyButton.bottom
+            anchors.topMargin: 3
+
+            Skin.ControlFader {
+                anchors.fill: parent
+                bar.color: rail.accent
+                bar.margin: 0
+                bar.start: 0.5
+                bg: Theme.imgBpmSliderBackground
+                group: rail.group
+                key: "rate"
+            }
+        }
+
+        Row {
+            id: bendRow
+
+            anchors.bottom: rail.compact ? parent.bottom : rangeButton.top
+            anchors.bottomMargin: rail.compact ? 3 : 2
+            anchors.left: parent.left
+            anchors.leftMargin: 2
+            anchors.right: parent.right
+            anchors.rightMargin: 2
+            height: rail.compact ? 20 : 24
+            spacing: 2
+
+            Skin.Button {
+                arrowLeft: true
+                backgroundColor: "#151922"
+                height: parent.height
+                normalColor: "#cfd6e0"
+                width: (parent.width - parent.spacing) / 2
+
+                onPressedChanged: rateTempDown.value = pressed ? 1 : 0
+
+                Mixxx.ControlProxy {
+                    id: rateTempDown
+                    group: rail.group
+                    key: "rate_temp_down"
+                }
+            }
+            Skin.Button {
+                arrowRight: true
+                backgroundColor: "#151922"
+                height: parent.height
+                normalColor: "#cfd6e0"
+                width: (parent.width - parent.spacing) / 2
+
+                onPressedChanged: rateTempUp.value = pressed ? 1 : 0
+
+                Mixxx.ControlProxy {
+                    id: rateTempUp
+                    group: rail.group
+                    key: "rate_temp_up"
+                }
+            }
+        }
+
+        Skin.RangeButton {
+            id: rangeButton
+
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 3
+            anchors.left: parent.left
+            anchors.leftMargin: 3
+            anchors.right: parent.right
+            anchors.rightMargin: 3
+            font.pixelSize: 8
+            group: rail.group
+            height: 22
+            visible: !rail.compact
+        }
+
+        Mixxx.ControlProxy {
+            id: railKeyControl
+
+            group: rail.group
+            key: "key"
+        }
+        Mixxx.ControlProxy {
+            id: railKeylockControl
+
+            group: rail.group
+            key: "keylock"
+        }
+    }
+
     // ---- minimized strip, used while the full-screen library is open ----
     Rectangle {
         anchors.fill: parent
@@ -593,139 +728,6 @@ Item {
         group: root.group
     }
 
-    // ================= TEMPO / KEY RAIL =================
-    component TempoRail: Item {
-        id: rail
 
-        required property string group
-        required property color accent
-        required property bool compact
-
-        Rectangle {
-            anchors.fill: parent
-            border.color: "#161a22"
-            border.width: 1
-            color: "#0a0c11"
-            radius: 8
-        }
-
-        Skin.Button {
-            id: keyButton
-
-            anchors.left: parent.left
-            anchors.leftMargin: 3
-            anchors.right: parent.right
-            anchors.rightMargin: 3
-            anchors.top: parent.top
-            anchors.topMargin: 3
-            backgroundColor: railKeylockControl.value > 0 ? Qt.alpha(rail.accent, 0.24) : "#151922"
-            font.pixelSize: rail.compact ? 8 : 9
-            height: rail.compact ? 20 : 26
-            normalColor: railKeylockControl.value > 0 ? rail.accent : "#8b95a5"
-            text: {
-                if (railKeyControl.value === "" || railKeyControl.value === undefined) {
-                    return qsTr("KEY");
-                }
-                return railKeyControl.value.toString();
-            }
-
-            onClicked: railKeylockControl.value = railKeylockControl.value > 0 ? 0 : 1
-        }
-
-        Item {
-            id: faderArea
-
-            anchors.bottom: bendRow.top
-            anchors.bottomMargin: 3
-            anchors.left: parent.left
-            anchors.leftMargin: 2
-            anchors.right: parent.right
-            anchors.rightMargin: 2
-            anchors.top: keyButton.bottom
-            anchors.topMargin: 3
-
-            Skin.ControlFader {
-                anchors.fill: parent
-                bar.color: rail.accent
-                bar.margin: 0
-                bar.start: 0.5
-                bg: Theme.imgBpmSliderBackground
-                group: rail.group
-                key: "rate"
-            }
-        }
-
-        Row {
-            id: bendRow
-
-            anchors.bottom: rail.compact ? parent.bottom : rangeButton.top
-            anchors.bottomMargin: rail.compact ? 3 : 2
-            anchors.left: parent.left
-            anchors.leftMargin: 2
-            anchors.right: parent.right
-            anchors.rightMargin: 2
-            height: rail.compact ? 20 : 24
-            spacing: 2
-
-            Skin.Button {
-                arrowLeft: true
-                backgroundColor: "#151922"
-                height: parent.height
-                normalColor: "#cfd6e0"
-                width: (parent.width - parent.spacing) / 2
-
-                onPressedChanged: rateTempDown.value = pressed ? 1 : 0
-
-                Mixxx.ControlProxy {
-                    id: rateTempDown
-                    group: rail.group
-                    key: "rate_temp_down"
-                }
-            }
-            Skin.Button {
-                arrowRight: true
-                backgroundColor: "#151922"
-                height: parent.height
-                normalColor: "#cfd6e0"
-                width: (parent.width - parent.spacing) / 2
-
-                onPressedChanged: rateTempUp.value = pressed ? 1 : 0
-
-                Mixxx.ControlProxy {
-                    id: rateTempUp
-                    group: rail.group
-                    key: "rate_temp_up"
-                }
-            }
-        }
-
-        Skin.RangeButton {
-            id: rangeButton
-
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 3
-            anchors.left: parent.left
-            anchors.leftMargin: 3
-            anchors.right: parent.right
-            anchors.rightMargin: 3
-            font.pixelSize: 8
-            group: rail.group
-            height: 22
-            visible: !rail.compact
-        }
-
-        Mixxx.ControlProxy {
-            id: railKeyControl
-
-            group: rail.group
-            key: "key"
-        }
-        Mixxx.ControlProxy {
-            id: railKeylockControl
-
-            group: rail.group
-            key: "keylock"
-        }
-    }
 }
 // [AI-generated text: end]

@@ -22,6 +22,175 @@ Item {
     implicitHeight: 320
     implicitWidth: root.show4decks ? 200 : 168
 
+    // ================= KNOB WITH LABEL =================
+    component MixerKnob: Item {
+        id: cell
+
+        required property string group
+        required property string key
+        property string label: ""
+        property color color: "#ffffff"
+        property int knobSize: 30
+
+        implicitHeight: cell.knobSize + 11
+        implicitWidth: cell.knobSize
+
+        Skin.ControlKnob {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            color: cell.color
+            group: cell.group
+            height: cell.knobSize
+            key: cell.key
+            width: cell.knobSize
+        }
+        Text {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: cell.color
+            font.bold: true
+            font.pixelSize: 7
+            text: cell.label
+        }
+    }
+
+    // ================= CHANNEL STRIP =================
+    component ChannelStrip: Item {
+        id: strip
+
+        required property string group
+        required property int number
+
+        readonly property color accent: {
+            switch (strip.number) {
+            case 1: return "#00b0ff";
+            case 2: return "#ff6d00";
+            case 3: return "#00e676";
+            default: return "#e040fb";
+            }
+        }
+        readonly property int knobSize: root.show4decks ? 22 : (root.width < 160 ? 26 : 30)
+
+        Layout.fillHeight: true
+        Layout.fillWidth: true
+
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 2
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 18
+                border.color: Qt.alpha(strip.accent, 0.55)
+                border.width: 1
+                color: Qt.alpha(strip.accent, 0.12)
+                radius: 4
+
+                Text {
+                    anchors.centerIn: parent
+                    color: strip.accent
+                    font.bold: true
+                    font.pixelSize: 9
+                    text: strip.number
+                }
+            }
+
+            GridLayout {
+                Layout.alignment: Qt.AlignHCenter
+                columnSpacing: 1
+                columns: 2
+                rowSpacing: 0
+
+                MixerKnob {
+                    color: strip.accent
+                    group: strip.group
+                    key: "pregain"
+                    knobSize: strip.knobSize
+                    label: qsTr("G")
+                }
+                MixerKnob {
+                    color: "#ffffff"
+                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
+                    key: "parameter3"
+                    knobSize: strip.knobSize
+                    label: qsTr("H")
+                }
+                MixerKnob {
+                    color: Theme.activeColor
+                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
+                    key: "parameter2"
+                    knobSize: strip.knobSize
+                    label: qsTr("M")
+                }
+                MixerKnob {
+                    color: Theme.accentColor
+                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
+                    key: "parameter1"
+                    knobSize: strip.knobSize
+                    label: qsTr("L")
+                }
+            }
+
+            Item {
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+                Layout.minimumHeight: 34
+
+                Skin.VuMeter {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 2
+                    anchors.left: parent.left
+                    anchors.leftMargin: 1
+                    anchors.top: parent.top
+                    anchors.topMargin: 2
+                    group: strip.group
+                    key: "vu_meter_left"
+                    width: 3
+                }
+                Skin.VuMeter {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 2
+                    anchors.right: parent.right
+                    anchors.rightMargin: 1
+                    anchors.top: parent.top
+                    anchors.topMargin: 2
+                    group: strip.group
+                    key: "vu_meter_right"
+                    width: 3
+                }
+                Skin.ControlFader {
+                    anchors.bottom: parent.bottom
+                    anchors.left: parent.left
+                    anchors.leftMargin: 4
+                    anchors.right: parent.right
+                    anchors.rightMargin: 4
+                    anchors.top: parent.top
+                    bar.color: strip.accent
+                    bg: Theme.imgVolumeSliderBackground
+                    group: strip.group
+                    key: "volume"
+                }
+            }
+
+            Skin.Button {
+                Layout.fillWidth: true
+                Layout.preferredHeight: root.show4decks ? 20 : 24
+                font.pixelSize: 8
+                highlight: pflControl.value > 0
+                text: qsTr("PFL")
+
+                onClicked: pflControl.value = pflControl.value > 0 ? 0 : 1
+            }
+        }
+
+        Mixxx.ControlProxy {
+            id: pflControl
+
+            group: strip.group
+            key: "pfl"
+        }
+    }
+
     Rectangle {
         anchors.fill: parent
         border.color: "#161a22"
@@ -188,173 +357,6 @@ Item {
         }
     }
 
-    // ================= CHANNEL STRIP =================
-    component ChannelStrip: Item {
-        id: strip
 
-        required property string group
-        required property int number
-
-        readonly property color accent: {
-            switch (strip.number) {
-            case 1: return "#00b0ff";
-            case 2: return "#ff6d00";
-            case 3: return "#00e676";
-            default: return "#e040fb";
-            }
-        }
-        readonly property int knobSize: root.show4decks ? 22 : (root.width < 160 ? 26 : 30)
-
-        Layout.fillHeight: true
-        Layout.fillWidth: true
-
-        ColumnLayout {
-            anchors.fill: parent
-            spacing: 2
-
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 18
-                border.color: Qt.alpha(strip.accent, 0.55)
-                border.width: 1
-                color: Qt.alpha(strip.accent, 0.12)
-                radius: 4
-
-                Text {
-                    anchors.centerIn: parent
-                    color: strip.accent
-                    font.bold: true
-                    font.pixelSize: 9
-                    text: strip.number
-                }
-            }
-
-            GridLayout {
-                Layout.alignment: Qt.AlignHCenter
-                columnSpacing: 1
-                columns: 2
-                rowSpacing: 0
-
-                MixerKnob {
-                    color: strip.accent
-                    group: strip.group
-                    key: "pregain"
-                    knobSize: strip.knobSize
-                    label: qsTr("G")
-                }
-                MixerKnob {
-                    color: "#ffffff"
-                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
-                    key: "parameter3"
-                    knobSize: strip.knobSize
-                    label: qsTr("H")
-                }
-                MixerKnob {
-                    color: Theme.activeColor
-                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
-                    key: "parameter2"
-                    knobSize: strip.knobSize
-                    label: qsTr("M")
-                }
-                MixerKnob {
-                    color: Theme.accentColor
-                    group: "[EqualizerRack1_" + strip.group + "_Effect1]"
-                    key: "parameter1"
-                    knobSize: strip.knobSize
-                    label: qsTr("L")
-                }
-            }
-
-            Item {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                Layout.minimumHeight: 34
-
-                Skin.VuMeter {
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: 2
-                    anchors.left: parent.left
-                    anchors.leftMargin: 1
-                    anchors.top: parent.top
-                    anchors.topMargin: 2
-                    group: strip.group
-                    key: "vu_meter_left"
-                    width: 3
-                }
-                Skin.VuMeter {
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: 2
-                    anchors.right: parent.right
-                    anchors.rightMargin: 1
-                    anchors.top: parent.top
-                    anchors.topMargin: 2
-                    group: strip.group
-                    key: "vu_meter_right"
-                    width: 3
-                }
-                Skin.ControlFader {
-                    anchors.bottom: parent.bottom
-                    anchors.left: parent.left
-                    anchors.leftMargin: 4
-                    anchors.right: parent.right
-                    anchors.rightMargin: 4
-                    anchors.top: parent.top
-                    bar.color: strip.accent
-                    bg: Theme.imgVolumeSliderBackground
-                    group: strip.group
-                    key: "volume"
-                }
-            }
-
-            Skin.Button {
-                Layout.fillWidth: true
-                Layout.preferredHeight: root.show4decks ? 20 : 24
-                font.pixelSize: 8
-                highlight: pflControl.value > 0
-                text: qsTr("PFL")
-
-                onClicked: pflControl.value = pflControl.value > 0 ? 0 : 1
-            }
-        }
-
-        Mixxx.ControlProxy {
-            id: pflControl
-
-            group: strip.group
-            key: "pfl"
-        }
-    }
-
-    // ================= KNOB WITH LABEL =================
-    component MixerKnob: Item {
-        id: cell
-
-        required property string group
-        required property string key
-        property string label: ""
-        property color color: "#ffffff"
-        property int knobSize: 30
-
-        implicitHeight: cell.knobSize + 11
-        implicitWidth: cell.knobSize
-
-        Skin.ControlKnob {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: parent.top
-            color: cell.color
-            group: cell.group
-            height: cell.knobSize
-            key: cell.key
-            width: cell.knobSize
-        }
-        Text {
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: cell.color
-            font.bold: true
-            font.pixelSize: 7
-            text: cell.label
-        }
-    }
 }
 // [AI-generated text: end]

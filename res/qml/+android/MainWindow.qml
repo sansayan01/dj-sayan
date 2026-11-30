@@ -36,13 +36,133 @@ Item {
     readonly property int numPreviewDecks: 1
     readonly property int numSamplers: 16
     readonly property int waveformOverviewTypeRgb: 2
-    readonly property bool show4decks: show4DecksButton.checked && show4DecksButton.visible
+    property bool show4decks: false
     // Items of the top bar hidden in Settings → Interface
     readonly property var hiddenTopBarItems: Mixxx.MobileApp.hiddenTopBarItems
 
     function topBarItemShown(name) {
         return root.hiddenTopBarItems.indexOf(name) < 0;
     }
+
+    // ================= DECK STATUS (TOP BAR) =================
+    component DeckStatus: Item {
+        id: status
+
+        required property string group
+        required property int number
+
+        readonly property color accent: {
+            switch (status.number) {
+            case 2: return "#ff6d00";
+            case 3: return "#00e676";
+            case 4: return "#e040fb";
+            default: return "#00b0ff";
+            }
+        }
+        readonly property var player: Mixxx.PlayerManager.getPlayer(status.group)
+        readonly property var track: status.player ? status.player.currentTrack : null
+        readonly property real total: durationControl.value || 0
+        readonly property real position: playPositionControl.value || 0
+        property bool showRemaining: true
+
+        function formatTime(seconds) {
+            const value = Math.max(0, Math.floor(seconds));
+            const minutes = Math.floor(value / 60);
+            const rest = value % 60;
+            return minutes + ":" + (rest < 10 ? "0" : "") + rest;
+        }
+
+        Layout.fillHeight: true
+        Layout.fillWidth: true
+
+        RowLayout {
+            anchors.fill: parent
+            spacing: 5
+
+            Rectangle {
+                Layout.preferredHeight: 26
+                Layout.preferredWidth: 26
+                border.color: status.accent
+                border.width: 1
+                color: Qt.alpha(status.accent, 0.16)
+                radius: 7
+
+                Text {
+                    anchors.centerIn: parent
+                    color: "#ffffff"
+                    font.bold: true
+                    font.pixelSize: 11
+                    text: status.number
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                Text {
+                    Layout.fillWidth: true
+                    color: (status.player?.isLoaded && status.track?.title) ? "#ffffff" : "#8c96a5"
+                    elide: Text.ElideRight
+                    font.bold: true
+                    font.pixelSize: 11
+                    text: (status.player?.isLoaded && status.track?.title) ? status.track.title : qsTr("No track")
+                }
+                Text {
+                    Layout.fillWidth: true
+                    color: status.accent
+                    elide: Text.ElideRight
+                    font.pixelSize: 8
+                    text: status.track?.artist ? status.track.artist : qsTr("Tap LOAD")
+                }
+            }
+
+            ColumnLayout {
+                spacing: 0
+
+                Text {
+                    Layout.alignment: Qt.AlignRight
+                    color: bpmControl.value > 0 ? "#ffffff" : "#7e8796"
+                    font.bold: true
+                    font.pixelSize: 10
+                    text: bpmControl.value > 0 ? bpmControl.value.toFixed(1) + " BPM" : "-- BPM"
+                }
+                Text {
+                    Layout.alignment: Qt.AlignRight
+                    color: status.showRemaining ? "#b9c2cf" : "#8c96a5"
+                    font.pixelSize: 9
+                    text: status.total > 0 ? (status.showRemaining ? "-" + status.formatTime(status.total * (1 - status.position)) : status.formatTime(status.total * status.position)) : "--:--"
+                }
+            }
+        }
+
+        TapHandler {
+            onTapped: status.showRemaining = !status.showRemaining
+        }
+
+        Mixxx.ControlProxy {
+            id: bpmControl
+
+            group: status.group
+            key: "bpm"
+        }
+        Mixxx.ControlProxy {
+            id: durationControl
+
+            group: status.group
+            key: "duration"
+        }
+        Mixxx.ControlProxy {
+            id: playPositionControl
+
+            group: status.group
+            key: "playposition"
+            updateInterval: 100
+        }
+    }
+
+
+
 
     // The FX and sampler panels are bottom sheets, opened from their flags so
     // the top bar, the menu and controller mappings all share one state.
@@ -449,122 +569,7 @@ Item {
         }
     }
 
-    // ================= DECK STATUS (TOP BAR) =================
-    component DeckStatus: Item {
-        id: status
 
-        required property string group
-        required property int number
-
-        readonly property color accent: {
-            switch (status.number) {
-            case 2: return "#ff6d00";
-            case 3: return "#00e676";
-            case 4: return "#e040fb";
-            default: return "#00b0ff";
-            }
-        }
-        readonly property var player: Mixxx.PlayerManager.getPlayer(status.group)
-        readonly property var track: status.player ? status.player.currentTrack : null
-        readonly property real total: durationControl.value || 0
-        readonly property real position: playPositionControl.value || 0
-        property bool showRemaining: true
-
-        function formatTime(seconds) {
-            const value = Math.max(0, Math.floor(seconds));
-            const minutes = Math.floor(value / 60);
-            const rest = value % 60;
-            return minutes + ":" + (rest < 10 ? "0" : "") + rest;
-        }
-
-        Layout.fillHeight: true
-        Layout.fillWidth: true
-
-        RowLayout {
-            anchors.fill: parent
-            spacing: 5
-
-            Rectangle {
-                Layout.preferredHeight: 26
-                Layout.preferredWidth: 26
-                border.color: status.accent
-                border.width: 1
-                color: Qt.alpha(status.accent, 0.16)
-                radius: 7
-
-                Text {
-                    anchors.centerIn: parent
-                    color: "#ffffff"
-                    font.bold: true
-                    font.pixelSize: 11
-                    text: status.number
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 0
-
-                Text {
-                    Layout.fillWidth: true
-                    color: (status.player?.isLoaded && status.track?.title) ? "#ffffff" : "#8c96a5"
-                    elide: Text.ElideRight
-                    font.bold: true
-                    font.pixelSize: 11
-                    text: (status.player?.isLoaded && status.track?.title) ? status.track.title : qsTr("No track")
-                }
-                Text {
-                    Layout.fillWidth: true
-                    color: status.accent
-                    elide: Text.ElideRight
-                    font.pixelSize: 8
-                    text: status.track?.artist ? status.track.artist : qsTr("Tap LOAD")
-                }
-            }
-
-            ColumnLayout {
-                spacing: 0
-
-                Text {
-                    Layout.alignment: Qt.AlignRight
-                    color: bpmControl.value > 0 ? "#ffffff" : "#7e8796"
-                    font.bold: true
-                    font.pixelSize: 10
-                    text: bpmControl.value > 0 ? bpmControl.value.toFixed(1) + " BPM" : "-- BPM"
-                }
-                Text {
-                    Layout.alignment: Qt.AlignRight
-                    color: status.showRemaining ? "#b9c2cf" : "#8c96a5"
-                    font.pixelSize: 9
-                    text: status.total > 0 ? (status.showRemaining ? "-" + status.formatTime(status.total * (1 - status.position)) : status.formatTime(status.total * status.position)) : "--:--"
-                }
-            }
-        }
-
-        TapHandler {
-            onTapped: status.showRemaining = !status.showRemaining
-        }
-
-        Mixxx.ControlProxy {
-            id: bpmControl
-
-            group: status.group
-            key: "bpm"
-        }
-        Mixxx.ControlProxy {
-            id: durationControl
-
-            group: status.group
-            key: "duration"
-        }
-        Mixxx.ControlProxy {
-            id: playPositionControl
-
-            group: status.group
-            key: "playposition"
-            updateInterval: 100
-        }
-    }
 
     // ================= MENU =================
     Popup {
@@ -765,12 +770,15 @@ Item {
 
                         Layout.fillWidth: true
                         Layout.preferredHeight: 44
-                        backgroundColor: show4DecksButton.checked ? Qt.alpha(Theme.accentColor, 0.28) : "#151922"
+                        backgroundColor: root.show4decks ? Qt.alpha(Theme.accentColor, 0.28) : "#151922"
                         checkable: true
+                        checked: root.show4decks
                         font.pixelSize: 11
-                        normalColor: show4DecksButton.checked ? Theme.accentColor : "#d6dce6"
-                        text: show4DecksButton.checked ? qsTr("4 DECKS · ON") : qsTr("4 DECKS")
+                        normalColor: root.show4decks ? Theme.accentColor : "#d6dce6"
+                        text: root.show4decks ? qsTr("4 DECKS · ON") : qsTr("4 DECKS")
                         visible: root.width >= 760 && root.topBarItemShown("4d")
+
+                        onClicked: root.show4decks = !root.show4decks
                     }
                     Skin.Button {
                         Layout.fillWidth: true

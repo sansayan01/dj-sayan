@@ -14,6 +14,10 @@ Item {
     id: root
 
     property var sidebar: librarySources.sidebar()
+    property bool acceptsController: true
+    property string loadTarget: ""
+    signal trackLoaded(string group)
+
 
     function applySearch() {
         searchDebounce.stop();
