@@ -165,7 +165,7 @@ Item {
             id: toolbar
 
             color: Theme.toolbarBackgroundColor
-            height: (root.viewMode === 1 && root.isLandscape && !root.navOpen) ? 0 : 48
+            height: 48
             radius: 1
             visible: height > 0
             width: parent.width
@@ -461,10 +461,26 @@ Item {
             }
         }
 
-        Skin.EffectRow {
-            id: effects
-            visible: root.showEffects && !fxStationLoader.covering
+        Item {
+            id: effectsOverlay
+
+            // 1 instead of 0: a zero-height item is never painted
+            height: 1
             width: parent.width
+            z: 80
+
+            Skin.EffectRow {
+                id: effects
+                visible: root.showEffects && !fxStationLoader.covering
+                width: parent.width
+            }
+
+            Rectangle {
+                anchors.fill: effects
+                color: Theme.ink900
+                visible: effects.visible
+                z: -1
+            }
         }
 
         Skin.SamplerRow {

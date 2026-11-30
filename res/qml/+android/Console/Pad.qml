@@ -96,12 +96,19 @@ Item {
         anchors.fill: parent
 
         onClicked: {
-            if (root.isSet) {
+            // Pulse the trigger: setParameter() never toggles a push button,
+            // so the key has to be released again by hand.
+            if (enabledControl.value > 0) {
                 activateControl.parameter = 1;
+                activateControl.parameter = 0;
             } else {
                 setControl.parameter = 1;
+                setControl.parameter = 0;
             }
         }
-        onPressAndHold: clearControl.parameter = 1
+        onPressAndHold: {
+            clearControl.parameter = 1;
+            clearControl.parameter = 0;
+        }
     }
 }

@@ -123,15 +123,22 @@ Item {
         key: "hotcue_8_clear"
     }
 
+    // Push buttons are not toggled by setParameter(), so every clear has to be
+    // released again after it fired.
+    function pulseControl(control) {
+        control.parameter = 1;
+        control.parameter = 0;
+    }
+
     function clearHotcues() {
-        clearProxy1.value = 1;
-        clearProxy2.value = 1;
-        clearProxy3.value = 1;
-        clearProxy4.value = 1;
-        clearProxy5.value = 1;
-        clearProxy6.value = 1;
-        clearProxy7.value = 1;
-        clearProxy8.value = 1;
+        pulseControl(clearProxy1);
+        pulseControl(clearProxy2);
+        pulseControl(clearProxy3);
+        pulseControl(clearProxy4);
+        pulseControl(clearProxy5);
+        pulseControl(clearProxy6);
+        pulseControl(clearProxy7);
+        pulseControl(clearProxy8);
     }
 
     function remainingText() {
@@ -153,7 +160,7 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         clip: true
-        height: 27
+        height: 22
 
         Rectangle {
             anchors.fill: parent
@@ -171,7 +178,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             color: root.accent
-            opacity: loadedControl.value > 0 ? 0.22 : 0
+            opacity: loadedControl.value > 0 ? 0.30 : 0
         }
     }
 
@@ -182,7 +189,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: overview.bottom
-        height: 32
+        height: 26
 
         Rectangle {
             id: bpmBadge
@@ -262,7 +269,7 @@ Item {
         anchors.right: parent.right
         anchors.top: trackLine.bottom
         group: root.group
-        height: 29
+        height: 24
         isTouchMode: true
         showHud: false
     }
@@ -274,7 +281,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: wave.bottom
-        height: 29
+        height: 26
 
         Text {
             id: loopLeft
@@ -296,7 +303,7 @@ Item {
             anchors.right: loopRight.left
             anchors.rightMargin: 4
             anchors.verticalCenter: parent.verticalCenter
-            height: 25
+            height: 22
             spacing: 2
 
             Repeater {
@@ -351,6 +358,7 @@ Item {
                         anchors.fill: parent
                         activeColor: root.accent
                         group: root.group
+                        hold: modelData.key.indexOf("beatloop") === 0
                         key: modelData.key
                         label: modelData.label
                         labelSize: 10
@@ -428,7 +436,7 @@ Item {
                     labelSize: 14
                     width: 26
 
-                    onClicked: loopInControl.parameter = 1
+                    onClicked: pulseControl(loopInControl)
                 }
 
                 Console.Plate {
@@ -575,7 +583,7 @@ Item {
                     model: 8
 
                     Item {
-                        height: 28
+                        height: 24
                         width: (padGrid.width - 2) / 2
 
                         Console.Pad {
@@ -597,7 +605,7 @@ Item {
 
                 Console.Plate {
                     borderColor: "#2E2E2E"
-                    height: 27
+                    height: 22
                     label: qsTr("CLEAR")
                     labelSize: 10
                     textColor: root.accent
@@ -608,7 +616,7 @@ Item {
 
                 Console.Plate {
                     borderColor: "#2E2E2E"
-                    height: 27
+                    height: 22
                     label: qsTr("FX")
                     labelSize: 10
                     width: parent.width
@@ -616,7 +624,7 @@ Item {
 
                 Console.Plate {
                     borderColor: "#2E2E2E"
-                    height: 27
+                    height: 22
                     label: qsTr("SAMPLER")
                     labelSize: 10
                     width: parent.width
@@ -632,7 +640,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        height: 41
+        height: 34
 
         Row {
             anchors.fill: parent
@@ -649,7 +657,7 @@ Item {
                 labelSize: 15
                 width: 30
 
-                onClicked: beatjumpBackControl.parameter = 1
+                onClicked: pulseControl(beatjumpBackControl)
             }
 
             Console.Round {
@@ -669,7 +677,7 @@ Item {
                 labelSize: 15
                 width: 30
 
-                onClicked: beatjumpForwardControl.parameter = 1
+                onClicked: pulseControl(beatjumpForwardControl)
             }
 
             Console.Plate {
@@ -694,7 +702,7 @@ Item {
                 textColor: root.accent
                 width: 38
 
-                onClicked: reloopControl.parameter = 1
+                onClicked: pulseControl(reloopControl)
             }
 
             Console.Plate {
@@ -704,7 +712,7 @@ Item {
                 labelSize: 10
                 width: 44
 
-                onClicked: syncControl.parameter = 1
+                onClicked: syncControl.parameter = syncControl.parameter > 0 ? 0 : 1
             }
 
             Console.Plate {

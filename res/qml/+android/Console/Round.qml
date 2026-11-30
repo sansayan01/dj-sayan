@@ -45,7 +45,7 @@ Rectangle {
                 const ctx = getContext("2d");
                 ctx.clearRect(0, 0, width, height);
                 ctx.fillStyle = root.on ? "#F2A63B" : "#F1ECE3";
-                if (root.on && root.toggle) {
+                if (root.on) {
                     ctx.fillRect(2, 1, 4, 12);
                     ctx.fillRect(8, 1, 4, 12);
                 } else {
@@ -74,10 +74,12 @@ Rectangle {
         anchors.fill: parent
 
         onClicked: {
-            if (root.toggle) {
-                control.parameter = root.on ? 0 : 1;
-            } else if (!root.momentary) {
-                control.parameter = 1;
+            // A latching push button is not toggled by setParameter(), so the
+            // new state is derived from the current one.
+            // Read the control itself: the `on` property is a binding and can
+            // still hold the previous state inside this handler.
+            if (!root.momentary) {
+                control.parameter = control.parameter > 0 ? 0 : 1;
             }
         }
         onPressed: {

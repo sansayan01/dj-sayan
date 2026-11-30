@@ -22,6 +22,13 @@ Item {
     implicitHeight: columnLayout ? 411 : 160
     implicitWidth: columnLayout ? 210 : 320
 
+    // Vertical rhythm of the column, from the top row down to the crossfader.
+    readonly property real rowGap: 5
+    readonly property real knobRowTop: topRow.y + topRow.height + rowGap
+    readonly property real toneTop: knobRowTop + filterRow.height + 4
+    readonly property real faderTop: toneTop + 74
+    readonly property real faderHeight: Math.max(70, crossBlock.y - samplerRow.height - 14 - faderTop)
+
     component KnobCell: Item {
         property string caption: ""
         property string controlGroup: ""
@@ -52,11 +59,40 @@ Item {
         }
     }
 
+    // The tri-colour level ring around the master volume, as in the reference.
+    component LevelRing: Canvas {
+        property int ringSize: 74
+
+        height: ringSize
+        width: ringSize
+
+        onPaint: {
+            const ctx = getContext("2d");
+            const cx = width / 2;
+            const cy = height / 2;
+            const r = Math.min(width, height) / 2 - 3;
+            const start = Math.PI * 0.75;
+            const sweep = Math.PI * 1.5;
+            const bands = [["#2ED3E6", 0.0, 0.62], ["#F2C744", 0.62, 0.85], ["#F0523C", 0.85, 1.0]];
+            ctx.clearRect(0, 0, width, height);
+            ctx.lineWidth = 4;
+            ctx.lineCap = "butt";
+            for (let i = 0; i < bands.length; i++) {
+                ctx.beginPath();
+                ctx.strokeStyle = bands[i][0];
+                ctx.globalAlpha = 0.85;
+                ctx.arc(cx, cy, r, start + sweep * bands[i][1], start + sweep * bands[i][2]);
+                ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+        }
+    }
+
     component MeterBar: Item {
         property string controlGroup: ""
         property color tint: "#00DEFF"
 
-        height: parent ? parent.height : 100
+        height: root.faderHeight
         width: 5
 
         Mixxx.ControlProxy {
@@ -71,10 +107,10 @@ Item {
 
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: index / 18 < meterValue.value ? (index > 14 ? "#FF3B30" : (index > 11 ? "#FFD234" : tint)) : "#1E1E1E"
+                color: index / 18 < meterValue.value ? (index > 14 ? "#FF3B30" : (index > 11 ? "#FFD234" : "#4CD964")) : "#1E1E1E"
                 height: 4
                 width: 5
-                y: parent.height - (index + 1) * 7
+                y: parent.height - (index + 1) * (parent.height / 18)
             }
         }
     }
@@ -107,8 +143,9 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         anchors.topMargin: 6
-        height: 32
+        height: 34
         spacing: 4
+        width: parent.width - 16
 
         Console.Plate {
             borderColor: "#2E2E2E"
@@ -162,8 +199,8 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: topRow.bottom
-        anchors.topMargin: 8
-        height: 42
+        anchors.topMargin: root.rowGap
+        height: 46
         spacing: 6
 
         KnobCell {
@@ -171,7 +208,7 @@ Item {
             caption: qsTr("FILTER")
             controlGroup: "[QuickEffectRack1_" + root.groups[0] + "]"
             controlKey: "super1"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
@@ -179,7 +216,7 @@ Item {
             caption: qsTr("GAIN")
             controlGroup: root.groups[0]
             controlKey: "pregain"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
@@ -187,7 +224,7 @@ Item {
             caption: qsTr("GAIN")
             controlGroup: root.groups[1]
             controlKey: "pregain"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
@@ -195,7 +232,7 @@ Item {
             caption: qsTr("FILTER")
             controlGroup: "[QuickEffectRack1_" + root.groups[1] + "]"
             controlKey: "super1"
-            knobSize: 32
+            knobSize: 34
         }
     }
 
@@ -205,9 +242,15 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: filterRow.bottom
-        anchors.topMargin: 6
-        height: 68
-        width: 74
+        anchors.topMargin: 4
+        height: 76
+        width: 76
+
+        LevelRing {
+            anchors.horizontalCenter: parent.horizontalCenter
+            ringSize: 74
+            y: -2
+        }
 
         Console.Knob {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -215,8 +258,8 @@ Item {
             arc: true
             group: "[Master]"
             key: "gain"
-            size: 54
-            y: 0
+            size: 56
+            y: 6
         }
 
         Text {
@@ -234,30 +277,40 @@ Item {
         id: toneLeft
 
         anchors.left: parent.left
-        anchors.leftMargin: 4
+        anchors.leftMargin: 2
         anchors.top: filterRow.bottom
-        anchors.topMargin: 14
-        spacing: 10
+        anchors.topMargin: 6
+        spacing: 0
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#8A8A8A"
+            font.family: Theme.fontFamily
+            font.pixelSize: 8
+            height: 12
+            text: qsTr("EQ")
+            width: 40
+        }
 
         KnobCell {
             caption: qsTr("TREBLE")
             controlGroup: root.groups[0]
             controlKey: "filterHigh"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
             caption: qsTr("MID")
             controlGroup: root.groups[0]
             controlKey: "filterMid"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
             caption: qsTr("BASS")
             controlGroup: root.groups[0]
             controlKey: "filterLow"
-            knobSize: 32
+            knobSize: 34
         }
     }
 
@@ -265,30 +318,40 @@ Item {
         id: toneRight
 
         anchors.right: parent.right
-        anchors.rightMargin: 4
+        anchors.rightMargin: 2
         anchors.top: filterRow.bottom
-        anchors.topMargin: 14
-        spacing: 10
+        anchors.topMargin: 6
+        spacing: 0
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#8A8A8A"
+            font.family: Theme.fontFamily
+            font.pixelSize: 8
+            height: 12
+            text: qsTr("EQ")
+            width: 40
+        }
 
         KnobCell {
             caption: qsTr("TREBLE")
             controlGroup: root.groups[1]
             controlKey: "filterHigh"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
             caption: qsTr("MID")
             controlGroup: root.groups[1]
             controlKey: "filterMid"
-            knobSize: 32
+            knobSize: 34
         }
 
         KnobCell {
             caption: qsTr("BASS")
             controlGroup: root.groups[1]
             controlKey: "filterLow"
-            knobSize: 32
+            knobSize: 34
         }
     }
 
@@ -299,9 +362,8 @@ Item {
         anchors.left: fader1.left
         anchors.leftMargin: -11
         controlGroup: root.groups[0]
-        height: 104
         tint: root.deck1Accent
-        y: 196
+        y: root.faderTop
     }
 
     MeterBar {
@@ -310,9 +372,8 @@ Item {
         anchors.left: fader2.right
         anchors.leftMargin: 6
         controlGroup: root.groups[1]
-        height: 104
         tint: root.deck2Accent
-        y: 196
+        y: root.faderTop
     }
 
     Console.Fader {
@@ -322,11 +383,11 @@ Item {
         group: root.groups[0]
         handleHeight: 18
         handleWidth: 28
-        height: 128
+        height: root.faderHeight
         key: "volume"
         width: 28
-        x: root.width / 2 - 46
-        y: 200
+        x: root.width / 2 - 44
+        y: root.faderTop
     }
 
     Console.Fader {
@@ -336,11 +397,11 @@ Item {
         group: root.groups[1]
         handleHeight: 18
         handleWidth: 28
-        height: 128
+        height: root.faderHeight
         key: "volume"
         width: 28
-        x: root.width / 2 + 18
-        y: 200
+        x: root.width / 2 + 16
+        y: root.faderTop
     }
 
     // Ruler ticks beside the fader tracks.
@@ -353,12 +414,12 @@ Item {
             ctx.strokeStyle = "#2C2C2C";
             ctx.lineWidth = 1;
             for (let i = 0; i < 22; i++) {
-                const yy = 200 + i * 6;
+                const yy = root.faderTop + i * (root.faderHeight / 22);
                 ctx.beginPath();
-                ctx.moveTo(root.width / 2 - 64, yy);
-                ctx.lineTo(root.width / 2 - 56, yy);
-                ctx.moveTo(root.width / 2 + 56, yy);
-                ctx.lineTo(root.width / 2 + 64, yy);
+                ctx.moveTo(root.width / 2 - 62, yy);
+                ctx.lineTo(root.width / 2 - 54, yy);
+                ctx.moveTo(root.width / 2 + 54, yy);
+                ctx.lineTo(root.width / 2 + 62, yy);
                 ctx.stroke();
             }
         }
@@ -370,9 +431,9 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: crossBlock.top
-        anchors.bottomMargin: 6
-        height: 34
-        spacing: 92
+        anchors.bottomMargin: 4
+        height: 32
+        spacing: 82
 
         Console.Plate {
             borderColor: root.deck1Accent
@@ -411,7 +472,7 @@ Item {
 
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 4
-        height: 30
+        height: 28
         width: parent.width - 8
 
         Text {
@@ -434,18 +495,8 @@ Item {
 
         Console.Crossfader {
             anchors.centerIn: parent
-            height: 26
+            height: 24
             width: parent.width - 64
-        }
-    }
-
-    // Tick marks under the faders, a small detail of the reference.
-    Canvas {
-        anchors.fill: parent
-
-        onPaint: {
-            const ctx = getContext("2d");
-            ctx.clearRect(0, 0, width, height);
         }
     }
 }
