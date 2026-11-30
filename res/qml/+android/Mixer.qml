@@ -124,8 +124,8 @@ Item {
             accent: root.deck1Accent
             group: root.groups[0]
             height: fader1.height
-            width: 4
-            x: 6
+            width: 3
+            x: fader1.x - 6
             y: fader1.y
         }
 
@@ -133,8 +133,8 @@ Item {
             accent: root.deck2Accent
             group: root.groups[1]
             height: fader2.height
-            width: 4
-            x: parent.width - 10
+            width: 3
+            x: fader2.x + fader2.width + 3
             y: fader2.y
         }
 

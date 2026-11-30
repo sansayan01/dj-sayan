@@ -77,6 +77,26 @@ Item {
         }
     }
 
+    Text {
+        anchors.left: parent.left
+        anchors.leftMargin: -2
+        anchors.verticalCenter: parent.verticalCenter
+        color: root.leftColor
+        font.pixelSize: 8
+        opacity: 0.7
+        text: "◀"
+    }
+
+    Text {
+        anchors.right: parent.right
+        anchors.rightMargin: -2
+        anchors.verticalCenter: parent.verticalCenter
+        color: root.rightColor
+        font.pixelSize: 8
+        opacity: 0.7
+        text: "▶"
+    }
+
     MouseArea {
         anchors.fill: parent
         preventStealing: true

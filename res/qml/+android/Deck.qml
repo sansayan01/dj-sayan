@@ -266,6 +266,24 @@ Item {
             anchors.top: parent.top
             width: parent.width - main.tempoWidth - main.hotcueWidth - 16
 
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 6
+                anchors.bottom: spinny.bottom
+                color: Theme.muted2
+                font.pixelSize: 7
+                text: root.mirror ? "-REV" : "+FWD"
+            }
+
+            Text {
+                anchors.right: parent.right
+                anchors.rightMargin: 6
+                anchors.bottom: spinny.bottom
+                color: Theme.muted2
+                font.pixelSize: 7
+                text: root.mirror ? "+FWD" : "-REV"
+            }
+
             DeckComponent.Spinny {
                 id: spinny
 
