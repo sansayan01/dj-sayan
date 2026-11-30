@@ -17,7 +17,7 @@ Item {
     readonly property color deck2Accent: Theme.muted
 
     implicitHeight: columnLayout ? 420 : 132
-    implicitWidth: columnLayout ? 300 : 320
+    implicitWidth: columnLayout ? 121 : 320
     height: implicitHeight
 
     Rectangle {
@@ -122,16 +122,18 @@ Item {
     }
 
     // ================= LANDSCAPE: vertical column mixer =================
+    // ================= LANDSCAPE: two channel columns, no crossfader =================
+    // The crossfader lives in the transport bar under the decks.
     Item {
         id: landscapeLayout
 
-        visible: root.columnLayout
         anchors.fill: parent
+        visible: root.columnLayout
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 6
-            spacing: 4
+            anchors.margins: 3
+            spacing: 3
 
             ChannelColumn {
                 Layout.fillHeight: true
@@ -141,42 +143,10 @@ Item {
                 label: "1"
             }
 
-            Item {
-                id: crossfaderColumn
-
+            Rectangle {
                 Layout.fillHeight: true
-                Layout.preferredWidth: 54
-
-                Skin.ControlFader {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
-                    anchors.bottom: label.bottom
-                    anchors.topMargin: 6
-                    width: 44
-                    bar.color: Theme.crossfaderBarColor
-                    bar.start: 0.5
-                    bg: Theme.imgCrossfaderBackground
-                    fg: Theme.imgCrossfaderHandle
-                    group: "[Master]"
-                    key: "crossfader"
-                    orientation: Qt.Vertical
-
-                    handleImage {
-                        width: 40
-                    }
-                }
-
-                Text {
-                    id: label
-
-                    anchors.bottom: parent.bottom
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottomMargin: 2
-                    color: Theme.muted
-                    font.bold: true
-                    font.pixelSize: Theme.fontMicro
-                    text: "XF"
-                }
+                Layout.preferredWidth: 1
+                color: Theme.hair
             }
 
             ChannelColumn {
@@ -296,26 +266,92 @@ Item {
         }
     }
 
-    // A channel column as used by the landscape mixer: EQ knobs on top,
-    // thumb-sized volume fader below.
+    // A channel column as used by the landscape mixer: the three EQ knobs
+    // stacked on top, the volume fader under them and the cue button at the
+    // bottom, exactly one channel wide.
     component ChannelColumn: ColumnLayout {
         id: column
 
         required property color accent
         required property string group
         required property string label
-        spacing: 3
+
+        spacing: 2
 
         Text {
             Layout.alignment: Qt.AlignHCenter
             color: column.accent
             font.bold: true
+            font.family: "monospace"
             font.pixelSize: Theme.fontLabel
             text: column.label
         }
 
-        // Landscape column has no width for a bar beside the fader, so the
-        // level sits under the channel digit.
+        Repeater {
+            model: [
+                {
+                    "label": "H",
+                    "key": "parameter3",
+                    "status": "button_parameter3"
+                },
+                {
+                    "label": "M",
+                    "key": "parameter2",
+                    "status": "button_parameter2"
+                },
+                {
+                    "label": "L",
+                    "key": "parameter1",
+                    "status": "button_parameter1"
+                }
+            ]
+
+            Item {
+                required property var modelData
+
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredHeight: 32
+                Layout.preferredWidth: 32
+                height: 32
+                width: 32
+
+                Skin.EqKnob {
+                    anchors.centerIn: parent
+                    height: 32
+                    knob.color: column.accent
+                    knob.group: "[EqualizerRack1_" + column.group + "_Effect1]"
+                    knob.key: modelData.key
+                    statusKey: modelData.status
+                    width: 32
+                }
+            }
+        }
+
+        Skin.ControlFader {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            Layout.minimumHeight: 60
+            bar.color: column.accent
+            bg: Theme.imgVolumeSliderBackground
+            group: column.group
+            key: "volume"
+            orientation: Qt.Vertical
+
+            handleImage {
+                width: Math.max(22, parent.width * 0.8)
+            }
+        }
+
+        Skin.ControlButton {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 22
+            activeColor: Theme.amber
+            group: column.group
+            key: "pfl"
+            text: "CUE"
+            toggleable: true
+        }
+
         Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 4
@@ -341,58 +377,6 @@ Item {
                 height: 3
                 radius: 2
                 width: Math.max(0, Math.min(1, columnMeter.parameter)) * parent.width
-            }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 0
-
-            Repeater {
-                model: [
-                    { label: "H", key: "parameter3", status: "button_parameter3" },
-                    { label: "M", key: "parameter2", status: "button_parameter2" },
-                    { label: "L", key: "parameter1", status: "button_parameter1" }
-                ]
-
-                ColumnLayout {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    spacing: 0
-
-                    Skin.EqKnob {
-                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                        knob.color: column.accent
-                        knob.group: "[EqualizerRack1_" + column.group + "_Effect1]"
-                        knob.key: modelData.key
-                        statusKey: modelData.status
-                        width: Math.min(42, parent.width)
-                        height: Math.min(42, parent.width)
-                    }
-
-                    Text {
-                        Layout.alignment: Qt.AlignHCenter
-                        color: Theme.muted
-                        font.bold: true
-                        font.pixelSize: Theme.fontMicro
-                        text: modelData.label
-                    }
-                }
-            }
-        }
-
-        Skin.ControlFader {
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-            Layout.minimumHeight: 80
-            bar.color: column.accent
-            bg: Theme.imgVolumeSliderBackground
-            group: column.group
-            key: "volume"
-            orientation: Qt.Vertical
-
-            handleImage {
-                width: Math.max(24, parent.width * 0.8)
             }
         }
     }

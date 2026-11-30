@@ -1,921 +1,311 @@
 import "." as Skin
+import "Deck" as DeckComponent
 import Mixxx 1.0 as Mixxx
-import Mixxx.Controls 1.0 as MixxxControls
-import Qt5Compat.GraphicalEffects
 import QtQuick 2.12
-import QtQuick.Layouts
-import QtQuick.Shapes
-import QtQuick.Controls 2.12
-import QtQml.Models // DelegateChoice for Qt >= 6.9
-import Qt.labs.qmlmodels // DelegateChooser
 import "Theme"
 
-import "Deck" as DeckComponent
-
+// Phone deck, laid out like the landscape console: a header with the deck
+// number, the track and its key, a rail of pages on the outer edge, and the
+// platter with its pitch fader on the inside. The pads live on the rail pages
+// so the platter keeps the height it needs.
 Item {
     id: root
 
-    enum Cardinality {
-        North,
-        East,
-        South,
-        West
-    }
-
-    readonly property var currentTrack: deckPlayer.currentTrack
-    property var deckPlayer: Mixxx.PlayerManager.getPlayer(group)
-    property bool editMode: false
     required property string group
+    property bool mirror: false
+    property bool editMode: false
     property bool minimized: false
-    property int mobilePadView: 0 // 0: Hotcue & Stem, 1: Loop
-    clip: true
+    property var applicationWindow: null
+    // 0: deck, 1: cues, 2: loop, 3: eq, 4: fx
+    property int page: 0
 
     signal toggleFocus
 
-    function serializeModel(item) {
-        let result = new Array();
-        for (let i = 0; i < item.count; i++) {
-            let child = item.get(i);
-            let object = {
-                type: child.type
-            };
-            if (child.items !== undefined) {
-                object.items = serializeModel(child.items);
-            }
-            result.push(object);
-        }
-        return result;
-    }
+    readonly property var deckPlayer: Mixxx.PlayerManager.getPlayer(group)
+    readonly property var currentTrack: deckPlayer ? deckPlayer.currentTrack : null
 
-    Drag.active: dragArea.drag.active
-    Drag.dragType: Drag.Automatic
-    Drag.mimeData: {
-        let data = {
-            "mixxx/player": group
-        };
-        const trackLocationUrl = currentTrack.trackLocationUrl;
-        if (trackLocationUrl)
-            data["text/uri-list"] = trackLocationUrl.toString();
-
-        return data;
-    }
-    Drag.supportedActions: Qt.CopyAction
-
-    Component.onCompleted: {
-        // Mobile-first deck: info bar, deck tools, a large jog wheel beside the
-        // tempo fader, thumb-reachable transport, then the pads row.
-        itemModel.append({
-            "type": "column",
-            "items": [
-                { "type": "info" },
-                { "type": "toolbar" },
-                { "type": "waveformOverview" },
-                {
-                    "type": "row",
-                    "stretch": true,
-                    "items": [
-                        { "type": "spinny" },
-                        {
-                            "type": "tempo",
-                            "minWidth": 180
-                        }
-                    ]
-                },
-                {
-                    "type": "row",
-                    "items": [
-                        { "type": "play" },
-                        { "type": "cue" },
-                        { "type": "sync" }
-                    ]
-                },
-                {
-                    "type": "row",
-                    "items": [
-                        { "type": "hotcueAndStem" },
-                        { "type": "loop" }
-                    ]
-                }
-            ]
-        });
-        minimizedItemModel.append({
-            "type": "row",
-            "items": [
-                {
-                    "type": "column",
-                    "items": [
-                        {
-                            "type": "play"
-                        },
-                        {
-                            "type": "cue"
-                        }
-                    ]
-                },
-                {
-                    "type": "column",
-                    "items": [
-                        {
-                            "type": "info"
-                        },
-                        {
-                            "type": "waveformOverview"
-                        }
-                    ]
-                }
-            ]
-        });
-    }
-    Component.onDestruction: {
-        // TODO to be saved by setting editor
-        console.log(`normal interface for ${root.group}:`, JSON.stringify(serializeModel(itemModel)));
-        console.log(`minimized interface for ${root.group}:`, JSON.stringify(serializeModel(minimizedItemModel)));
-    }
-
-    Skin.SectionBackground {
+    Rectangle {
         anchors.fill: parent
+        color: Theme.ink900
     }
-    Mixxx.ControlProxy {
-        id: trackLoadedControl
 
+    DeckComponent.InfoBar {
+        id: header
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        editMode: root.editMode
         group: root.group
-        key: "track_loaded"
-    }
-    MouseArea {
-        id: dragArea
+        height: 36
+        minimized: root.minimized
+        rightColumnWidth: 0
 
-        anchors.fill: root
-        // Moving the deck is a layout edit: in normal use a drag that
-        // misses a control used to carry the whole deck away
-        drag.target: root.editMode ? root : null
-        enabled: root.editMode
-    }
-    Skin.SectionBackground {
-        anchors.fill: parent
-    }
-    ListModel {
-        id: itemModel
-
-        dynamicRoles: true
-    }
-    ListModel {
-        id: minimizedItemModel
-
-    }
-    DelegateChooser {
-        id: deckItemDelegate
-
-        role: "type"
-
-        DelegateChoice {
-            roleValue: "info"
-
-            LayoutItem {
-                Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 28 : 36
-                editOverlay.visible: false
-
-                DeckComponent.InfoBar {
-                    id: infoBar
-
-                    anchors.fill: parent
-                    editMode: root.editMode
-                    group: root.group
-                    minimized: root.minimized
-                    rightColumnWidth: 105
-
-                    TapHandler {
-                        onTapped: {
-                            // Tapping deck info bar can signal deck focus
-                        }
-                    }
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "loop"
-
-            LayoutItem {
-                Layout.fillWidth: true
-                Layout.maximumWidth: 185
-                Layout.minimumWidth: 120
-                editLabel.color: Theme.white
-                editLabel.font.capitalization: Font.AllUppercase
-                editLabel.text: "Loop"
-                editOverlay.color: Theme.midGray
-                // Bigger pads on tall (landscape) decks for real thumb targets.
-                height: Math.max(56, Math.min(170, root.height * 0.18))
-                visible: root.width >= 520 || root.mobilePadView === 1
-
-                DeckComponent.Loop {
-                    anchors.fill: parent
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "beatjump"
-
-            LayoutItem {
-                Layout.preferredWidth: 120
-                editLabel.color: Theme.white
-                editLabel.font.capitalization: Font.AllUppercase
-                editLabel.text: "Beatjump"
-                editOverlay.color: Theme.midGray
-                height: 92
-
-                DeckComponent.BeatJump {
-                    anchors.fill: parent
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "waveformOverview"
-
-            LayoutItem {
-                Layout.fillHeight: false
-                Layout.fillWidth: true
-                Layout.preferredHeight: root.height > 620 ? Math.round(root.height * 0.17) : 0
-                blurRadius: 4
-                editLabel.color: Theme.white
-                editLabel.font.pixelSize: 14
-                editLabel.text: qsTr("Waveform overview")
-                editOverlay.color: Qt.alpha('black', 0.5)
-                visible: root.height > 620
-
-                DeckComponent.WaveformOverview {
-                    anchors.fill: parent
-                    currentTrack: root.currentTrack
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "fxAssign"
-
-            LayoutItem {
-                id: holder
-
-                required property int index
-
-                Layout.alignment: Qt.AlignHCenter
-                Layout.fillHeight: true
-                editLabel.color: Theme.midGray
-                editLabel.font.capitalization: Font.AllUppercase
-                editLabel.text: qsTr("FX Assign")
-                editOverlay.color: Theme.darkGray2
-                visible: root.width >= 520
-                width: 135
-
-                DeckComponent.FXAssign {
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "tempo"
-
-            LayoutItem {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 56
-                blurRadius: 4
-                editLabel.color: Theme.white
-                editLabel.text: "Tempo"
-                editOverlay.color: Qt.alpha('black', 0.5)
-
-                DeckComponent.TempoColumn {
-                    anchors.fill: parent
-                    currentTrack: root.currentTrack
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "play"
-
-            LayoutItem {
-                Layout.fillWidth: true
-                Layout.minimumWidth: 72
-                Layout.preferredHeight: root.minimized ? 38 : 68
-                editLabel.color: Theme.white
-                editLabel.horizontalAlignment: Text.AlignHCenter
-                editLabel.text: qsTr("Play\nButton")
-                editOverlay.border.color: Theme.ink900
-                editOverlay.border.width: 2
-                editOverlay.color: Theme.darkGray2
-
-                DeckComponent.PlayButton {
-                    anchors.fill: parent
-                    group: root.group
-                    minimized: root.minimized
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "cue"
-
-            LayoutItem {
-                Layout.fillWidth: false
-                Layout.preferredHeight: root.minimized ? 38 : 68
-                Layout.preferredWidth: 56
-                editLabel.color: Theme.white
-                editLabel.horizontalAlignment: Text.AlignHCenter
-                editLabel.text: qsTr("Cue\nButton")
-                editOverlay.border.color: Theme.ink900
-                editOverlay.border.width: 2
-                editOverlay.color: Theme.darkGray2
-
-                DeckComponent.CueButton {
-                    anchors.fill: parent
-                    group: root.group
-                    minimized: root.minimized
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "spinny"
-
-            LayoutItem {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                Layout.minimumHeight: 110
-                blurRadius: 4
-                editLabel.color: Theme.midGray
-                editLabel.font.pixelSize: 14
-                editLabel.text: "Spinny"
-                editOverlay.color: Theme.muted
-                editOverlay.radius: height
-
-                DeckComponent.Spinny {
-                    anchors.fill: parent
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "sync"
-
-            LayoutItem {
-                Layout.fillWidth: false
-                Layout.preferredHeight: root.minimized ? 38 : 68
-                Layout.preferredWidth: 56
-                editLabel.color: Theme.white
-                editLabel.horizontalAlignment: Text.AlignHCenter
-                editLabel.text: qsTr("Sync\nButton")
-                editOverlay.border.color: Theme.ink900
-                editOverlay.border.width: 2
-                editOverlay.color: Theme.darkGray2
-
-                Skin.SyncButton {
-                    anchors.fill: parent
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "row"
-
-            LayoutContainer {
-                // Only rows marked "stretch" in the model absorb spare
-                // height, so it all goes to the jog wheel, not the buttons.
-                Layout.fillHeight: typeof stretch === "boolean" ? stretch : false
-                disposition: GridLayout.LeftToRight
-            }
-        }
-        DelegateChoice {
-            roleValue: "column"
-
-            LayoutContainer {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                disposition: GridLayout.TopToBottom
-            }
-        }
-        DelegateChoice {
-            roleValue: "toolbar"
-
-            LayoutItem {
-                Layout.fillWidth: true
-                Layout.minimumHeight: 28
-                blurRadius: 4
-                editLabel.color: Theme.white
-                editLabel.font.pixelSize: 14
-                editLabel.text: qsTr("Toolbar")
-                editOverlay.color: Qt.alpha('black', 0.5)
-
-                DeckComponent.Toolbar {
-                    anchors.fill: parent
-                    deck: root
-                    group: root.group
-                }
-            }
-        }
-        DelegateChoice {
-            roleValue: "hotcueAndStem"
-
-            LayoutItem {
-                Layout.fillWidth: true
-                Layout.minimumWidth: 120
-                blurRadius: 4
-                editLabel.color: Theme.white
-                editLabel.font.pixelSize: 14
-                editLabel.text: "Hotcue & Stem"
-                editOverlay.color: Qt.alpha('black', 0.5)
-                // Bigger pads on tall (landscape) decks for real thumb targets.
-                height: Math.max(56, Math.min(170, root.height * 0.18))
-                visible: root.width >= 520 || root.mobilePadView === 0
-
-                DeckComponent.HotcueAndStem {
-                    anchors.fill: parent
-                    currentTrack: root.currentTrack
-                    group: root.group
-                }
-            }
-        }
-    }
-    ColumnLayout {
-        id: grid
-
-        anchors.fill: parent
-        anchors.margins: 4
-        visible: !root.minimized
-
-        FadeBehavior on visible {
-            fadeTarget: grid
-        }
-
-        Repeater {
-            delegate: deckItemDelegate
-            model: itemModel
-        }
-    }
-    ColumnLayout {
-        id: minimizedGrid
-
-        anchors.fill: parent
-        anchors.margins: 4
-        visible: root.minimized
-
-        FadeBehavior on visible {
-            fadeTarget: minimizedGrid
-        }
-
-        Repeater {
-            delegate: deckItemDelegate
-            model: minimizedItemModel
-        }
-    }
-    Mixxx.PlayerDropArea {
-        property var candidate: null
-
-        function handleCardinalityEast(drag, modelRef, child, i, sourceIdx) {
-            let spacing = drag.source.beginDrag.x - child.x - child.width;
-            child.x += drag.source.width + spacing;
-            drag.source.beginDrag.x -= child.width + spacing;
-
-            if (drag.source.move) {
-                drag.source.move.child = i;
-                drag.source.move.count++;
-            } else {
-                drag.source.move = {
-                    ref: modelRef,
-                    source: sourceIdx,
-                    target: i,
-                    count: 1
-                };
-            }
-        }
-        function handleCardinalityNorth(drag, modelRef, child, i, sourceIdx) {
-            let spacing = child.y - drag.source.beginDrag.y - drag.source.height;
-            child.y = drag.source.beginDrag.y;
-            drag.source.beginDrag.y += child.height + spacing;
-
-            if (drag.source.move) {
-                drag.source.move.source++;
-            } else {
-                drag.source.move = {
-                    ref: modelRef,
-                    source: i,
-                    target: sourceIdx,
-                    count: 1
-                };
-            }
-        }
-        function handleCardinalitySouth(drag, modelRef, child, i, sourceIdx) {
-            let spacing = drag.source.beginDrag.y - child.y - child.height;
-            drag.source.beginDrag.y = child.y;
-            child.y += drag.source.height + spacing;
-
-            if (drag.source.move) {
-                drag.source.move.target = i;
-                drag.source.move.count++;
-            } else {
-                drag.source.move = {
-                    ref: modelRef,
-                    source: sourceIdx,
-                    target: i,
-                    count: 1
-                };
-            }
-        }
-        function handleCardinalityWest(drag, modelRef, child, i, sourceIdx) {
-            let spacing = child.x - drag.source.beginDrag.x - drag.source.width;
-            child.x -= drag.source.width + spacing;
-            drag.source.beginDrag.x += child.width + spacing;
-
-            if (drag.source.move) {
-                drag.source.move.source++;
-            } else {
-                drag.source.move = {
-                    ref: modelRef,
-                    source: i,
-                    target: sourceIdx,
-                    count: 1
-                };
-            }
-        }
-        function handleChild(i, child, sourceIdx, position) {
-            let topParent = root.minimized ? minimizedGrid : grid;
-            let itemArea = child.mapToItem(topParent, 0, 0, child.width, child.height);
-
-            if (position.x >= itemArea.x && position.x < itemArea.x + itemArea.width && position.y >= itemArea.y && position.y < itemArea.y + itemArea.height) {
-                let currentCenter = Qt.point(itemArea.x + itemArea.width / 2, itemArea.y + itemArea.height / 2);
-                let sourceCenter = drag.source.mapToItem(topParent, drag.source.width / 2, drag.source.height / 2);
-
-                if (candidate == null || candidate.target != child) {
-                    let distance = Qt.point(Math.abs(sourceCenter.x - currentCenter.x), Math.abs(sourceCenter.y - currentCenter.y));
-
-                    let cardinality;
-                    if (distance.x >= distance.y) {
-                        cardinality = sourceCenter.x > currentCenter.x ? Deck.Cardinality.East : Deck.Cardinality.West;
-                    } else {
-                        cardinality = sourceCenter.y > currentCenter.y ? Deck.Cardinality.South : Deck.Cardinality.North;
-                    }
-                    candidate = {
-                        target: child,
-                        cardinality: cardinality,
-                        completed: false
-                    };
-                    return true;
-                }
-
-                if (candidate.completed) {
-                    return true;
-                }
-
-                switch (candidate.cardinality) {
-                case Deck.Cardinality.West:
-                    candidate.completed = sourceCenter.x + drag.source.width / 2 > currentCenter.x;
-                    break;
-                case Deck.Cardinality.North:
-                    candidate.completed = drag.source.y + drag.source.height > currentCenter.y - parent.height / 2;
-                    break;
-                case Deck.Cardinality.East:
-                    candidate.completed = sourceCenter.x - drag.source.width / 2 < currentCenter.x;
-                    break;
-                case Deck.Cardinality.South:
-                    candidate.completed = drag.source.y < currentCenter.y;
-                    break;
-                default:
-                    console.error(`Unhandled cardinality value: '${candidate.cardinality}'`);
-                    return true;
-                }
-
-                if (!candidate.completed) {
-                    return true;
-                }
-
-                let delta = Qt.point(drag.source.beginDrag.x - child.x, drag.source.beginDrag.y - child.y);
-                let currentParent = drag.source.parent;
-                let reverse = [];
-                while (currentParent != topParent) {
-                    reverse.push(currentParent.index);
-                    currentParent = currentParent.parent;
-                }
-                let modelRef = root.minimized ? minimizedItemModel : itemModel;
-                while (reverse.length > 0) {
-                    modelRef = modelRef.get(reverse.pop()).items;
-                }
-
-                switch (candidate.cardinality) {
-                case Deck.Cardinality.West:
-                    handleCardinalityWest(drag, modelRef, child, i, sourceIdx);
-                    break;
-                case Deck.Cardinality.East:
-                    handleCardinalityEast(drag, modelRef, child, i, sourceIdx);
-                    break;
-                case Deck.Cardinality.North:
-                    handleCardinalityNorth(drag, modelRef, child, i, sourceIdx);
-                    break;
-                case Deck.Cardinality.South:
-                    handleCardinalitySouth(drag, modelRef, child, i, sourceIdx);
-                    break;
-                }
-                return true;
-            }
-        }
-
-        anchors.fill: parent
-        group: root.group
-
-        onEntered: {
-            candidate = null;
-        }
-        onPositionChanged: drag => {
-            if (drag.formats.includes("mixxx/player") || drag.keys.includes("mixxx/track")) {
-                return;
-            }
-
-            let parentArea = drag.source.parent.mapToItem(grid, 0, 0, drag.source.parent.width, drag.source.parent.height);
-            let position = Qt.point(drag.x, drag.y);
-            if (position.x < parentArea.x || position.x >= parentArea.x + parentArea.width || position.y < parentArea.y || position.y > parentArea.y + parentArea.height) {
-                candidate = null;
-                return;
-            }
-
-            if (!drag.source.parent.items) {
-                console.error(`No items list on the parent of ${drag.source}`);
-                candidate = null;
-                return;
-            }
-            let sourceIdx;
-            for (let i = 0; i < drag.source.parent.children.length; i++) {
-                if (drag.source.parent.children[i] == drag.source) {
-                    sourceIdx = i;
-                    break;
-                }
-            }
-            if (sourceIdx === null) {
-                console.error("Cannot find the source item in the parent's children");
-                candidate = null;
-                return;
-            }
-            for (let i = 0; i < drag.source.parent.children.length; i++) {
-                if (drag.source.parent.children[i] == drag.source) {
-                    continue;
-                }
-                if (handleChild(i, drag.source.parent.children[i], sourceIdx, position))
-                    break;
+        onTriggerLoadTrack: {
+            if (root.applicationWindow) {
+                root.applicationWindow.openQuickLoad(root.group);
             }
         }
     }
 
-    component LayoutContainer: GridLayout {
-        id: item
+    // Rail of pages, on the outer edge of the console.
+    Item {
+        id: rail
 
-        property var beginDrag: null
-        property var disposition: GridLayout.TopToBottom
-        property alias editOverlay: overlay
-        property var move: null
-        property bool selected: false
+        readonly property int buttonHeight: Math.max(34, Math.min(46, (height - 8) / 5 - 3))
 
-        function complete() {
-            if (item.move) {
-                item.move.ref.move(item.move.target, item.move.source - item.move.count + 1, item.move.count);
-            }
-            item.move = null;
-        }
-        function updateOverlayPosition() {
-            let updatedRecursive;
-            let updatedItem = item => {
-                if (typeof item.selected !== "boolean")
-                    return;
-                let overlayRect = root.mapFromItem(item, 0, 0, item.width, item.height);
-                item.editOverlay.x = overlayRect.x;
-                item.editOverlay.y = overlayRect.y;
-                item.editOverlay.width = overlayRect.width;
-                item.editOverlay.height = overlayRect.height;
-                updatedRecursive(item.children);
-            };
-            updatedRecursive = children => {
-                for (let i = 1; i < children.length; i++) {
-                    updatedItem(children[i]);
-                }
-            };
-            updatedItem(this);
-        }
+        anchors.bottom: parent.bottom
+        anchors.left: root.mirror ? undefined : parent.left
+        anchors.right: root.mirror ? parent.right : undefined
+        anchors.top: header.bottom
+        width: 52
 
-        Drag.active: mouseArea.drag.active
-        Drag.hotSpot: Qt.point(width / 2, height / 2)
-        columns: disposition == GridLayout.TopToBottom ? 1 : items.count
-        visible: typeof minWidth !== 'number' || (root.width > 0 && root.width >= minWidth)
-
-        Behavior on x {
-            SpringAnimation {
-                id: xAnimation
-
-                damping: 0.2
-                duration: 500
-                spring: 2
-
-                onRunningChanged: {
-                    if (running)
-                        return;
-                    item.complete();
-                }
-            }
-        }
-        Behavior on y {
-            SpringAnimation {
-                id: yAnimation
-
-                damping: 0.2
-                duration: 500
-                spring: 2
-
-                onRunningChanged: {
-                    if (running)
-                        return;
-                    item.complete();
-                }
-            }
-        }
-
-        onHeightChanged: {
-            updateOverlayPosition();
-        }
-        onWidthChanged: {
-            updateOverlayPosition();
-        }
-        onXChanged: {
-            updateOverlayPosition();
-        }
-        onYChanged: {
-            updateOverlayPosition();
-        }
-
-        Repeater {
-            delegate: deckItemDelegate
-            model: parent.visible ? items : []
-        }
         Rectangle {
-            id: overlay
+            anchors.fill: parent
+            color: Theme.ink800
 
-            color: Qt.alpha(Theme.accentColor, 0.2)
-            parent: root
-            visible: root.editMode && selected
+            Rectangle {
+                anchors.left: root.mirror ? undefined : parent.right
+                anchors.right: root.mirror ? parent.left : undefined
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                color: Theme.hair
+                width: 1
+            }
+        }
 
-            LayoutMouseArea {
-                id: mouseArea
+        Column {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.topMargin: 4
+            spacing: 3
 
+            Repeater {
+                model: [
+                    {
+                        "code": "DK",
+                        "label": qsTr("DECK")
+                    },
+                    {
+                        "code": "CU",
+                        "label": qsTr("CUE")
+                    },
+                    {
+                        "code": "LP",
+                        "label": qsTr("LOOP")
+                    },
+                    {
+                        "code": "EQ",
+                        "label": qsTr("EQ")
+                    },
+                    {
+                        "code": "FX",
+                        "label": qsTr("FX")
+                    }
+                ]
+
+                Rectangle {
+                    id: railButton
+
+                    required property int index
+                    required property var modelData
+
+                    color: root.page === index ? Theme.ink700 : "transparent"
+                    height: rail.buttonHeight
+                    radius: Theme.radiusControl
+                    width: rail.width - 8
+                    x: 4
+
+                    border.color: root.page === index ? Theme.hair2 : "transparent"
+                    border.width: 1
+
+                    Column {
+                        anchors.centerIn: parent
+                        spacing: 1
+
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            color: root.page === railButton.index ? Theme.amber : Theme.muted
+                            font.family: "monospace"
+                            font.pixelSize: 11
+                            text: railButton.modelData.code
+                        }
+
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            color: root.page === railButton.index ? Theme.paper : Theme.muted2
+                            font.pixelSize: 8
+                            text: railButton.modelData.label
+                        }
+                    }
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: root.page = railButton.index
+                    }
+                }
+            }
+        }
+    }
+
+    // Deck body: platter on the inside, pitch fader on the outer edge.
+    Item {
+        id: body
+
+        anchors.bottom: parent.bottom
+        anchors.left: root.mirror ? parent.left : rail.right
+        anchors.right: root.mirror ? rail.left : parent.right
+        anchors.top: header.bottom
+
+        Item {
+            id: platterHolder
+
+            readonly property real availableWidth: body.width - pitch.width - 20
+
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 6
+            anchors.left: root.mirror ? pitch.right : parent.left
+            anchors.leftMargin: 6
+            anchors.top: parent.top
+            anchors.topMargin: 6
+            width: Math.min(availableWidth, height)
+
+            DeckComponent.Spinny {
                 anchors.fill: parent
-                drag.target: item
-                target: item
+                group: root.group
             }
         }
-    }
-    component LayoutItem: Item {
-        id: layoutItem
 
-        property var beginDrag: null
-        property int blurRadius: 0
-        default property var contentChildren
-        property alias editLabel: labelItem
-        property alias editOverlay: overlayItem
-        property alias innerItem: content
-        property var move: null
+        Item {
+            id: pitch
 
-        function complete() {
-            if (layoutItem.move) {
-                layoutItem.move.ref.move(layoutItem.move.target, layoutItem.move.source - layoutItem.move.count + 1, layoutItem.move.count);
-            }
-            layoutItem.move = null;
-        }
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 6
+            anchors.right: root.mirror ? undefined : parent.right
+            anchors.left: root.mirror ? parent.left : undefined
+            anchors.rightMargin: 8
+            anchors.top: parent.top
+            anchors.topMargin: 6
+            width: 44
 
-        Drag.active: mouseArea.drag.active
-        Drag.hotSpot: Qt.point(width / 2, height / 2)
-        visible: typeof minWidth !== 'number' || (root.width > 0 && root.width >= minWidth)
+            Rectangle {
+                anchors.fill: parent
+                border.color: Theme.hair
+                border.width: 1
+                color: Theme.ink800
+                radius: Theme.radiusControl
 
-        Behavior on x {
-            SpringAnimation {
-                id: xAnimation
+                Text {
+                    id: pitchCaption
 
-                damping: 0.2
-                duration: 500
-                spring: 2
-
-                onRunningChanged: {
-                    if (running)
-                        return;
-                    layoutItem.complete();
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top: parent.top
+                    anchors.topMargin: 4
+                    color: Theme.muted2
+                    font.pixelSize: 7
+                    font.letterSpacing: 0.8
+                    text: qsTr("PITCH")
                 }
-            }
-        }
-        Behavior on y {
-            SpringAnimation {
-                id: yAnimation
 
-                damping: 0.2
-                duration: 500
-                spring: 2
+                Mixxx.ControlProxy {
+                    id: rateControl
 
-                onRunningChanged: {
-                    if (running)
-                        return;
-                    layoutItem.complete();
+                    group: root.group
+                    key: "rate"
                 }
-            }
-        }
 
-        Loader {
-            id: content
-
-            active: layoutItem.visible
-            anchors.fill: layoutItem
-
-            sourceComponent: Component {
                 Item {
-                    children: layoutItem.contentChildren
+                    id: pitchTrack
+
+                    anchors.bottom: pitchValue.top
+                    anchors.bottomMargin: 3
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top: pitchCaption.bottom
+                    anchors.topMargin: 4
+                    width: 12
+
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        color: Theme.hair2
+                        width: 2
+                        y: 0
+                    }
+
+                    Rectangle {
+                        id: pitchHandle
+
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        color: Theme.paper
+                        height: 8
+                        radius: 1
+                        width: parent.width
+                        y: (1 - (rateControl.value + 1) / 2) * (pitchTrack.height - height)
+                    }
+
+                    MouseArea {
+                        anchors.fill: parent
+                        anchors.margins: -14
+                        preventStealing: true
+
+                        onPositionChanged: mouse => {
+                            if (pressed) {
+                                const p = Math.max(0, Math.min(1, mouse.y / pitchTrack.height));
+                                rateControl.value = Math.max(-1, Math.min(1, 1 - 2 * p));
+                            }
+                        }
+                    }
+                }
+
+                Text {
+                    id: pitchValue
+
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 4
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    color: Theme.muted
+                    font.family: "monospace"
+                    font.pixelSize: 9
+                    text: (rateControl.value >= 0 ? "+" : "") + (rateControl.value * 100).toFixed(1) + "%"
                 }
             }
         }
-        GaussianBlur {
-            anchors.fill: layoutItem
-            deviation: 4
-            radius: blurRadius
-            samples: 16
-            source: content
-            visible: root.editMode
+
+        // Pages that replace the platter.
+        DeckComponent.HotcueAndStem {
+            anchors.fill: parent
+            currentTrack: root.currentTrack
+            group: root.group
+            visible: root.page === 1
         }
-        Rectangle {
-            id: overlayItem
 
-            anchors.fill: layoutItem
-            color: Qt.alpha("black", 0.4)
-            visible: root.editMode
-            z: 90
+        DeckComponent.Loop {
+            id: loopPage
 
-            FadeBehavior on visible {
-                fadeTarget: overlayItem
-            }
+            anchors.fill: parent
+            anchors.margins: 6
+            group: root.group
+            visible: root.page === 2
+        }
+
+        Skin.EqColumn {
+            anchors.fill: parent
+            anchors.margins: 6
+            group: root.group
+            visible: root.page === 3
+        }
+
+        Item {
+            anchors.fill: parent
+            visible: root.page === 4
 
             Text {
-                id: labelItem
-
                 anchors.centerIn: parent
-                visible: !!text.length
+                color: Theme.muted2
+                font.pixelSize: 11
+                text: qsTr("FX assignments")
             }
-            LayoutMouseArea {
-                id: mouseArea
-
-                // enabled: overlayItem.visible
-                anchors.fill: overlayItem
-                drag.target: layoutItem
-                target: layoutItem
-            }
-        }
-    }
-    component LayoutMouseArea: MouseArea {
-        property Item target: parent
-
-        function selectParent() {
-            let currentParent = target.parent;
-            while (currentParent != root) {
-                if (currentParent.selected === false) {
-                    let updatedRecursive = children => {
-                        for (let i = 1; i < children.length; i++) {
-                            if (children[i].selected === true)
-                                children[i].selected = false;
-                            updatedRecursive(children[i].children);
-                        }
-                    };
-                    updatedRecursive(currentParent.children);
-                    currentParent.selected = true;
-                    break;
-                }
-                currentParent = currentParent.parent;
-            }
-        }
-
-        onPressAndHold: () => {
-            selectParent();
-            if (!target.beginDrag) {
-                target.beginDrag = Qt.point(target.x, target.y);
-            }
-            target.z = 100;
-        }
-        onPressed: event => {
-            if (event.modifiers & Qt.ControlModifier) {
-                selectParent();
-            }
-
-            if (!target.beginDrag) {
-                target.beginDrag = Qt.point(target.x, target.y);
-            }
-            target.z = 100;
-        }
-        onReleased: event => {
-            if (target.beginDrag) {
-                target.x = target.beginDrag.x;
-                target.y = target.beginDrag.y;
-                target.beginDrag = null;
-            }
-            if (!(event.modifiers & Qt.ControlModifier) && target.selected) {
-                target.selected = false;
-            }
-
-            target.z = 1;
         }
     }
 }

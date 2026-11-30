@@ -122,7 +122,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                visible: !root.minimized && root.width >= 300
+                visible: !root.minimized
                 color: Theme.muted
                 elide: Text.ElideRight
                 font.family: Theme.fontFamily
@@ -133,6 +133,8 @@ Rectangle {
 
         ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
+            // The phone console shows the tempo on the waveform band instead.
+            visible: root.width >= 430
             spacing: 0
 
             Text {
@@ -186,6 +188,8 @@ Rectangle {
 
         Skin.Button {
             Layout.alignment: Qt.AlignVCenter
+            // On a phone the cue lives in the mixer column.
+            visible: root.width >= 520
             Layout.preferredHeight: 28
             Layout.preferredWidth: 40
             font.pixelSize: Theme.fontMicro

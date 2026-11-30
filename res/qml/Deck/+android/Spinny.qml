@@ -1,26 +1,19 @@
 import ".." as Skin
 import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
-import QtQuick.Controls 2.12
 import "../Theme"
 
+// The platter of the phone console: a dark vinyl with fine grooves, the amber
+// label carrying the deck number, and a needle tick that follows the audio.
 Item {
     id: root
 
     required property string group
 
-    implicitWidth: 140
-    implicitHeight: 140
+    implicitHeight: 200
+    implicitWidth: 200
 
-    readonly property color deckAccentColor: {
-        switch (root.group) {
-        case "[Channel1]": return Theme.muted;
-        case "[Channel2]": return Theme.amber;
-        case "[Channel3]": return Theme.amber;
-        case "[Channel4]": return Theme.clip;
-        default: return Theme.accentColor;
-        }
-    }
+    readonly property int deckNumber: group === "[Channel2]" ? 2 : (group === "[Channel3]" ? 3 : (group === "[Channel4]" ? 4 : 1))
 
     Mixxx.ControlProxy {
         id: trackLoadedControl
@@ -29,41 +22,46 @@ Item {
         key: "track_loaded"
     }
 
-    Rectangle {
-        id: spinner
+    Item {
+        id: platter
 
-        // The platter sits at the left of its cell, the pitch fader stays on
-        // the right of the deck, like a classic DJ setup.
-        anchors.left: parent.left
-        anchors.leftMargin: 6
-        anchors.verticalCenter: parent.verticalCenter
-        color: Theme.ink700
-        border.color: trackLoadedControl.value ? root.deckAccentColor : Theme.hair2
-        border.width: 2.5
-        // The wheel grows with the space it gets, but stays within a thumb
-        // friendly range so it does not swallow the whole deck on a tablet.
-        height: Math.max(80, Math.min(parent.width, parent.height, 400) - 8)
+        anchors.centerIn: parent
+        height: Math.min(parent.width, parent.height)
         width: height
-        radius: width / 2
 
-        // Outer vinyl groove ring
         Rectangle {
             anchors.fill: parent
-            anchors.margins: 6
-            color: "transparent"
-            border.color: Theme.hair
-            border.width: 1.5
-            radius: width / 2
-        }
-
-        // Inner vinyl groove ring
-        Rectangle {
-            anchors.fill: parent
-            anchors.margins: 14
-            color: "transparent"
-            border.color: Theme.hair
+            border.color: trackLoadedControl.value ? Theme.hair2 : "#35302a"
             border.width: 1
+            color: "#0e0d0c"
             radius: width / 2
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: Math.round(parent.width * 0.06)
+                border.color: "#221f1c"
+                border.width: 1
+                color: "transparent"
+                radius: width / 2
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: Math.round(parent.width * 0.14)
+                border.color: "#221f1c"
+                border.width: 1
+                color: "transparent"
+                radius: width / 2
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: Math.round(parent.width * 0.22)
+                border.color: "#1c1a17"
+                border.width: 1
+                color: "transparent"
+                radius: width / 2
+            }
         }
 
         TouchSpinny {
@@ -78,95 +76,56 @@ Item {
                 width: spinnyIndicator.width
 
                 Rectangle {
-                    id: tick
-
-                    color: root.deckAccentColor
-                    height: spinner.height / 2 - 12
-                    width: 3
-                    radius: 1.5
-
-                    anchors {
-                        horizontalCenter: parent.horizontalCenter
-                        top: parent.top
-                        topMargin: 4
-                    }
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top: parent.top
+                    anchors.topMargin: 5
+                    color: Theme.amber
+                    height: platter.height / 2 - 12
+                    radius: 1
+                    width: 2
                 }
             }
         }
 
         Rectangle {
-            id: tempoInfo
+            id: label
 
             anchors.centerIn: parent
-            clip: true
-            color: Theme.ink900
-            border.color: Theme.hair
-            border.width: 1
-            height: Math.round(spinner.height * 0.44)
-            radius: height / 2
-            width: Math.round(spinner.width * 0.62)
-
-            Behavior on height {
-                SpringAnimation {
-                    damping: 0.3
-                    duration: 350
-                    spring: 2
-                }
-            }
+            color: Theme.amber
+            height: Math.round(platter.height * 0.36)
+            radius: width / 2
+            width: height
 
             Column {
                 anchors.centerIn: parent
                 spacing: 1
 
-                Label {
-                    id: tempo
-
-                    readonly property real bpm: bpmControl.value
-
+                Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: Theme.paper
+                    color: Theme.amberInk
                     font.bold: true
-                    // shrinks to the width of the label, so "128.00 BPM" fits the
-                    // label on small spinners instead of being cut off
-                    width: Math.round(tempoInfo.width * 0.84)
-                    horizontalAlignment: Text.AlignHCenter
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: 6
-                    font.pixelSize: Math.max(8, Math.round(tempoInfo.height * 0.30))
-                    text: bpm > 0 ? (bpm.toFixed(2) + " BPM") : "--.-- BPM"
-
-                    Mixxx.ControlProxy {
-                        id: bpmControl
-
-                        group: root.group
-                        key: "bpm"
-                    }
+                    font.family: "monospace"
+                    font.pixelSize: Math.max(12, Math.round(label.height * 0.40))
+                    text: root.deckNumber
                 }
 
-                Label {
-                    id: pitchRatio
-
-                    readonly property real ratio: ((rateRatioControl.value - 1) * 100)
-
+                Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: root.deckAccentColor
-                    // shrinks to the width of the label, so "128.00 BPM" fits the
-                    // label on small spinners instead of being cut off
-                    width: Math.round(tempoInfo.width * 0.84)
-                    horizontalAlignment: Text.AlignHCenter
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: 6
-                    font.pixelSize: Math.max(8, Math.round(tempoInfo.height * 0.22))
-                    text: ((ratio > 0) ? "+" + ratio.toFixed(2) : ratio.toFixed(2)) + "%"
-
-                    Mixxx.ControlProxy {
-                        id: rateRatioControl
-
-                        group: root.group
-                        key: "rate_ratio"
-                    }
+                    color: Theme.amberInk
+                    font.letterSpacing: 1
+                    font.pixelSize: Math.max(6, Math.round(label.height * 0.13))
+                    text: qsTr("DECK")
                 }
             }
+        }
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 2
+            color: Theme.amber
+            height: Math.round(platter.height * 0.045)
+            width: 2
         }
     }
 }
