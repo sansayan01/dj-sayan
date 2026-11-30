@@ -1,4 +1,5 @@
 import "." as Skin
+import "Console" as Console
 import "Deck" as DeckComponent
 import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
@@ -13,6 +14,7 @@ Item {
     id: root
 
     required property ApplicationWindow applicationWindow
+
     property alias menuBar: nativeApplicationMenuLoader.item
 
     property alias editDeck: editDeckButton.checked
@@ -48,9 +50,25 @@ Item {
     readonly property bool show4decks: show4DecksButton.checked && show4DecksButton.visible
     property bool showEffects: false
     property bool showSamplers: false
+    property bool navOpen: false
+
+    onViewModeChanged: navOpen = false
+
     // Landscape (phone held sideways) gets a three column layout:
     // deck 1 | mixer | deck 2 side by side.
     readonly property bool isLandscape: width > height
+
+    function bandTime(n) {
+        const total = n === 2 ? bandTime2.value : bandTime1.value;
+        if (!total || total <= 0) {
+            return "--:--";
+        }
+        const pos = (n === 2 ? bandPos2.value : bandPos1.value) || 0;
+        const t = Math.max(0, total * pos);
+        const m = Math.floor(t / 60);
+        const s = Math.floor(t % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
+    }
 
     function openQuickLoad(group) {
         quickLoadDrawer.targetDeck = (group && group.length > 0) ? group : "[Channel1]";
@@ -147,8 +165,9 @@ Item {
             id: toolbar
 
             color: Theme.toolbarBackgroundColor
-            height: 48
+            height: (root.viewMode === 1 && root.isLandscape && !root.navOpen) ? 0 : 48
             radius: 1
+            visible: height > 0
             width: parent.width
             z: 20
 
@@ -262,7 +281,10 @@ Item {
                                 text: "DJ"
                                 font.bold: true
                                 font.pixelSize: 12
-                                onClicked: root.viewMode = 1
+                                onClicked: {
+                            root.navOpen = false;
+                            root.viewMode = 1;
+                        }
                                 visible: root.topBarItemShown("dj")
                             }
 
@@ -274,7 +296,10 @@ Item {
                                 text: qsTr("WAVE")
                                 font.bold: true
                                 font.pixelSize: 12
-                                onClicked: root.viewMode = 3
+                                onClicked: {
+                            root.navOpen = false;
+                            root.viewMode = 3;
+                        }
                                 visible: root.topBarItemShown("wave")
                             }
 
@@ -298,7 +323,10 @@ Item {
                                 text: qsTr("CTL")
                                 font.bold: true
                                 font.pixelSize: 12
-                                onClicked: root.viewMode = 0
+                                onClicked: {
+                            root.navOpen = false;
+                            root.viewMode = 0;
+                        }
                                 visible: root.topBarItemShown("ctl")
                             }
                         }
@@ -556,10 +584,10 @@ Item {
                 // the middle and one transport bar under them. Portrait: deck
                 // 1, the mixer, deck 2, one under the other.
                 readonly property bool landscape: root.isLandscape
-                readonly property real mixerWidth: 121
+                readonly property real mixerWidth: 200
                 readonly property real mixerHeight: mixer.implicitHeight
-                readonly property real waveBandHeight: landscape ? 40 : 0
-                readonly property real transportHeight: landscape ? 96 : 0
+                readonly property real waveBandHeight: 0
+                readonly property real transportHeight: 0
                 readonly property real stageTop: waveBandHeight
                 readonly property real stageHeight: Math.max(150, height - waveBandHeight - transportHeight)
                 readonly property real deckWidth: landscape
@@ -569,186 +597,10 @@ Item {
                     ? stageHeight
                     : Math.max(96, (stageHeight - mixerHeight) / 2)
 
-                // Waveform band: one scrolling waveform per deck, the tempo of
-                // the channel in the middle.
-                Item {
-                    id: waveBand
-
-                    height: lowerSection.waveBandHeight
-                    visible: lowerSection.landscape
-                    width: parent.width
-
-                    Rectangle {
-                        anchors.fill: parent
-                        color: "#0d0c0b"
-                    }
-
-                    Skin.WaveformDisplay {
-                        height: parent.height - 1
-                        group: "[Channel1]"
-                        isTouchMode: true
-                        showHud: false
-                        width: (parent.width - 58) / 2
-                    }
-
-                    Skin.WaveformDisplay {
-                        group: "[Channel2]"
-                        height: parent.height - 1
-                        isTouchMode: true
-                        showHud: false
-                        width: (parent.width - 58) / 2
-                        x: (parent.width + 58) / 2
-                    }
-
-                    Mixxx.ControlProxy {
-                        id: bandBpm
-
-                        group: "[Channel1]"
-                        key: "bpm"
-                    }
-
-                    Column {
-                        anchors.centerIn: parent
-                        spacing: 1
-                        width: 58
-
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            color: Theme.paper
-                            font.bold: true
-                            font.family: "monospace"
-                            font.pixelSize: 15
-                            text: bandBpm.parameter > 0 ? bandBpm.parameter.toFixed(1) : "--.-"
-                        }
-
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            color: Theme.muted2
-                            font.letterSpacing: 1
-                            font.pixelSize: 8
-                            text: "BPM"
-                        }
-                    }
-
-                    Rectangle {
-                        anchors.bottom: parent.bottom
-                        color: Theme.hair
-                        height: 1
-                        width: parent.width
-                    }
-                }
-
-                // Transport: the two decks' play controls around the crossfader.
-                Item {
-                    id: transportBar
-
-                    anchors.bottom: parent.bottom
-                    height: lowerSection.transportHeight
-                    visible: lowerSection.landscape
-                    width: parent.width
-
-                    Rectangle {
-                        anchors.fill: parent
-                        color: Theme.ink800
-
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.top: parent.top
-                            color: Theme.hair
-                            height: 1
-                        }
-                    }
-
-                    Row {
-                        anchors.left: parent.left
-                        anchors.leftMargin: 12
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8
-
-                        DeckComponent.PlayButton {
-                            group: "[Channel1]"
-                            height: 72
-                            width: 78
-                        }
-
-                        DeckComponent.CueButton {
-                            group: "[Channel1]"
-                            height: 72
-                            width: 56
-                        }
-
-                        Skin.Button {
-                            id: sync1
-
-                            height: 72
-                            text: qsTr("SYNC")
-                            width: 48
-
-                            Mixxx.ControlProxy {
-                                id: sync1Control
-
-                                group: "[Channel1]"
-                                key: "sync_enabled"
-                            }
-
-                            onClicked: sync1Control.parameter = sync1Control.parameter > 0 ? 0 : 1
-                        }
-                    }
-
-                    Row {
-                        anchors.right: parent.right
-                        anchors.rightMargin: 12
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8
-
-                        Skin.Button {
-                            id: sync2
-
-                            height: 72
-                            text: qsTr("SYNC")
-                            width: 48
-
-                            Mixxx.ControlProxy {
-                                id: sync2Control
-
-                                group: "[Channel2]"
-                                key: "sync_enabled"
-                            }
-
-                            onClicked: sync2Control.parameter = sync2Control.parameter > 0 ? 0 : 1
-                        }
-
-                        DeckComponent.CueButton {
-                            group: "[Channel2]"
-                            height: 72
-                            width: 56
-                        }
-
-                        DeckComponent.PlayButton {
-                            group: "[Channel2]"
-                            height: 72
-                            width: 78
-                        }
-                    }
-
-                    Item {
-                        anchors.centerIn: parent
-                        height: parent.height - 16
-                        width: Math.min(262, lowerSection.width * 0.32)
-
-                        Skin.ControlFader {
-                            anchors.fill: parent
-                            group: "[Master]"
-                            key: "crossfader"
-                            orientation: Qt.Horizontal
-                        }
-                    }
-                }
-
                 Deck {
                     id: deck1
 
+                    accent: "#3ED8E5"
                     applicationWindow: root.applicationWindow
                     editMode: root.editDeck
                     group: "[Channel1]"
@@ -759,6 +611,7 @@ Item {
                     minimized: false
                     visible: true
 
+                    onToggleChrome: root.navOpen = true
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
                     }
@@ -806,6 +659,7 @@ Item {
                     minimized: false
                     visible: true
 
+                    onToggleChrome: root.navOpen = true
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
                     }

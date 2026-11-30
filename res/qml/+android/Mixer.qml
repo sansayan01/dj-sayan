@@ -1,407 +1,319 @@
 import "." as Skin
+import "Console" as Console
 import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
-import QtQuick.Layouts
 import "Theme"
 
+// The mixer column of the single screen console: filter, gain and the three
+// tone knobs per channel, the two channel faders and the crossfader in the
+// middle, exactly like the reference skin.
 Item {
     id: root
 
     required property var groups
     property bool show4decks: false
-    // Landscape (phone held sideways): the mixer becomes a vertical column
-    // between the two decks instead of a horizontal strip below them.
     property bool columnLayout: false
 
-    readonly property color deck1Accent: Theme.muted
-    readonly property color deck2Accent: Theme.muted
+    readonly property color deck1Accent: "#3ED8E5"
+    readonly property color deck2Accent: "#E8D23F"
 
-    implicitHeight: columnLayout ? 420 : 132
-    implicitWidth: columnLayout ? 121 : 320
-    height: implicitHeight
+    implicitHeight: columnLayout ? 411 : 160
+    implicitWidth: columnLayout ? 200 : 320
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.ink900
-        border.color: Theme.hair
-        border.width: 1
-    }
+        color: "#0b0a09"
 
-    // ================= PORTRAIT: two channel strips + horizontal crossfader =================
-    Item {
-        id: portraitLayout
-
-        visible: !root.columnLayout
-        anchors.fill: parent
-
-        RowLayout {
-            id: channels
+        Rectangle {
             anchors.left: parent.left
-            anchors.right: parent.right
             anchors.top: parent.top
-            anchors.bottom: crossfader.top
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
-            anchors.topMargin: 5
-            anchors.bottomMargin: 2
-            spacing: 8
-
-            ChannelStrip {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                accent: root.deck1Accent
-                group: root.groups[0]
-                label: "1"
-            }
-
-            Rectangle {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 1
-                color: Theme.hair2
-            }
-
-            ChannelStrip {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                accent: root.deck2Accent
-                group: root.groups[1]
-                label: "2"
-            }
-        }
-
-        Item {
-            id: crossfader
-            anchors.left: parent.left
-            anchors.right: parent.right
             anchors.bottom: parent.bottom
-            height: 39
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                height: 1
-                color: Theme.hair
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 9
-                anchors.rightMargin: 9
-                spacing: 5
-
-                AssignmentButtons {
-                    Layout.preferredWidth: 19
-                    count: root.show4decks ? 4 : 2
-                    side: "left"
-                }
-
-                Skin.ControlFader {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 34
-                    bar.color: Theme.crossfaderBarColor
-                    bar.start: 0.5
-                    bg: Theme.imgCrossfaderBackground
-                    fg: Theme.imgCrossfaderHandle
-                    group: "[Master]"
-                    key: "crossfader"
-                    orientation: Qt.Horizontal
-
-                    handleImage {
-                        height: 30
-                    }
-                }
-
-                AssignmentButtons {
-                    Layout.preferredWidth: 19
-                    count: root.show4decks ? 4 : 2
-                    side: "right"
-                }
-            }
-        }
-    }
-
-    // ================= LANDSCAPE: vertical column mixer =================
-    // ================= LANDSCAPE: two channel columns, no crossfader =================
-    // The crossfader lives in the transport bar under the decks.
-    Item {
-        id: landscapeLayout
-
-        anchors.fill: parent
-        visible: root.columnLayout
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.margins: 3
-            spacing: 3
-
-            ChannelColumn {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                accent: root.deck1Accent
-                group: root.groups[0]
-                label: "1"
-            }
-
-            Rectangle {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 1
-                color: Theme.hair
-            }
-
-            ChannelColumn {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                accent: root.deck2Accent
-                group: root.groups[1]
-                label: "2"
-            }
-        }
-    }
-
-    component ChannelStrip: RowLayout {
-        id: strip
-
-        required property color accent
-        required property string group
-        required property string label
-        spacing: 5
-
-        // Level meter: the strip's only live element, so it keeps the accent.
-        Item {
-            Layout.fillHeight: true
-            Layout.preferredWidth: 4
-
-            Mixxx.ControlProxy {
-                id: stripMeter
-
-                group: strip.group
-                key: "VuMeter"
-                updateInterval: 50
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.ink900
-                radius: 2
-            }
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                anchors.horizontalCenter: parent.horizontalCenter
-                color: Theme.amber
-                height: Math.max(0, Math.min(1, stripMeter.parameter)) * parent.height
-                radius: 2
-                width: 3
-            }
+            color: Theme.hair
+            width: 1
         }
 
         Rectangle {
-            Layout.fillHeight: true
-            Layout.preferredWidth: 28
-            color: Theme.ink800
-            radius: 5
-            border.color: Theme.hair2
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            color: Theme.hair
+            width: 1
+        }
+    }
 
-            Text {
-                anchors.top: parent.top
-                anchors.topMargin: 2
-                anchors.horizontalCenter: parent.horizontalCenter
-                color: strip.accent
-                font.bold: true
-                font.pixelSize: Theme.fontMicro
-                text: strip.label
-            }
+    ChannelColumn {
+        accent: root.deck1Accent
+        group: root.groups[0]
+        height: parent.height - 8
+        width: 62
+        x: 1
+        y: 4
+    }
 
-            Skin.ControlFader {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: parent.top
-                anchors.topMargin: 12
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 2
-                width: 23
-                bar.color: strip.accent
-                bg: Theme.imgVolumeSliderBackground
-                group: strip.group
-                key: "volume"
-                orientation: Qt.Vertical
+    ChannelColumn {
+        accent: root.deck2Accent
+        group: root.groups[1]
+        height: parent.height - 8
+        width: 62
+        x: parent.width - 63
+        y: 4
+    }
 
-                handleImage {
-                    width: 21
-                }
-            }
+    // Master volume, the two channel faders and the crossfader.
+    Item {
+        id: center
+
+        anchors.bottom: parent.bottom
+        anchors.top: parent.top
+        width: parent.width - 126
+        x: 63
+
+        Console.Knob {
+            id: masterKnob
+
+            accent: "#8FE6EE"
+            anchors.horizontalCenter: parent.horizontalCenter
+            group: "[Master]"
+            key: "gain"
+            size: 34
+            y: 6
         }
 
-        Repeater {
-            model: [
-                { label: "H", key: "parameter3", status: "button_parameter3" },
-                { label: "M", key: "parameter2", status: "button_parameter2" },
-                { label: "L", key: "parameter1", status: "button_parameter1" }
-            ]
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: masterKnob.bottom
+            color: Theme.muted2
+            font.letterSpacing: 0.9
+            font.pixelSize: 7
+            text: qsTr("VOLUME")
+        }
 
-            ColumnLayout {
-                required property var modelData
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                spacing: 0
+        Console.Fader {
+            id: fader1
 
-                Skin.EqKnob {
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                    knob.color: strip.accent
-                    knob.group: "[EqualizerRack1_" + strip.group + "_Effect1]"
-                    knob.key: modelData.key
-                    statusKey: modelData.status
-                    width: Math.min(38, parent.width)
-                    height: Math.min(38, parent.width)
-                }
+            anchors.bottom: crossArea.top
+            anchors.bottomMargin: 8
+            anchors.top: parent.top
+            anchors.topMargin: 50
+            fillColor: root.deck1Accent
+            group: root.groups[0]
+            handleHeight: 14
+            handleWidth: 24
+            key: "volume"
+            width: 20
+            x: parent.width / 2 - 30
+        }
 
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    color: Theme.muted
-                    font.bold: true
-                    font.pixelSize: Theme.fontMicro
-                    text: modelData.label
+        Console.Fader {
+            id: fader2
+
+            anchors.bottom: crossArea.top
+            anchors.bottomMargin: 8
+            anchors.top: parent.top
+            anchors.topMargin: 50
+            fillColor: root.deck2Accent
+            group: root.groups[1]
+            handleHeight: 14
+            handleWidth: 24
+            key: "volume"
+            width: 20
+            x: parent.width / 2 + 10
+        }
+
+        LevelMeterV {
+            accent: root.deck1Accent
+            group: root.groups[0]
+            height: fader1.height
+            width: 4
+            x: 6
+            y: fader1.y
+        }
+
+        LevelMeterV {
+            accent: root.deck2Accent
+            group: root.groups[1]
+            height: fader2.height
+            width: 4
+            x: parent.width - 10
+            y: fader2.y
+        }
+
+        Item {
+            id: crossArea
+
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 58
+
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 2
+                anchors.bottom: crossfader.top
+                anchors.bottomMargin: 5
+                color: Theme.muted2
+                font.family: "monospace"
+                font.pixelSize: 8
+                text: "A"
+            }
+
+            Text {
+                anchors.right: parent.right
+                anchors.rightMargin: 2
+                anchors.bottom: crossfader.top
+                anchors.bottomMargin: 5
+                color: Theme.muted2
+                font.family: "monospace"
+                font.pixelSize: 8
+                text: "B"
+            }
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: crossfader.top
+                anchors.bottomMargin: 5
+                color: Theme.muted2
+                font.letterSpacing: 0.8
+                font.pixelSize: 7
+                text: qsTr("CROSSFADER")
+            }
+
+            Console.Crossfader {
+                id: crossfader
+
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 8
+                anchors.left: parent.left
+                anchors.leftMargin: 2
+                anchors.right: parent.right
+                anchors.rightMargin: 2
+                height: 26
+            }
+        }
+    }
+
+    component LevelMeterV: Item {
+        id: meter
+
+        readonly property real level: Math.max(0, Math.min(1, meterControl.parameter))
+
+        required property color accent
+        required property string group
+
+        Mixxx.ControlProxy {
+            id: meterControl
+
+            group: meter.group
+            key: "VuMeter"
+        }
+
+        Column {
+            anchors.fill: parent
+            spacing: 1
+
+            Repeater {
+                model: 20
+
+                Rectangle {
+                    required property int index
+
+                    color: (20 - index) / 20 <= meter.level ? meter.accent : "#241f1a"
+                    height: (meter.height - 19) / 20
+                    radius: 1
+                    width: meter.width
                 }
             }
         }
     }
 
-    // A channel column as used by the landscape mixer: the three EQ knobs
-    // stacked on top, the volume fader under them and the cue button at the
-    // bottom, exactly one channel wide.
-    component ChannelColumn: ColumnLayout {
+    component ChannelColumn: Item {
         id: column
 
         required property color accent
         required property string group
-        required property string label
-
-        spacing: 2
-
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            color: column.accent
-            font.bold: true
-            font.family: "monospace"
-            font.pixelSize: Theme.fontLabel
-            text: column.label
-        }
 
         Repeater {
             model: [
                 {
-                    "label": "H",
+                    "key": "super1",
+                    "label": qsTr("FILTER"),
+                    "group": "[QuickEffectRack1_" + column.group + "]"
+                },
+                {
+                    "key": "pregain",
+                    "label": qsTr("GAIN"),
+                    "group": column.group
+                },
+                {
                     "key": "parameter3",
-                    "status": "button_parameter3"
+                    "label": qsTr("TREBLE"),
+                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
                 },
                 {
-                    "label": "M",
                     "key": "parameter2",
-                    "status": "button_parameter2"
+                    "label": qsTr("MID"),
+                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
                 },
                 {
-                    "label": "L",
                     "key": "parameter1",
-                    "status": "button_parameter1"
+                    "label": qsTr("BASS"),
+                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
                 }
             ]
 
             Item {
+                required property int index
                 required property var modelData
 
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 32
-                height: 32
-                width: 32
+                height: 38
+                width: column.width
+                y: 4 + index * 38
 
-                Skin.EqKnob {
-                    anchors.centerIn: parent
-                    height: 32
-                    knob.color: column.accent
-                    knob.group: "[EqualizerRack1_" + column.group + "_Effect1]"
-                    knob.key: modelData.key
-                    statusKey: modelData.status
-                    width: 32
+                Console.Knob {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    group: modelData.group
+                    key: modelData.key
+                    size: 26
+                }
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    color: Theme.muted2
+                    font.pixelSize: 6
+                    text: modelData.label
                 }
             }
         }
 
-        Skin.ControlFader {
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-            Layout.minimumHeight: 60
-            bar.color: column.accent
-            bg: Theme.imgVolumeSliderBackground
-            group: column.group
-            key: "volume"
-            orientation: Qt.Vertical
+        Mixxx.ControlProxy {
+            id: pflControl
 
-            handleImage {
-                width: Math.max(22, parent.width * 0.8)
-            }
-        }
-
-        Skin.ControlButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 22
-            activeColor: Theme.amber
             group: column.group
             key: "pfl"
-            text: "CUE"
-            toggleable: true
         }
 
-        Item {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 4
+        Console.Plate {
+            id: cueButton
 
-            Mixxx.ControlProxy {
-                id: columnMeter
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.leftMargin: 6
+            anchors.right: parent.right
+            anchors.rightMargin: 6
+            borderColor: pflControl.parameter > 0 ? column.accent : Theme.hair
+            checked: pflControl.parameter > 0
+            checkedBorderColor: column.accent
+            checkedFillColor: "transparent"
+            checkedTextColor: column.accent
+            fillColor: "transparent"
+            height: 22
+            label: qsTr("CUE")
+            labelSize: 8
+            labelSpacing: 0.8
+            textColor: Theme.muted
 
-                group: column.group
-                key: "VuMeter"
-                updateInterval: 50
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.ink900
-                radius: 2
-            }
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                color: Theme.amber
-                height: 3
-                radius: 2
-                width: Math.max(0, Math.min(1, columnMeter.parameter)) * parent.width
-            }
-        }
-    }
-
-    component AssignmentButtons: GridLayout {
-        required property int count
-        required property string side
-        columns: count > 2 ? 2 : 1
-        rows: count > 2 ? 2 : count
-        rowSpacing: 0
-        columnSpacing: 0
-
-        Repeater {
-            model: count
-
-            Skin.ControlButton {
-                required property int index
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                activeColor: Theme.deckActiveColor
-                group: `[Channel${index + 1}]`
-                key: side === "left" ? "orientation_left" : "orientation_right"
-                text: `${index + 1}`
-                toggleable: true
-            }
+            onClicked: pflControl.parameter = pflControl.parameter > 0 ? 0 : 1
         }
     }
 }
