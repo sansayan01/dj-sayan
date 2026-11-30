@@ -37,7 +37,10 @@ Item {
         }
     }
     onHiddenTopBarItemsChanged: root.leaveHiddenView()
-    Component.onCompleted: root.leaveHiddenView()
+    Component.onCompleted: {
+        root.leaveHiddenView();
+        console.warn("GEOMDBG win", width, height, "screen", Screen.width, Screen.height, "dpr", Screen.devicePixelRatio);
+    }
     // Library browsing is exclusively handled by the modal track drawer.
     readonly property bool maximizeLibrary: false
     readonly property int numDecks: 4
@@ -465,7 +468,7 @@ Item {
                 height: root.viewMode === 3
                     ? Math.round(splitView.height * 0.7)
                     : Math.min(root.isLandscape ? 78 : 88, Math.max(56, Math.round(splitView.height * 0.12)))
-                visible: root.viewMode !== 0
+                visible: root.viewMode === 3
 
                 FadeBehavior on visible {
                     fadeTarget: waveforms
