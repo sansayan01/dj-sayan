@@ -39,7 +39,7 @@ Item {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             color: root.leftColor
-            opacity: 0.55
+            opacity: 1.0
             radius: 4
             width: parent.width / 2
         }
@@ -50,7 +50,7 @@ Item {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             color: root.rightColor
-            opacity: 0.55
+            opacity: 1.0
             radius: 4
             width: parent.width / 2
         }

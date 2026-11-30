@@ -4,316 +4,448 @@ import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
 import "Theme"
 
-// The mixer column of the single screen console: filter, gain and the three
-// tone knobs per channel, the two channel faders and the crossfader in the
-// middle, exactly like the reference skin.
+// Mixer column of the phone console, drawn after the reference: record and
+// menu keys on top, filter and gain knobs, a big master volume in the middle
+// with the tone knobs either side, both channel faders with meters and the
+// wide crossfader at the bottom.
 Item {
     id: root
 
     required property var groups
     property bool show4decks: false
     property bool columnLayout: false
+    property var applicationWindow: null
 
-    readonly property color deck1Accent: "#3ED8E5"
-    readonly property color deck2Accent: "#E8D23F"
+    readonly property color deck1Accent: "#00DEFF"
+    readonly property color deck2Accent: "#FFD234"
 
     implicitHeight: columnLayout ? 411 : 160
-    implicitWidth: columnLayout ? 200 : 320
+    implicitWidth: columnLayout ? 210 : 320
 
-    Rectangle {
-        anchors.fill: parent
-        color: "#0b0a09"
+    component KnobCell: Item {
+        property string caption: ""
+        property string controlGroup: ""
+        property string controlKey: ""
+        property color accent: "#3A3A3A"
+        property int knobSize: 32
 
-        Rectangle {
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            color: Theme.hair
-            width: 1
-        }
-
-        Rectangle {
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            color: Theme.hair
-            width: 1
-        }
-    }
-
-    ChannelColumn {
-        accent: root.deck1Accent
-        group: root.groups[0]
-        height: parent.height - 8
-        width: 62
-        x: 1
-        y: 4
-    }
-
-    ChannelColumn {
-        accent: root.deck2Accent
-        group: root.groups[1]
-        height: parent.height - 8
-        width: 62
-        x: parent.width - 63
-        y: 4
-    }
-
-    // Master volume, the two channel faders and the crossfader.
-    Item {
-        id: center
-
-        anchors.bottom: parent.bottom
-        anchors.top: parent.top
-        width: parent.width - 126
-        x: 63
+        implicitHeight: knobSize + 12
+        implicitWidth: knobSize + 6
 
         Console.Knob {
-            id: masterKnob
-
-            accent: "#8FE6EE"
             anchors.horizontalCenter: parent.horizontalCenter
-            group: "[Master]"
-            key: "gain"
-            size: 34
-            y: 6
+            accent: controlKey === "filter" ? parent.accent : "#3A3A3A"
+            arc: true
+            group: controlGroup
+            key: controlKey
+            size: knobSize
+            y: 0
         }
 
         Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: masterKnob.bottom
-            color: Theme.muted2
-            font.letterSpacing: 0.9
-            font.pixelSize: 7
-            text: qsTr("VOLUME")
-        }
-
-        Console.Fader {
-            id: fader1
-
-            anchors.bottom: crossArea.top
-            anchors.bottomMargin: 8
-            anchors.top: parent.top
-            anchors.topMargin: 50
-            fillColor: root.deck1Accent
-            group: root.groups[0]
-            handleHeight: 14
-            handleWidth: 24
-            key: "volume"
-            width: 20
-            x: parent.width / 2 - 30
-        }
-
-        Console.Fader {
-            id: fader2
-
-            anchors.bottom: crossArea.top
-            anchors.bottomMargin: 8
-            anchors.top: parent.top
-            anchors.topMargin: 50
-            fillColor: root.deck2Accent
-            group: root.groups[1]
-            handleHeight: 14
-            handleWidth: 24
-            key: "volume"
-            width: 20
-            x: parent.width / 2 + 10
-        }
-
-        LevelMeterV {
-            accent: root.deck1Accent
-            group: root.groups[0]
-            height: fader1.height
-            width: 3
-            x: fader1.x - 6
-            y: fader1.y
-        }
-
-        LevelMeterV {
-            accent: root.deck2Accent
-            group: root.groups[1]
-            height: fader2.height
-            width: 3
-            x: fader2.x + fader2.width + 3
-            y: fader2.y
-        }
-
-        Item {
-            id: crossArea
-
             anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: 58
-
-            Text {
-                anchors.left: parent.left
-                anchors.leftMargin: 2
-                anchors.bottom: crossfader.top
-                anchors.bottomMargin: 5
-                color: Theme.muted2
-                font.family: "monospace"
-                font.pixelSize: 8
-                text: "A"
-            }
-
-            Text {
-                anchors.right: parent.right
-                anchors.rightMargin: 2
-                anchors.bottom: crossfader.top
-                anchors.bottomMargin: 5
-                color: Theme.muted2
-                font.family: "monospace"
-                font.pixelSize: 8
-                text: "B"
-            }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: crossfader.top
-                anchors.bottomMargin: 5
-                color: Theme.muted2
-                font.letterSpacing: 0.8
-                font.pixelSize: 7
-                text: qsTr("CROSSFADER")
-            }
-
-            Console.Crossfader {
-                id: crossfader
-
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 8
-                anchors.left: parent.left
-                anchors.leftMargin: 2
-                anchors.right: parent.right
-                anchors.rightMargin: 2
-                height: 26
-            }
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#D8D8D8"
+            font.family: Theme.fontFamily
+            font.pixelSize: 8
+            text: caption
         }
     }
 
-    component LevelMeterV: Item {
-        id: meter
+    component MeterBar: Item {
+        property string controlGroup: ""
+        property color tint: "#00DEFF"
 
-        readonly property real level: Math.max(0, Math.min(1, meterControl.parameter))
-
-        required property color accent
-        required property string group
+        height: parent ? parent.height : 100
+        width: 5
 
         Mixxx.ControlProxy {
-            id: meterControl
+            id: meterValue
 
-            group: meter.group
-            key: "VuMeter"
+            group: controlGroup
+            key: "vu_meter"
         }
-
-        Column {
-            anchors.fill: parent
-            spacing: 1
-
-            Repeater {
-                model: 20
-
-                Rectangle {
-                    required property int index
-
-                    color: (20 - index) / 20 <= meter.level ? meter.accent : "#241f1a"
-                    height: (meter.height - 19) / 20
-                    radius: 1
-                    width: meter.width
-                }
-            }
-        }
-    }
-
-    component ChannelColumn: Item {
-        id: column
-
-        required property color accent
-        required property string group
 
         Repeater {
-            model: [
-                {
-                    "key": "super1",
-                    "label": qsTr("FILTER"),
-                    "group": "[QuickEffectRack1_" + column.group + "]"
-                },
-                {
-                    "key": "pregain",
-                    "label": qsTr("GAIN"),
-                    "group": column.group
-                },
-                {
-                    "key": "parameter3",
-                    "label": qsTr("TREBLE"),
-                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
-                },
-                {
-                    "key": "parameter2",
-                    "label": qsTr("MID"),
-                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
-                },
-                {
-                    "key": "parameter1",
-                    "label": qsTr("BASS"),
-                    "group": "[EqualizerRack1_" + column.group + "_Effect1]"
-                }
-            ]
+            model: 18
 
-            Item {
-                required property int index
-                required property var modelData
-
-                height: 38
-                width: column.width
-                y: 4 + index * 38
-
-                Console.Knob {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    group: modelData.group
-                    key: modelData.key
-                    size: 26
-                }
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottom: parent.bottom
-                    color: Theme.muted2
-                    font.pixelSize: 6
-                    text: modelData.label
-                }
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: index / 18 < meterValue.value ? (index > 14 ? "#FF3B30" : (index > 11 ? "#FFD234" : tint)) : "#1E1E1E"
+                height: 4
+                width: 5
+                y: parent.height - (index + 1) * 7
             }
         }
+    }
 
-        Mixxx.ControlProxy {
-            id: pflControl
+    Rectangle {
+        anchors.fill: parent
+        color: "#191919"
+    }
 
-            group: column.group
-            key: "pfl"
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        color: "#2A2A2A"
+        width: 1
+    }
+
+    Rectangle {
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        color: "#2A2A2A"
+        width: 1
+    }
+
+    // Record, headphone mix and menu.
+    Row {
+        id: topRow
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 6
+        height: 32
+        spacing: 4
+
+        Console.Plate {
+            borderColor: "#2E2E2E"
+            height: parent.height
+            label: "◉ REC"
+            labelSize: 10
+            width: (root.width - 16) / 3
+
+            onClicked: recordControl.parameter = recordControl.parameter > 0 ? 0 : 1
         }
 
         Console.Plate {
-            id: cueButton
+            borderColor: "#2E2E2E"
+            height: parent.height
+            label: "⇅"
+            labelSize: 14
+            width: (root.width - 16) / 3
 
+            onClicked: {
+                if (root.applicationWindow) {
+                    root.parent.applicationWindow.viewMode = 3;
+                }
+            }
+        }
+
+        Console.Plate {
+            borderColor: "#2E2E2E"
+            height: parent.height
+            label: "☰"
+            labelSize: 12
+            width: (root.width - 16) / 3
+
+            onClicked: {
+                if (root.applicationWindow) {
+                    root.parent.applicationWindow.navOpen = true;
+                }
+            }
+        }
+    }
+
+    Mixxx.ControlProxy {
+        id: recordControl
+
+        group: "[Recording]"
+        key: "toggle_recording"
+    }
+
+    // Filter and gain, one pair per channel.
+    Row {
+        id: filterRow
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: topRow.bottom
+        anchors.topMargin: 8
+        height: 42
+        spacing: 6
+
+        KnobCell {
+            accent: root.deck1Accent
+            caption: qsTr("FILTER")
+            controlGroup: "[QuickEffectRack1_" + root.groups[0] + "]"
+            controlKey: "super1"
+            knobSize: 32
+        }
+
+        KnobCell {
+            accent: root.deck1Accent
+            caption: qsTr("GAIN")
+            controlGroup: root.groups[0]
+            controlKey: "pregain"
+            knobSize: 32
+        }
+
+        KnobCell {
+            accent: root.deck2Accent
+            caption: qsTr("GAIN")
+            controlGroup: root.groups[1]
+            controlKey: "pregain"
+            knobSize: 32
+        }
+
+        KnobCell {
+            accent: root.deck2Accent
+            caption: qsTr("FILTER")
+            controlGroup: "[QuickEffectRack1_" + root.groups[1] + "]"
+            controlKey: "super1"
+            knobSize: 32
+        }
+    }
+
+    // Master volume in the middle of the tone knobs.
+    Item {
+        id: masterBlock
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: filterRow.bottom
+        anchors.topMargin: 6
+        height: 68
+        width: 74
+
+        Console.Knob {
+            anchors.horizontalCenter: parent.horizontalCenter
+            accent: "#7FE9F5"
+            arc: true
+            group: "[Master]"
+            key: "gain"
+            size: 54
+            y: 0
+        }
+
+        Text {
             anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.leftMargin: 6
-            anchors.right: parent.right
-            anchors.rightMargin: 6
-            borderColor: pflControl.parameter > 0 ? column.accent : Theme.hair
-            checked: pflControl.parameter > 0
-            checkedBorderColor: column.accent
-            checkedFillColor: "transparent"
-            checkedTextColor: column.accent
-            fillColor: "transparent"
-            height: 22
-            label: qsTr("CUE")
-            labelSize: 8
-            labelSpacing: 0.8
-            textColor: Theme.muted
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#D8D8D8"
+            font.family: Theme.fontFamily
+            font.pixelSize: 8
+            text: qsTr("VOLUME")
+        }
+    }
 
-            onClicked: pflControl.parameter = pflControl.parameter > 0 ? 0 : 1
+    // Tone knobs, one column per channel.
+    Column {
+        id: toneLeft
+
+        anchors.left: parent.left
+        anchors.leftMargin: 4
+        anchors.top: filterRow.bottom
+        anchors.topMargin: 14
+        spacing: 10
+
+        KnobCell {
+            caption: qsTr("TREBLE")
+            controlGroup: root.groups[0]
+            controlKey: "filterHigh"
+            knobSize: 32
+        }
+
+        KnobCell {
+            caption: qsTr("MID")
+            controlGroup: root.groups[0]
+            controlKey: "filterMid"
+            knobSize: 32
+        }
+
+        KnobCell {
+            caption: qsTr("BASS")
+            controlGroup: root.groups[0]
+            controlKey: "filterLow"
+            knobSize: 32
+        }
+    }
+
+    Column {
+        id: toneRight
+
+        anchors.right: parent.right
+        anchors.rightMargin: 4
+        anchors.top: filterRow.bottom
+        anchors.topMargin: 14
+        spacing: 10
+
+        KnobCell {
+            caption: qsTr("TREBLE")
+            controlGroup: root.groups[1]
+            controlKey: "filterHigh"
+            knobSize: 32
+        }
+
+        KnobCell {
+            caption: qsTr("MID")
+            controlGroup: root.groups[1]
+            controlKey: "filterMid"
+            knobSize: 32
+        }
+
+        KnobCell {
+            caption: qsTr("BASS")
+            controlGroup: root.groups[1]
+            controlKey: "filterLow"
+            knobSize: 32
+        }
+    }
+
+    // Channel meters and faders.
+    MeterBar {
+        id: meter1
+
+        anchors.left: fader1.left
+        anchors.leftMargin: -11
+        controlGroup: root.groups[0]
+        height: 104
+        tint: root.deck1Accent
+        y: 196
+    }
+
+    MeterBar {
+        id: meter2
+
+        anchors.left: fader2.right
+        anchors.leftMargin: 6
+        controlGroup: root.groups[1]
+        height: 104
+        tint: root.deck2Accent
+        y: 196
+    }
+
+    Console.Fader {
+        id: fader1
+
+        fillColor: root.deck1Accent
+        group: root.groups[0]
+        handleHeight: 18
+        handleWidth: 28
+        height: 128
+        key: "volume"
+        width: 28
+        x: root.width / 2 - 46
+        y: 200
+    }
+
+    Console.Fader {
+        id: fader2
+
+        fillColor: root.deck2Accent
+        group: root.groups[1]
+        handleHeight: 18
+        handleWidth: 28
+        height: 128
+        key: "volume"
+        width: 28
+        x: root.width / 2 + 18
+        y: 200
+    }
+
+    // Ruler ticks beside the fader tracks.
+    Canvas {
+        anchors.fill: parent
+
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = "#2C2C2C";
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 22; i++) {
+                const yy = 200 + i * 6;
+                ctx.beginPath();
+                ctx.moveTo(root.width / 2 - 64, yy);
+                ctx.lineTo(root.width / 2 - 56, yy);
+                ctx.moveTo(root.width / 2 + 56, yy);
+                ctx.lineTo(root.width / 2 + 64, yy);
+                ctx.stroke();
+            }
+        }
+    }
+
+    // Sampler keys, tinted per channel.
+    Row {
+        id: samplerRow
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: crossBlock.top
+        anchors.bottomMargin: 6
+        height: 34
+        spacing: 92
+
+        Console.Plate {
+            borderColor: root.deck1Accent
+            height: parent.height
+            label: "♫+"
+            labelSize: 15
+            textColor: root.deck1Accent
+            width: 50
+
+            onClicked: {
+                if (root.applicationWindow) {
+                    root.parent.applicationWindow.viewMode = 3;
+                }
+            }
+        }
+
+        Console.Plate {
+            borderColor: root.deck2Accent
+            height: parent.height
+            label: "♫+"
+            labelSize: 15
+            textColor: root.deck2Accent
+            width: 50
+
+            onClicked: {
+                if (root.applicationWindow) {
+                    root.parent.applicationWindow.viewMode = 3;
+                }
+            }
+        }
+    }
+
+    // Crossfader.
+    Item {
+        id: crossBlock
+
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 4
+        height: 30
+        width: parent.width - 8
+
+        Text {
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#BDBDBD"
+            font.family: Theme.fontFamily
+            font.pixelSize: 10
+            text: "< A"
+        }
+
+        Text {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#BDBDBD"
+            font.family: Theme.fontFamily
+            font.pixelSize: 10
+            text: "B >"
+        }
+
+        Console.Crossfader {
+            anchors.centerIn: parent
+            height: 26
+            width: parent.width - 64
+        }
+    }
+
+    // Tick marks under the faders, a small detail of the reference.
+    Canvas {
+        anchors.fill: parent
+
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.clearRect(0, 0, width, height);
         }
     }
 }

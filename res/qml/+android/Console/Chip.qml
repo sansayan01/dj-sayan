@@ -11,14 +11,15 @@ Rectangle {
     property bool hold: false
     property color activeColor: Theme.amber
     property string label: ""
+    property int labelSize: 11
     property color textColor: Theme.paper
     required property string group
     required property string key
 
-    border.color: root.active || mouse.pressed ? root.activeColor : Theme.hair
+    border.color: root.active || mouse.pressed ? root.activeColor : "#2E2E2E"
     border.width: 1
-    color: mouse.pressed ? "#241f19" : "#141312"
-    radius: 3
+    color: mouse.pressed ? "#242424" : "#191919"
+    radius: 4
 
     Mixxx.ControlProxy {
         id: control
@@ -29,9 +30,9 @@ Rectangle {
 
     Text {
         anchors.centerIn: parent
-        color: root.active ? root.activeColor : root.textColor
+        color: root.active || mouse.pressed ? root.activeColor : root.textColor
         font.family: "monospace"
-        font.pixelSize: 8
+        font.pixelSize: root.labelSize
         text: root.label
     }
 

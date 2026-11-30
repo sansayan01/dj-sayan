@@ -434,9 +434,31 @@ Rectangle {
         height: 64
         border.color: Theme.hair
         border.width: Theme.hairline
+        // Sit above the table and its pull-to-refresh layer, otherwise the
+        // load keys never receive a tap.
+        z: 60
 
         readonly property var selectedUrls: view.selectionModel ? view.selectionModel.selectedTrackUrls() : []
         readonly property bool hasTrack: selectedUrls && selectedUrls.length > 0
+        // Taking focus for the load key clears the table selection, so the
+        // last real selection is cached and used for the load.
+        property string cachedUrl: ""
+        readonly property string loadUrl: selectedUrls && selectedUrls.length > 0 ? selectedUrls[0].toString() : cachedUrl
+
+        // The selection model signal is not reliable here, so poll the
+        // selection while the bar is up.
+        Timer {
+            interval: 300
+            repeat: true
+            running: quickLoadBar.visible
+
+            onTriggered: {
+                const urls = view.selectionModel ? view.selectionModel.selectedTrackUrls() : [];
+                if (urls && urls.length > 0) {
+                    quickLoadBar.cachedUrl = urls[0].toString();
+                }
+            }
+        }
         // Without a selection, "+ ALL" adds the whole list to a playlist
         readonly property bool hasTracks: view.rows > 0
 
@@ -551,13 +573,17 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 52
                 activeColor: Theme.paper
-                backgroundColor: quickLoadBar.hasTrack ? Theme.ink700 : Theme.ink800
-                enabled: quickLoadBar.hasTrack
-                normalColor: quickLoadBar.hasTrack ? Theme.paper : Theme.muted2
+                backgroundColor: quickLoadBar.loadUrl !== "" ? Theme.ink700 : Theme.ink800
+                enabled: quickLoadBar.loadUrl !== ""
+                normalColor: quickLoadBar.loadUrl !== "" ? Theme.paper : Theme.muted2
                 font.pixelSize: Theme.fontMicro
                 text: qsTr("D1")
 
-                onClicked: view.loadSelectedTrack("[Channel1]", false)
+                onClicked: {
+                    if (quickLoadBar.loadUrl !== "") {
+                        Mixxx.PlayerManager.getPlayer("[Channel1]").loadTrackFromLocationUrl(quickLoadBar.loadUrl, false);
+                    }
+                }
             }
 
             Skin.Button {
@@ -566,13 +592,17 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 52
                 activeColor: Theme.paper
-                backgroundColor: quickLoadBar.hasTrack ? Theme.ink700 : Theme.ink800
-                enabled: quickLoadBar.hasTrack
-                normalColor: quickLoadBar.hasTrack ? Theme.paper : Theme.muted2
+                backgroundColor: quickLoadBar.loadUrl !== "" ? Theme.ink700 : Theme.ink800
+                enabled: quickLoadBar.loadUrl !== ""
+                normalColor: quickLoadBar.loadUrl !== "" ? Theme.paper : Theme.muted2
                 font.pixelSize: Theme.fontMicro
                 text: qsTr("D2")
 
-                onClicked: view.loadSelectedTrack("[Channel2]", false)
+                onClicked: {
+                    if (quickLoadBar.loadUrl !== "") {
+                        Mixxx.PlayerManager.getPlayer("[Channel2]").loadTrackFromLocationUrl(quickLoadBar.loadUrl, false);
+                    }
+                }
             }
 
             // Playlist and stems actions live behind this: five buttons do

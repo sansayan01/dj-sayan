@@ -5,9 +5,9 @@ import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
 import "Theme"
 
-// Single screen deck of the console: track info and waveform on top, the loop
-// chips under them, then the platter, the tempo fader and the eight hotcues,
-// with the transport along the bottom. Nothing is hidden behind a page.
+// One deck of the phone console, laid out after the reference hardware look:
+// overview, track line, scrolling waveform, loop row, then the platter, pitch
+// and hotcues over a transport row. Everything stays on a single screen.
 Item {
     id: root
 
@@ -24,140 +24,234 @@ Item {
 
     readonly property var deckPlayer: Mixxx.PlayerManager.getPlayer(group)
     readonly property var currentTrack: deckPlayer ? deckPlayer.currentTrack : null
-    readonly property string quickEffectGroup: "[QuickEffectRack1_" + group + "]"
     readonly property string deckName: group === "[Channel2]" ? "2" : (group === "[Channel3]" ? "3" : (group === "[Channel4]" ? "4" : "1"))
-    readonly property var hotcueColors: ["#2F86E8", "#E5484D", "#F2A63B", "#3FBF6E", "#9B6BE8", "#E85BC0", "#E8D23F", "#3ED8E5"]
+    readonly property var hotcueColors: ["#00DEFF", "#FF2D55", "#FF9B21", "#5BE05B", "#B36BFF", "#FF4FD8", "#FFD234", "#2F86E8"]
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.ink900
+        color: "#1D1D1D"
     }
 
-    // Track line: title, artist and the remaining time.
-    Item {
-        id: header
+    Mixxx.ControlProxy {
+        id: loadedControl
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        height: 26
+        group: root.group
+        key: "track_loaded"
+    }
 
-        Mixxx.ControlProxy {
-            id: loadedControl
+    Mixxx.ControlProxy {
+        id: durationControl
 
-            group: root.group
-            key: "track_loaded"
-        }
+        group: root.group
+        key: "duration"
+    }
 
-        Mixxx.ControlProxy {
-            id: durationControl
+    Mixxx.ControlProxy {
+        id: positionControl
 
-            group: root.group
-            key: "duration"
-        }
+        group: root.group
+        key: "playposition"
+    }
 
-        Mixxx.ControlProxy {
-            id: positionControl
+    Mixxx.ControlProxy {
+        id: bpmControl
 
-            group: root.group
-            key: "playposition"
-        }
+        group: root.group
+        key: "bpm"
+    }
 
-        Mixxx.ControlProxy {
-            id: bpmControl
+    Mixxx.ControlProxy {
+        id: loopEnabledControl
 
-            group: root.group
-            key: "bpm"
-        }
+        group: root.group
+        key: "loop_enabled"
+    }
 
-        Rectangle {
-            id: accentBar
+    Mixxx.ControlProxy {
+        id: clearProxy1
 
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            color: root.accent
-            width: 2
-        }
+        group: root.group
+        key: "hotcue_1_clear"
+    }
 
-        Item {
-            id: chromeButton
+    Mixxx.ControlProxy {
+        id: clearProxy2
 
-            anchors.left: parent.left
-            anchors.leftMargin: 4
-            anchors.verticalCenter: parent.verticalCenter
-            height: 20
-            width: 20
+        group: root.group
+        key: "hotcue_2_clear"
+    }
 
-            Text {
-                anchors.centerIn: parent
-                color: Theme.muted2
-                font.pixelSize: 12
-                text: "☰"
-            }
+    Mixxx.ControlProxy {
+        id: clearProxy3
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: root.toggleChrome()
-            }
-        }
+        group: root.group
+        key: "hotcue_3_clear"
+    }
 
-        Row {
-            anchors.left: chromeButton.right
-            anchors.leftMargin: 4
-            anchors.right: parent.right
-            anchors.rightMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 8
+    Mixxx.ControlProxy {
+        id: clearProxy4
 
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                color: root.accent
-                font.family: "monospace"
-                font.pixelSize: 12
-                text: root.deckName
-            }
+        group: root.group
+        key: "hotcue_4_clear"
+    }
 
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                color: loadedControl.value > 0 ? Theme.paper : Theme.muted2
-                elide: Text.ElideRight
-                font.bold: true
-                font.family: Theme.fontFamily
-                font.pixelSize: 12
-                text: loadedControl.value > 0 && root.currentTrack && root.currentTrack.title ? root.currentTrack.title : qsTr("Load a track")
-                width: parent.width - 130
+    Mixxx.ControlProxy {
+        id: clearProxy5
 
-                MouseArea {
-                    anchors.fill: parent
+        group: root.group
+        key: "hotcue_5_clear"
+    }
 
-                    onClicked: {
-                        if (root.applicationWindow) {
-                            root.applicationWindow.openQuickLoad(root.group);
-                        }
-                    }
-                }
-            }
+    Mixxx.ControlProxy {
+        id: clearProxy6
 
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                color: root.accent
-                font.family: "monospace"
-                font.pixelSize: 10
-                text: root.remainingText()
-            }
-        }
+        group: root.group
+        key: "hotcue_6_clear"
+    }
+
+    Mixxx.ControlProxy {
+        id: clearProxy7
+
+        group: root.group
+        key: "hotcue_7_clear"
+    }
+
+    Mixxx.ControlProxy {
+        id: clearProxy8
+
+        group: root.group
+        key: "hotcue_8_clear"
+    }
+
+    function clearHotcues() {
+        clearProxy1.value = 1;
+        clearProxy2.value = 1;
+        clearProxy3.value = 1;
+        clearProxy4.value = 1;
+        clearProxy5.value = 1;
+        clearProxy6.value = 1;
+        clearProxy7.value = 1;
+        clearProxy8.value = 1;
     }
 
     function remainingText() {
         const total = durationControl.value || 0;
         if (total <= 0) {
-            return "--:--";
+            return "00:00";
         }
         const t = Math.max(0, total * (1 - (positionControl.value || 0)));
         const m = Math.floor(t / 60);
         const s = Math.floor(t % 60);
-        return "-" + m + ":" + (s < 10 ? "0" : "") + s;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    // Overview of the whole track, the faded strip along the top.
+    Item {
+        id: overview
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        clip: true
+        height: 27
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#0B0B0B"
+        }
+
+        Skin.WaveformOverview {
+            anchors.fill: parent
+            group: root.group
+            opacity: 0.7
+        }
+
+        // The reference overview reads cyan on black; the waveform colours
+        // come from the app scheme, so tint it towards the deck accent.
+        Rectangle {
+            anchors.fill: parent
+            color: root.accent
+            opacity: loadedControl.value > 0 ? 0.22 : 0
+        }
+    }
+
+    // Track line: tempo badge, title and the remaining time.
+    Item {
+        id: trackLine
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: overview.bottom
+        height: 32
+
+        Rectangle {
+            id: bpmBadge
+
+            anchors.left: parent.left
+            anchors.leftMargin: 4
+            anchors.verticalCenter: parent.verticalCenter
+            color: root.accent
+            height: 19
+            radius: 3
+            visible: bpmControl.value > 0
+            width: 46
+
+            Text {
+                anchors.centerIn: parent
+                color: "#081013"
+                font.bold: true
+                font.family: Theme.fontFamily
+                font.pixelSize: 11
+                text: bpmControl.value > 0 ? bpmControl.value.toFixed(0) : ""
+            }
+        }
+
+        Text {
+            id: trackTitle
+
+            anchors.left: bpmBadge.visible ? bpmBadge.right : parent.left
+            anchors.leftMargin: bpmBadge.visible ? 6 : 6
+            anchors.right: timeText.left
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            color: loadedControl.value > 0 ? root.accent : Theme.paper
+            elide: Text.ElideRight
+            font.bold: true
+            font.family: Theme.fontFamily
+            font.pixelSize: 14
+            text: loadedControl.value > 0 && root.currentTrack && root.currentTrack.title ? root.currentTrack.title : qsTr("music")
+
+            MouseArea {
+                anchors.fill: parent
+
+                onClicked: {
+                    if (root.applicationWindow) {
+                        root.applicationWindow.openQuickLoad(root.group);
+                    }
+                }
+            }
+        }
+
+        Text {
+            id: timeText
+
+            anchors.right: parent.right
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            color: root.accent
+            font.family: "monospace"
+            font.pixelSize: 13
+            text: root.remainingText()
+        }
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            color: root.accent
+            height: 1
+            opacity: 0.75
+        }
     }
 
     // Scrolling waveform of the channel.
@@ -166,385 +260,424 @@ Item {
 
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: header.bottom
+        anchors.top: trackLine.bottom
         group: root.group
-        height: 28
+        height: 29
         isTouchMode: true
         showHud: false
     }
 
-    // Loop chips: in, out and the beat loop sizes.
-    Row {
-        id: loops
+    // Loop row: in, out and the beat loop sizes, framed by LOOP labels.
+    Item {
+        id: loopRow
 
         anchors.left: parent.left
-        anchors.leftMargin: 6
         anchors.right: parent.right
-        anchors.rightMargin: 6
         anchors.top: wave.bottom
-        anchors.topMargin: 3
-        height: 22
-        spacing: 2
+        height: 29
 
-        Repeater {
-            model: [
-                {
-                    "label": qsTr("IN"),
-                    "key": "loop_in"
-                },
-                {
-                    "label": qsTr("OUT"),
-                    "key": "loop_out"
-                },
-                {
-                    "label": "1/8",
-                    "key": "beatloop_0.125"
-                },
-                {
-                    "label": "1/4",
-                    "key": "beatloop_0.25"
-                },
-                {
-                    "label": "1/2",
-                    "key": "beatloop_0.5"
-                },
-                {
-                    "label": "1",
-                    "key": "beatloop_1"
-                },
-                {
-                    "label": "2",
-                    "key": "beatloop_2"
-                },
-                {
-                    "label": "4",
-                    "key": "beatloop_4"
-                },
-                {
-                    "label": "8",
-                    "key": "beatloop_8"
-                },
-                {
-                    "label": "16",
-                    "key": "beatloop_16"
-                }
-            ]
+        Text {
+            id: loopLeft
 
-            Console.Chip {
-                required property var modelData
-
-                group: root.group
-                height: 22
-                key: modelData.key
-                label: modelData.label
-                width: (loops.width - 18) / 10
-            }
-        }
-    }
-
-    // Platter, tempo and hotcues.
-    Item {
-        id: main
-
-        anchors.bottom: transport.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: loops.bottom
-        anchors.topMargin: 5
-
-        readonly property real hotcueWidth: 92
-        readonly property real tempoWidth: 38
-
-        Item {
-            id: platterArea
-
-            anchors.bottom: parent.bottom
-            anchors.left: root.mirror ? undefined : parent.left
-            anchors.leftMargin: root.mirror ? 0 : 6
-            anchors.right: root.mirror ? parent.right : undefined
-            anchors.rightMargin: root.mirror ? 6 : 0
-            anchors.top: parent.top
-            width: parent.width - main.tempoWidth - main.hotcueWidth - 16
-
-            Text {
-                anchors.left: parent.left
-                anchors.leftMargin: 6
-                anchors.bottom: spinny.bottom
-                color: Theme.muted2
-                font.pixelSize: 7
-                text: root.mirror ? "-REV" : "+FWD"
-            }
-
-            Text {
-                anchors.right: parent.right
-                anchors.rightMargin: 6
-                anchors.bottom: spinny.bottom
-                color: Theme.muted2
-                font.pixelSize: 7
-                text: root.mirror ? "+FWD" : "-REV"
-            }
-
-            DeckComponent.Spinny {
-                id: spinny
-
-                accent: root.accent
-                anchors.centerIn: parent
-                bpmText: bpmControl.value > 0 ? bpmControl.value.toFixed(1) : "--"
-                group: root.group
-                height: Math.min(parent.height - 4, parent.width - 4)
-                width: height
-            }
-        }
-
-        // Tempo fader with its pitch bend keys.
-        Item {
-            id: tempoColumn
-
-            anchors.bottom: parent.bottom
-            anchors.top: parent.top
-            width: main.tempoWidth
-            x: root.mirror ? main.hotcueWidth + 8 : parent.width - main.hotcueWidth - 8 - main.tempoWidth
-
-            Column {
-                anchors.centerIn: parent
-                spacing: 4
-
-                Row {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    spacing: 3
-
-                    Console.Plate {
-                        borderColor: Theme.hair2
-                        height: 20
-                        label: "-"
-                        labelSize: 12
-                        width: 17
-
-                        onClicked: rateTap.value = Math.max(-1, rateTap.value - 0.04)
-                    }
-
-                    Console.Plate {
-                        borderColor: Theme.hair2
-                        height: 20
-                        label: "+"
-                        labelSize: 12
-                        width: 17
-
-                        onClicked: rateTap.value = Math.min(1, rateTap.value + 0.04)
-                    }
-                }
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    color: Theme.muted2
-                    font.letterSpacing: 0.8
-                    font.pixelSize: 7
-                    text: qsTr("PITCH")
-                }
-
-                Console.Fader {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    fillColor: root.accent
-                    group: root.group
-                    height: Math.max(60, tempoColumn.height - 130)
-                    key: "rate"
-                    mid: true
-                    width: 34
-                }
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    color: root.accent
-                    font.family: "monospace"
-                    font.pixelSize: 9
-                    text: (rateControl.value >= 0 ? "+" : "") + (rateControl.value * 8).toFixed(1) + "%"
-                }
-
-            }
-        }
-
-        Mixxx.ControlProxy {
-            id: rateTap
-
-            group: root.group
-            key: "rate"
-        }
-
-        Mixxx.ControlProxy {
-            id: rateControl
-
-            group: root.group
-            key: "rate"
-        }
-
-        // Eight hotcues in two columns, then the mode keys.
-        Item {
-            id: hotcues
-
-            anchors.bottom: parent.bottom
-            anchors.top: parent.top
-            width: main.hotcueWidth
-            x: root.mirror ? 6 : parent.width - main.hotcueWidth - 2
-
-            Repeater {
-                model: 8
-
-                Rectangle {
-                    required property int index
-
-                    border.color: root.hotcueColors[index]
-                    border.width: 1
-                    color: (pad.pressed || hotcueEnabled.parameter > 0) ? root.hotcueColors[index] : "#161412"
-                    height: Math.min(32, (hotcues.height - 70) / 4 - 3)
-                    radius: 3
-                    width: (hotcues.width - 4) / 2
-                    x: (index % 2) * (width + 4)
-                    y: Math.floor(index / 2) * (height + 3)
-
-                    property alias pressed: pad.pressed
-
-                    Text {
-                        anchors.centerIn: parent
-                        color: (pad.pressed || hotcueEnabled.parameter > 0) ? Theme.amberInk : root.hotcueColors[parent.index]
-                        font.family: "monospace"
-                        font.pixelSize: 12
-                        text: parent.index + 1
-                    }
-
-                    Mixxx.ControlProxy {
-                        id: hotcueControl
-
-                        group: root.group
-                        key: "hotcue_" + (parent.index + 1) + "_activate"
-                    }
-
-                    Mixxx.ControlProxy {
-                        id: hotcueEnabled
-
-                        group: root.group
-                        key: "hotcue_" + (parent.index + 1) + "_enabled"
-                    }
-
-                    MouseArea {
-                        id: pad
-
-                        anchors.fill: parent
-
-                        onPressed: hotcueControl.parameter = 1
-                        onReleased: hotcueControl.parameter = 0
-                    }
-                }
-            }
-
-            Column {
-                anchors.bottom: parent.bottom
-                spacing: 3
-                width: parent.width
-
-                Console.Plate {
-                    borderColor: Theme.hair
-                    fillColor: "transparent"
-                    height: 19
-                    label: qsTr("CLEAR")
-                    labelSize: 8
-                    textColor: Theme.muted
-                    width: parent.width
-
-                    onClicked: clearControl.parameter = 1
-                }
-
-                Console.Plate {
-                    borderColor: Theme.hair
-                    fillColor: "transparent"
-                    height: 19
-                    label: qsTr("FX")
-                    labelSize: 8
-                    textColor: Theme.muted
-                    width: parent.width
-                }
-
-                Console.Plate {
-                    borderColor: Theme.hair
-                    fillColor: "transparent"
-                    height: 19
-                    label: qsTr("SAMPLER")
-                    labelSize: 7
-                    textColor: Theme.muted
-                    width: parent.width
-                }
-            }
-        }
-    }
-
-    // Transport: previous, play/pause and next, then the mode keys.
-    Item {
-        id: transport
-
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: 44
-
-        Rectangle {
-            anchors.top: parent.top
-            color: Theme.hair
-            height: 1
-            width: parent.width
+            anchors.left: parent.left
+            anchors.leftMargin: 5
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#8C8C8C"
+            font.family: Theme.fontFamily
+            font.pixelSize: 9
+            text: qsTr("LOOP")
         }
 
         Row {
-            anchors.left: parent.left
-            anchors.leftMargin: 6
+            id: loopChips
+
+            anchors.left: loopLeft.right
+            anchors.leftMargin: 4
+            anchors.right: loopRight.left
+            anchors.rightMargin: 4
             anchors.verticalCenter: parent.verticalCenter
+            height: 25
+            spacing: 2
+
+            Repeater {
+                model: [
+                    {
+                        "label": "IN",
+                        "key": "loop_in"
+                    },
+                    {
+                        "label": "OUT",
+                        "key": "loop_out"
+                    },
+                    {
+                        "label": "1/8",
+                        "key": "beatloop_0.125"
+                    },
+                    {
+                        "label": "1/4",
+                        "key": "beatloop_0.25"
+                    },
+                    {
+                        "label": "1/2",
+                        "key": "beatloop_0.5"
+                    },
+                    {
+                        "label": "1",
+                        "key": "beatloop_1"
+                    },
+                    {
+                        "label": "2",
+                        "key": "beatloop_2"
+                    },
+                    {
+                        "label": "4",
+                        "key": "beatloop_4"
+                    },
+                    {
+                        "label": "8",
+                        "key": "beatloop_8"
+                    },
+                    {
+                        "label": "16",
+                        "key": "beatloop_16"
+                    }
+                ]
+
+                Item {
+                    height: loopChips.height
+                    width: (loopChips.width - 18) / 10
+
+                    Console.Chip {
+                        anchors.fill: parent
+                        activeColor: root.accent
+                        group: root.group
+                        key: modelData.key
+                        label: modelData.label
+                        labelSize: 10
+                    }
+                }
+            }
+        }
+
+        Text {
+            id: loopRight
+
+            anchors.right: parent.right
+            anchors.rightMargin: 5
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#8C8C8C"
+            font.family: Theme.fontFamily
+            font.pixelSize: 9
+            text: qsTr("LOOP")
+        }
+    }
+
+    Item {
+        id: main
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: loopRow.bottom
+        anchors.bottom: parent.bottom
+
+        // Platter with the tempo hub in the middle.
+        Item {
+            id: platterArea
+
+            anchors.left: parent.left
+            anchors.top: parent.top
+            height: Math.min(parent.height - 46, 205)
+            width: height
+
+            Console.Jog {
+                anchors.fill: parent
+                accent: root.accent
+                bpmText: bpmControl.value > 0 ? bpmControl.value.toFixed(1) : "--"
+                group: root.group
+                loaded: loadedControl.value > 0
+                spinning: playControl.parameter > 0
+            }
+        }
+
+        Mixxx.ControlProxy {
+            id: playControl
+
+            group: root.group
+            key: "play"
+        }
+
+        // Loop and mode keys, pitch bend, tempo fader and the pitch reset.
+        Item {
+            id: pitchColumn
+
+            anchors.left: platterArea.right
+            anchors.leftMargin: 4
+            anchors.top: parent.top
+            height: parent.height - 46
+            width: 72
+
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 4
+                y: 4
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 26
+                    label: "↺"
+                    labelSize: 14
+                    width: 26
+
+                    onClicked: loopInControl.parameter = 1
+                }
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 26
+                    label: "≈"
+                    labelSize: 14
+                    width: 26
+
+                    onClicked: {
+                        if (root.applicationWindow) {
+                            root.applicationWindow.openQuickLoad(root.group);
+                        }
+                    }
+                }
+
+                Mixxx.ControlProxy {
+                    id: loopInControl
+
+                    group: root.group
+                    key: "loop_in"
+                }
+            }
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: Theme.paper
+                font.family: Theme.fontFamily
+                font.pixelSize: 9
+                text: qsTr("MODE")
+                y: 34
+            }
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: "#CFCFCF"
+                font.family: Theme.fontFamily
+                font.pixelSize: 9
+                text: qsTr("PITCH BEND")
+                y: 50
+            }
+
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 4
+                y: 62
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 24
+                    label: "−"
+                    labelSize: 16
+                    width: 26
+
+                    onClicked: {
+                        rateControl.value = Math.max(-1, rateControl.value - 0.03);
+                    }
+                }
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 24
+                    label: "+"
+                    labelSize: 16
+                    width: 26
+
+                    onClicked: {
+                        rateControl.value = Math.min(1, rateControl.value + 0.03);
+                    }
+                }
+            }
+
+            Mixxx.ControlProxy {
+                id: rateControl
+
+                group: root.group
+                key: "rate"
+            }
+
+            Console.Fader {
+                anchors.horizontalCenter: parent.horizontalCenter
+                fillColor: root.accent
+                height: parent.height - 150
+                key: "rate"
+                group: root.group
+                width: 12
+                y: 94
+            }
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: Theme.paper
+                font.family: "monospace"
+                font.pixelSize: 10
+                text: (rateControl.value * 100).toFixed(1) + "%"
+                y: parent.height - 54
+            }
+
+            Console.Plate {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                borderColor: "#2E2E2E"
+                height: 24
+                label: qsTr("PITCH")
+                labelSize: 9
+                width: 46
+
+                onClicked: rateControl.value = 0
+            }
+        }
+
+        // Hot cues and the effect switches.
+        Item {
+            id: hotcueColumn
+
+            anchors.left: pitchColumn.right
+            anchors.leftMargin: 2
+            anchors.right: parent.right
+            anchors.top: parent.top
+            height: parent.height - 46
+
+            Text {
+                anchors.right: parent.right
+                anchors.rightMargin: 2
+                color: root.accent
+                font.family: Theme.fontFamily
+                font.pixelSize: 9
+                text: qsTr("HOT CUES")
+                y: 2
+            }
+
+            Grid {
+                id: padGrid
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.topMargin: 14
+                columnSpacing: 2
+                columns: 2
+                rowSpacing: 2
+
+                Repeater {
+                    model: 8
+
+                    Item {
+                        height: 28
+                        width: (padGrid.width - 2) / 2
+
+                        Console.Pad {
+                            anchors.fill: parent
+                            accentColor: root.hotcueColors[index]
+                            group: root.group
+                            hotcue: index + 1
+                        }
+                    }
+                }
+            }
+
+            Column {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: padGrid.bottom
+                anchors.topMargin: 4
+                spacing: 2
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 27
+                    label: qsTr("CLEAR")
+                    labelSize: 10
+                    textColor: root.accent
+                    width: parent.width
+
+                    onClicked: clearHotcues()
+                }
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 27
+                    label: qsTr("FX")
+                    labelSize: 10
+                    width: parent.width
+                }
+
+                Console.Plate {
+                    borderColor: "#2E2E2E"
+                    height: 27
+                    label: qsTr("SAMPLER")
+                    labelSize: 10
+                    width: parent.width
+                }
+            }
+        }
+    }
+
+    // Transport along the bottom of the deck.
+    Item {
+        id: transport
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 41
+
+        Row {
+            anchors.fill: parent
+            anchors.bottomMargin: 4
+            anchors.leftMargin: 4
+            anchors.rightMargin: 4
+            anchors.topMargin: 3
             spacing: 4
 
             Console.Plate {
-                borderColor: Theme.hair2
-                height: 34
-                label: "|◀"
-                labelSize: 10
+                borderColor: "#2E2E2E"
+                height: parent.height
+                label: "◀◀"
+                labelSize: 15
                 width: 30
 
-                onClicked: beatjumpBack.parameter = 1
+                onClicked: beatjumpBackControl.parameter = 1
             }
 
             Console.Round {
                 activeRingColor: root.accent
-                group: root.group
-                height: 40
-                key: "play"
-                label: ""
-                labelSize: 8
+                height: parent.height
+                labelSize: 14
                 ringColor: root.accent
-                toggle: true
-                width: 44
+                width: 42
+                group: root.group
+                key: "play"
             }
 
             Console.Plate {
-                borderColor: Theme.hair2
-                height: 34
-                label: "▶|"
-                labelSize: 10
+                borderColor: "#2E2E2E"
+                height: parent.height
+                label: "▶▶"
+                labelSize: 15
                 width: 30
 
-                onClicked: beatjumpForward.parameter = 1
+                onClicked: beatjumpForwardControl.parameter = 1
             }
-        }
-
-        Row {
-            anchors.right: parent.right
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 4
 
             Console.Plate {
-                borderColor: Theme.hair
-                fillColor: "transparent"
-                height: 34
+                borderColor: "#2E2E2E"
+                height: parent.height
                 label: qsTr("CUES")
-                labelSize: 8
-                textColor: Theme.muted
-                width: 40
+                labelSize: 10
+                width: 44
 
                 onClicked: {
                     if (root.applicationWindow) {
@@ -554,56 +687,64 @@ Item {
             }
 
             Console.Plate {
-                borderColor: Theme.hair
-                fillColor: "transparent"
-                height: 34
-                label: qsTr("SYNC")
-                labelSize: 8
-                textColor: syncControl.parameter > 0 ? root.accent : Theme.muted
-                width: 40
+                borderColor: "#2E2E2E"
+                height: parent.height
+                label: "↺"
+                labelSize: 14
+                textColor: root.accent
+                width: 38
 
-                Mixxx.ControlProxy {
-                    id: syncControl
-
-                    group: root.group
-                    key: "sync_enabled"
-                }
-
-                onClicked: syncControl.parameter = syncControl.parameter > 0 ? 0 : 1
+                onClicked: reloopControl.parameter = 1
             }
 
             Console.Plate {
-                borderColor: Theme.hair
-                fillColor: "transparent"
-                height: 34
-                label: qsTr("RESET")
-                labelSize: 8
-                textColor: Theme.muted
-                width: 40
+                borderColor: "#2E2E2E"
+                height: parent.height
+                label: qsTr("SYNC")
+                labelSize: 10
+                width: 44
 
-                onClicked: rateControl.parameter = 0.5
+                onClicked: syncControl.parameter = 1
+            }
+
+            Console.Plate {
+                borderColor: "#2E2E2E"
+                height: parent.height
+                label: qsTr("RESET")
+                labelSize: 10
+                textColor: "#6F6F6F"
+                width: 44
+
+                onClicked: rateControl.value = 0
             }
         }
-    }
 
-    Mixxx.ControlProxy {
-        id: beatjumpBack
+        Mixxx.ControlProxy {
+            id: beatjumpBackControl
 
-        group: root.group
-        key: "beatjump_backward"
-    }
+            group: root.group
+            key: "beatjump_backward"
+        }
 
-    Mixxx.ControlProxy {
-        id: beatjumpForward
+        Mixxx.ControlProxy {
+            id: beatjumpForwardControl
 
-        group: root.group
-        key: "beatjump_forward"
-    }
+            group: root.group
+            key: "beatjump_forward"
+        }
 
-    Mixxx.ControlProxy {
-        id: clearControl
+        Mixxx.ControlProxy {
+            id: reloopControl
 
-        group: root.group
-        key: "hotcue_1_clear"
+            group: root.group
+            key: "reloop_toggle"
+        }
+
+        Mixxx.ControlProxy {
+            id: syncControl
+
+            group: root.group
+            key: "sync_enabled"
+        }
     }
 }

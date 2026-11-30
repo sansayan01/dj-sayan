@@ -584,7 +584,7 @@ Item {
                 // the middle and one transport bar under them. Portrait: deck
                 // 1, the mixer, deck 2, one under the other.
                 readonly property bool landscape: root.isLandscape
-                readonly property real mixerWidth: 200
+                readonly property real mixerWidth: 210
                 readonly property real mixerHeight: mixer.implicitHeight
                 readonly property real waveBandHeight: 0
                 readonly property real transportHeight: 0
@@ -600,7 +600,7 @@ Item {
                 Deck {
                     id: deck1
 
-                    accent: "#3ED8E5"
+                    accent: "#00DEFF"
                     applicationWindow: root.applicationWindow
                     editMode: root.editDeck
                     group: "[Channel1]"
