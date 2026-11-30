@@ -69,6 +69,7 @@ Item {
             "items": [
                 { "type": "info" },
                 { "type": "toolbar" },
+                { "type": "waveformOverview" },
                 {
                     "type": "row",
                     "stretch": true,
@@ -202,7 +203,8 @@ Item {
                 editLabel.font.capitalization: Font.AllUppercase
                 editLabel.text: "Loop"
                 editOverlay.color: Theme.midGray
-                height: Math.min(72, Math.max(52, root.height * 0.18))
+                // Bigger pads on tall (landscape) decks for real thumb targets.
+                height: Math.max(56, Math.min(170, root.height * 0.18))
                 visible: root.width >= 520 || root.mobilePadView === 1
 
                 DeckComponent.Loop {
@@ -232,13 +234,15 @@ Item {
             roleValue: "waveformOverview"
 
             LayoutItem {
-                Layout.fillHeight: true
+                Layout.fillHeight: false
                 Layout.fillWidth: true
+                Layout.preferredHeight: root.height > 620 ? Math.round(root.height * 0.17) : 0
                 blurRadius: 4
                 editLabel.color: Theme.white
                 editLabel.font.pixelSize: 14
                 editLabel.text: qsTr("Waveform overview")
                 editOverlay.color: Qt.alpha('black', 0.5)
+                visible: root.height > 620
 
                 DeckComponent.WaveformOverview {
                     anchors.fill: parent
@@ -415,7 +419,8 @@ Item {
                 editLabel.font.pixelSize: 14
                 editLabel.text: "Hotcue & Stem"
                 editOverlay.color: Qt.alpha('black', 0.5)
-                height: Math.min(72, Math.max(52, root.height * 0.18))
+                // Bigger pads on tall (landscape) decks for real thumb targets.
+                height: Math.max(56, Math.min(170, root.height * 0.18))
                 visible: root.width >= 520 || root.mobilePadView === 0
 
                 DeckComponent.HotcueAndStem {

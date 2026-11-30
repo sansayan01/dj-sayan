@@ -32,11 +32,17 @@ Item {
     Rectangle {
         id: spinner
 
-        anchors.centerIn: parent
+        // The platter sits at the left of its cell, the pitch fader stays on
+        // the right of the deck, like a classic DJ setup.
+        anchors.left: parent.left
+        anchors.leftMargin: 6
+        anchors.verticalCenter: parent.verticalCenter
         color: "#181a20"
         border.color: trackLoadedControl.value ? root.deckAccentColor : "#353842"
         border.width: 2.5
-        height: Math.max(80, Math.min(parent.width, parent.height) - 8)
+        // The wheel grows with the space it gets, but stays within a thumb
+        // friendly range so it does not swallow the whole deck on a tablet.
+        height: Math.max(80, Math.min(parent.width, parent.height, 400) - 8)
         width: height
         radius: width / 2
 

@@ -47,6 +47,9 @@ Item {
     readonly property bool show4decks: show4DecksButton.checked && show4DecksButton.visible
     property bool showEffects: false
     property bool showSamplers: false
+    // Landscape (phone held sideways) gets a three column layout:
+    // deck 1 | mixer | deck 2 side by side.
+    readonly property bool isLandscape: width > height
 
     function openQuickLoad(group) {
         quickLoadDrawer.targetDeck = (group && group.length > 0) ? group : "[Channel1]";
@@ -458,47 +461,13 @@ Item {
             samplerOffset: 0
         }
 
-        SplitView {
+        Item {
             id: splitView
 
             // Not drawn under the FX Station when it covers it
             visible: !fxStationLoader.covering
             height: parent.height - y
-            orientation: Qt.Vertical
             width: parent.width
-
-            handle: Rectangle {
-                id: handleDelegate
-
-                property color handleColor: SplitHandle.pressed || SplitHandle.hovered ? Theme.libraryPanelSplitterHandleActive : Theme.libraryPanelSplitterHandle
-                property int handleSize: SplitHandle.pressed || SplitHandle.hovered ? 6 : 3
-
-                clip: true
-                color: Theme.libraryPanelSplitterBackground
-                implicitHeight: 4
-                implicitWidth: 8
-
-                containmentMask: Item {
-                    height: 8
-                    width: splitView.width
-                    x: (handleDelegate.width - width) / 2
-                }
-
-                RowLayout {
-                    anchors.centerIn: parent
-
-                    Repeater {
-                        model: 3
-
-                        Rectangle {
-                            color: handleColor
-                            height: handleSize
-                            radius: handleSize
-                            width: handleSize
-                        }
-                    }
-                }
-            }
 
             Item {
                 id: waveforms
@@ -506,10 +475,12 @@ Item {
                 readonly property real waveDeckBarHeight: root.viewMode === 3 ? Math.min(100, Math.max(72, Math.round(parent.height * 0.2))) : 0
                 readonly property real scrollingHeight: Math.max(0, height - waveDeckBarHeight)
 
-                SplitView.fillHeight: root.viewMode === 3
-                SplitView.preferredHeight: root.viewMode === 3
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                height: root.viewMode === 3
                     ? Math.round(splitView.height * 0.7)
-                    : Math.min(88, Math.max(64, Math.round(splitView.height * 0.12)))
+                    : Math.min(root.isLandscape ? 78 : 88, Math.max(56, Math.round(splitView.height * 0.12)))
                 visible: root.viewMode !== 0
 
                 FadeBehavior on visible {
@@ -524,7 +495,7 @@ Item {
                     active: root.show4decks
                     anchors.top: parent.top
                     height: waveforms.scrollingHeight / 4
-                    width: root.width
+                    width: waveforms.width
 
                     sourceComponent: Component {
                         Skin.WaveformDisplay {
@@ -544,7 +515,7 @@ Item {
                     group: "[Channel1]"
                     height: waveforms.scrollingHeight / (root.show4decks ? 4 : 2)
                     isTouchMode: root.viewMode === 1
-                    width: root.width
+                    width: waveforms.width
                 }
                 Skin.WaveformDisplay {
                     id: deck2waveform
@@ -553,7 +524,7 @@ Item {
                     group: "[Channel2]"
                     height: waveforms.scrollingHeight / (root.show4decks ? 4 : 2)
                     isTouchMode: root.viewMode === 1
-                    width: root.width
+                    width: waveforms.width
                 }
                 Loader {
                     id: deck4waveform
@@ -563,7 +534,7 @@ Item {
                     active: root.show4decks
                     anchors.top: deck2waveform.bottom
                     height: waveforms.scrollingHeight / 4
-                    width: root.width
+                    width: waveforms.width
 
                     sourceComponent: Component {
                         Skin.WaveformDisplay {
@@ -590,16 +561,33 @@ Item {
             Item {
                 id: lowerSection
 
-                SplitView.fillHeight: root.viewMode !== 3
-                SplitView.minimumHeight: mixer.height + 200
-                readonly property real deckHeight: Math.max(96, (height - mixer.height) / 2)
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: waveforms.visible ? waveforms.bottom : splitView.top
+                anchors.bottom: splitView.bottom
                 visible: root.viewMode !== 3
+
+                // Landscape: deck 1 | mixer | deck 2 side by side.
+                // Portrait: deck 1 on top, the mixer below it, deck 2 at the
+                // bottom. The mixer turns into a vertical column in landscape.
+                readonly property bool landscape: root.isLandscape
+                readonly property real mixerWidth: 300
+                readonly property real mixerHeight: mixer.implicitHeight
+                readonly property real deckWidth: landscape
+                    ? Math.max(260, (width - mixerWidth) / 2)
+                    : width
+                readonly property real deckHeight: landscape
+                    ? height
+                    : Math.max(96, (height - mixerHeight) / 2)
 
                 Deck {
                     id: deck1
 
                     editMode: root.editDeck
                     group: "[Channel1]"
+                    x: 0
+                    y: 0
+                    width: lowerSection.deckWidth
                     height: lowerSection.deckHeight
                     minimized: false
                     visible: true
@@ -617,24 +605,18 @@ Item {
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
                     }
-
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        top: parent.top
-                    }
                 }
                 Mixer {
                     id: mixer
 
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: deck1.bottom
+                    columnLayout: lowerSection.landscape
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
-                    height: implicitHeight
                     show4decks: root.show4decks
                     visible: true
-                    width: parent.width
+                    x: lowerSection.landscape ? lowerSection.deckWidth : 0
+                    y: lowerSection.landscape ? 0 : lowerSection.deckHeight
+                    width: lowerSection.landscape ? lowerSection.mixerWidth : lowerSection.width
+                    height: lowerSection.landscape ? lowerSection.height : mixer.implicitHeight
 
                     Behavior on height {
                         SpringAnimation {
@@ -654,6 +636,13 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel2]"
+                    x: lowerSection.landscape
+                        ? lowerSection.deckWidth + lowerSection.mixerWidth
+                        : 0
+                    y: lowerSection.landscape
+                        ? 0
+                        : lowerSection.deckHeight + lowerSection.mixerHeight
+                    width: lowerSection.deckWidth
                     height: lowerSection.deckHeight
                     minimized: false
                     visible: true
@@ -670,12 +659,6 @@ Item {
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
-                    }
-
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        top: mixer.bottom
                     }
                 }
                 Loader {
@@ -715,11 +698,11 @@ Item {
                         }
                     ]
 
-                    anchors {
-                        left: parent.left
-                        right: mixer.left
-                        top: deck1.bottom
-                    }
+                    x: 0
+                    y: lowerSection.landscape
+                        ? lowerSection.height
+                        : lowerSection.deckHeight * 2 + lowerSection.mixerHeight
+                    width: lowerSection.deckWidth / 2
                 }
                 Loader {
                     id: deck4
@@ -758,11 +741,11 @@ Item {
                         }
                     ]
 
-                    anchors {
-                        left: mixer.right
-                        right: parent.right
-                        top: deck2.bottom
-                    }
+                    x: lowerSection.deckWidth / 2
+                    y: lowerSection.landscape
+                        ? lowerSection.height
+                        : lowerSection.deckHeight * 2 + lowerSection.mixerHeight
+                    width: lowerSection.deckWidth / 2
                 }
 
                 // Library browsing lives in quickLoadDrawer; this placeholder

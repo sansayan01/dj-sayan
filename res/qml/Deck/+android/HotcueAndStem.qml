@@ -76,10 +76,12 @@ Item {
 
             GridLayout {
                 anchors.bottomMargin: 8
-                anchors.fill: parent
-                anchors.leftMargin: root.width < 260 ? 4 : 16
-                anchors.rightMargin: root.width < 260 ? 4 : 16
+                anchors.horizontalCenter: parent.horizontalCenter
                 anchors.topMargin: 8
+                // Keep the pads thumb sized instead of stretching them over the
+                // whole width of a wide deck.
+                width: Math.min(parent.width - (root.width < 260 ? 8 : 32), 560)
+                height: parent.height - 16
                 columnSpacing: root.width < 260 ? 3 : 6
                 rowSpacing: 6
 
@@ -154,10 +156,12 @@ Item {
 
             GridLayout {
                 anchors.bottomMargin: 8
-                anchors.fill: parent
-                anchors.leftMargin: root.width < 260 ? 4 : 16
-                anchors.rightMargin: root.width < 260 ? 4 : 16
+                anchors.horizontalCenter: parent.horizontalCenter
                 anchors.topMargin: 8
+                // Keep the loop buttons thumb sized instead of stretching them
+                // over the whole width of a wide deck.
+                width: Math.min(parent.width - (root.width < 260 ? 8 : 32), 560)
+                height: parent.height - 16
                 columnSpacing: root.width < 260 ? 3 : 6
                 rowSpacing: 6
 
