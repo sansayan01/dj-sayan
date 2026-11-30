@@ -3,14 +3,6 @@
 name: Build
 
 on:
-  # Manual, Android-only runs for on-device UI testing. The full matrix is
-  # still used by workflow_call (develop.yml, release.yml).
-  workflow_dispatch:
-    inputs:
-      android_only:
-        description: "Build only the Android 15 arm64 APK"
-        type: boolean
-        default: true
   workflow_call:
     inputs:
       publish:
@@ -55,8 +47,6 @@ permissions:
 
 jobs:
   build:
-    # workflow_dispatch with android_only skips the other platforms.
-    if: ${{ !inputs.android_only || startsWith(matrix.artifacts_slug, 'android') }}
     permissions:
       contents: read #  to fetch code (actions/checkout)
       actions: write # to delete outdated caches (gh cache delete)
