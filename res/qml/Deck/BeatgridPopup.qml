@@ -25,8 +25,8 @@ Popup {
         Layout.fillWidth: true
         Layout.preferredHeight: 44
         activeColor: Theme.accentColor
-        backgroundColor: "#2e3440"
-        normalColor: "#ffffff"
+        backgroundColor: Theme.hair
+        normalColor: Theme.paper
         enabled: root.editable
         font.bold: true
         font.pixelSize: 12
@@ -131,9 +131,9 @@ Popup {
             Layout.fillWidth: true
             Layout.preferredHeight: 40
             visible: root.trackLoaded && root.locked
-            activeColor: "#ffab40"
-            backgroundColor: "#3a2a14"
-            normalColor: "#ffd180"
+            activeColor: Theme.amber
+            backgroundColor: Theme.hair2
+            normalColor: Theme.amber
             font.bold: true
             text: qsTr("🔒 Grid locked – tap to unlock")
             onClicked: bpmLockProxy.value = 0
@@ -190,7 +190,7 @@ Popup {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 40
                 visible: root.trackLoaded && !root.locked
-                activeColor: "#ffab40"
+                activeColor: Theme.amber
                 font.bold: true
                 text: qsTr("🔒 LOCK GRID")
                 onClicked: bpmLockProxy.value = 1

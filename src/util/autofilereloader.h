@@ -1,8 +1,10 @@
 #pragma once
 
 #include <QFileSystemWatcher>
+#include <QHash>
 #include <QObject>
 #include <QSet>
+#include <QTimer>
 
 #include "util/runtimeloggingcategory.h"
 
@@ -17,12 +19,18 @@ class AutoFileReloader : public QObject {
         if (!files.isEmpty()) {
             m_fileWatcher.removePaths(files);
         }
+#ifdef Q_OS_ANDROID
+        m_fileStates.clear();
+#endif
     }
     // this is idempotent, so while not particularly efficient it is safe
     // to call this on the same path multiple times.
     void addPath(const QString& path) {
         m_fileWatcher.addPath(path);
         m_pathTriggeringReload.insert(path);
+#ifdef Q_OS_ANDROID
+        m_fileStates.insert(path, fileState(path));
+#endif
     }
 
   signals:
@@ -32,8 +40,19 @@ class AutoFileReloader : public QObject {
 
   private slots:
     void slotFileChanged(const QString& changedFile);
+#ifdef Q_OS_ANDROID
+    void pollFiles();
+#endif
 
   private:
+#ifdef Q_OS_ANDROID
+    struct FileState {
+        qint64 size;
+        qint64 lastModified;
+        bool exists;
+    };
+    static FileState fileState(const QString& path);
+#endif
     QFileSystemWatcher m_fileWatcher;
     // We use a separate set to keep track of file allowed to trigger a reload.
     // This is to prevent double-reload when a file is updated twice
@@ -53,5 +72,9 @@ class AutoFileReloader : public QObject {
     // Using a set allows us to ensure the same single reload behavior across
     // the different policies
     QSet<QString> m_pathTriggeringReload;
+#ifdef Q_OS_ANDROID
+    QHash<QString, FileState> m_fileStates;
+    QTimer m_pollTimer;
+#endif
     RuntimeLoggingCategory m_loggingCategory;
 };

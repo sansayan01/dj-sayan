@@ -85,4 +85,17 @@ QtObject {
     property color waveformPrerollColor: midGray
     property color white: "#D9D9D9"
     property color yellow: "#fca001"
+
+    // Same palette as the phone layout: shared components read the same
+    // names on every screen.
+    property color ink900: "#0B0A09"
+    property color ink800: "#141312"
+    property color ink700: "#1E1C1A"
+    property color hair2: "#3A352F"
+    property color paper: "#F1ECE3"
+    property color muted: "#A39B90"
+    property color muted2: "#6F685F"
+    property color amber: "#F2A63B"
+    property color onAmber: "#0B0A09"
+    property color clip: "#E5484D"
 }

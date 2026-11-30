@@ -67,9 +67,9 @@ Item {
 
         anchors.fill: parent
         anchors.margins: 8
-        color: '#181818'
+        color: Theme.ink800
         radius: root.focused ? 18 : 22
-        border.color: root.focused ? "#2979ff" : (root.knownDevice ? "#2e7d32" : "#37474f")
+        border.color: root.focused ? Theme.muted2 : (root.knownDevice ? Theme.muted2 : Theme.hair2)
         border.width: root.focused ? 2 : 1
 
         Item {
@@ -285,7 +285,7 @@ Item {
             anchors.leftMargin: 22
             anchors.rightMargin: root.focused ? undefined : 10
             anchors.topMargin: root.focused ? undefined : 17
-            color: '#FFFFFF'
+            color: Theme.paper
             font.pixelSize: 10
             font.weight: Font.Light
             text: root.editable ? qsTr("User device") : qsTr("Supported since %1").arg(modelData.sinceVersion)
@@ -488,7 +488,7 @@ Item {
                     anchors.margins: 6
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    color: mappingsCombobox.currentIndex >= 0 ? Theme.deckTextColor : "#ffb74d"
+                    color: mappingsCombobox.currentIndex >= 0 ? Theme.deckTextColor : Theme.amber
                     font: mappingsCombobox.font
                     text: mappingsCombobox.currentIndex >= 0
                           ? mappingsCombobox.model[mappingsCombobox.currentIndex]?.name
@@ -749,7 +749,7 @@ Item {
     DropShadow {
         anchors.fill: root
         anchors.margins: 8
-        color: "#000000"
+        color: Theme.ink900
         horizontalOffset: 0
         radius: root.focused ? 0 : 8.0
         source: content

@@ -4,32 +4,41 @@ import QtQuick.Controls 2
 import "Theme"
 import "." as Skin
 
+// One control, one surface: ink fill, hairline edge, paper label.
+// Armed (checked or highlighted) means "this is the thing that is on now".
+// Filled armed controls take the amber fill; the rest take an amber edge.
 AbstractButton {
     id: root
 
-    property color activeColor: Theme.buttonActiveColor
-    property bool highlight: false
+    property color activeColor: Theme.paper
     property color normalColor: Theme.buttonNormalColor
-    property color pressedColor: activeColor
+    property color pressedColor: Theme.paper
     property color backgroundColor: Theme.darkGray4
-    // A ◀ before or a ▶ after the text, drawn as triangles: Android draws
-    // these signs as emoji
+    property bool highlight: false
+    // Draw the amber fill instead of just the amber edge when armed.
+    property bool armedFilled: false
+    // A left or right arrow, drawn as a triangle: Android renders the
+    // text glyphs for these as emoji.
     property bool arrowLeft: false
     property bool arrowRight: false
     readonly property real arrowSize: Math.round(label.font.pixelSize * 0.7)
     readonly property real arrowSpace: Math.round(arrowSize * 0.85 + label.font.pixelSize * 0.35)
+    readonly property bool isArmed: root.highlight || root.checked
 
-    implicitHeight: 26
+    implicitHeight: Theme.touchMin
     implicitWidth: Math.max(52, label.implicitWidth + 16)
+    opacity: root.enabled ? 1.0 : 0.4
 
-    // Flat rounded surface. No shadow or glow effects: they cost a full
-    // offscreen pass per control on phone GPUs.
+    // Flat surface, no shadow and no glow: both cost an offscreen pass
+    // per control on phone GPUs.
     background: Rectangle {
         id: backgroundImage
 
         anchors.fill: parent
-        color: root.backgroundColor
-        radius: 10
+        border.color: root.isArmed ? Theme.amber : Theme.hair2
+        border.width: Theme.hairline
+        color: root.isArmed ? (root.armedFilled ? Theme.amber : Theme.ink700) : (root.pressed ? Theme.ink700 : root.backgroundColor)
+        radius: Theme.radiusControl
     }
     contentItem: Item {
         anchors.fill: parent
@@ -38,13 +47,12 @@ AbstractButton {
             id: label
 
             anchors.fill: parent
-            color: root.normalColor
+            color: root.isArmed ? (root.armedFilled ? Theme.onAmber : root.activeColor) : (root.pressed ? root.pressedColor : root.normalColor)
             font.bold: true
             font.capitalization: Font.AllUppercase
             font.family: Theme.fontFamily
             font.pixelSize: Theme.buttonFontPixelSize
             horizontalAlignment: Text.AlignHCenter
-            // Room for the arrows, keeping them and the text centered
             leftPadding: root.arrowLeft ? root.arrowSpace : 0
             rightPadding: root.arrowRight ? root.arrowSpace : 0
             text: root.text
@@ -56,7 +64,6 @@ AbstractButton {
 
             Skin.Triangle {
                 required property int modelData
-                // Where the centered text starts and ends
                 readonly property real textStart: label.leftPadding + (label.width - label.leftPadding - label.rightPadding - label.contentWidth) / 2
 
                 anchors.verticalCenter: parent.verticalCenter
@@ -81,46 +88,9 @@ AbstractButton {
         ColorOverlay {
             anchors.fill: image
             antialiasing: true
-            color: root.normalColor
+            color: label.color
             source: image
             visible: icon.source != null
         }
     }
-    states: [
-        State {
-            name: "pressed"
-            when: root.pressed
-
-            PropertyChanges {
-                color: root.checked ? Theme.accentColor : Theme.darkGray3
-                target: backgroundImage
-            }
-            PropertyChanges {
-                color: root.pressedColor
-                target: label
-            }
-        },
-        State {
-            name: "active"
-            when: (root.highlight || root.checked) && !root.pressed
-
-            PropertyChanges {
-                color: Theme.accentColor
-                target: backgroundImage
-            }
-            PropertyChanges {
-                color: root.activeColor
-                target: label
-            }
-        },
-        State {
-            name: "inactive"
-            when: !root.checked && !root.highlight && !root.pressed
-
-            PropertyChanges {
-                color: root.normalColor
-                target: label
-            }
-        }
-    ]
 }

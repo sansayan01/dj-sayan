@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Mixxx 1.0 as Mixxx
 import "." as Skin
+import "Theme"
 
 // The FX Station (src/engine/fxstation): a remix effector on the main mix with Scene, Isolate, X-Pad and Release sections. Every section shown at once when room allows.
 Rectangle {
@@ -33,7 +34,7 @@ Rectangle {
         });
     }
 
-    color: "#0b0e13"
+    color: Theme.ink900
     Component.onCompleted: loadButtonEffects()
 
     // Touches on the gaps don't reach what is under the panel
@@ -47,7 +48,7 @@ Rectangle {
 
         property string text: ""
         property bool active: false
-        property color activeColor: "#00e5ff"
+        property color activeColor: Theme.amber
         property bool enabledLook: true
         // Shows the edit icon, emits edit()
         property bool editable: false
@@ -57,16 +58,16 @@ Rectangle {
         signal pressed
         signal released
 
-        border.color: active ? activeColor : "#323a48"
+        border.color: active ? activeColor : Theme.hair2
         border.width: active ? 2 : 1
-        color: buttonArea.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
+        color: buttonArea.pressed ? Theme.hair2 : (active ? Qt.darker(activeColor, 2.6) : Theme.ink800)
         opacity: enabledLook ? 1 : 0.4
         radius: 4
 
         Text {
             anchors.fill: parent
             anchors.margins: 3
-            color: button.active ? "#ffffff" : "#b0bec5"
+            color: button.active ? Theme.paper : Theme.muted
             font.bold: true
             font.pixelSize: Math.max(9, Math.min(14, button.height * 0.32))
             fontSizeMode: Text.Fit
@@ -106,14 +107,14 @@ Rectangle {
         id: section
 
         property string title: ""
-        property color titleColor: "#00e5ff"
+        property color titleColor: Theme.amber
         default property alias content: body.data
         // Small buttons at the right of the title
         property alias actions: actionsRow.data
 
-        border.color: "#232a35"
+        border.color: Theme.hair2
         border.width: 1
-        color: "#11151c"
+        color: Theme.ink900
         radius: 6
 
         Text {
@@ -333,7 +334,7 @@ Rectangle {
         // or both
         actions: [
             Text {
-                color: "#90a4ae"
+                color: Theme.muted
                 font.bold: true
                 font.pixelSize: 9
                 height: 18
@@ -349,7 +350,7 @@ Rectangle {
             },
             FxButton {
                 active: sourceXPadControl.value > 0
-                activeColor: "#ff4081"
+                activeColor: Theme.amber
                 height: 18
                 text: "X-PAD"
                 width: 52
@@ -362,7 +363,7 @@ Rectangle {
             spacing: 4
 
             Text {
-                color: "#ffab40"
+                color: Theme.amber
                 font.bold: true
                 font.pixelSize: 10
                 text: "BUILD UP"
@@ -382,7 +383,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: sceneOnControl.value > 0 && sceneTypeControl.value === root.sceneEffects[button]
-                        activeColor: "#ffab40"
+                        activeColor: Theme.amber
                         editable: true
                         text: root.sceneNames[root.sceneEffects[button]]
                         onClicked: sceneSection.select(button)
@@ -392,7 +393,7 @@ Rectangle {
                 }
             }
             Text {
-                color: "#40c4ff"
+                color: Theme.amber
                 font.bold: true
                 font.pixelSize: 10
                 text: "BREAK DOWN"
@@ -412,7 +413,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: sceneOnControl.value > 0 && sceneTypeControl.value === root.sceneEffects[button]
-                        activeColor: "#40c4ff"
+                        activeColor: Theme.amber
                         editable: true
                         text: root.sceneNames[root.sceneEffects[button]]
                         onClicked: sceneSection.select(button)
@@ -430,7 +431,7 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     Layout.preferredWidth: 2
-                    accentColor: sceneSection.type < 5 ? "#ffab40" : "#40c4ff"
+                    accentColor: sceneSection.type < 5 ? Theme.amber : Theme.amber
                     defaultValue: 0.5
                     key: "scene_dial"
                     label: "SCENE"
@@ -470,7 +471,7 @@ Rectangle {
         readonly property var hints: ["KILL ← → BOOST", "CUT ← → ADD", "TRANS ← → ROLL", "GATE ← → DRIVE"]
 
         title: "ISOLATE FX"
-        titleColor: "#69f0ae"
+        titleColor: Theme.amber
 
         ColumnLayout {
             anchors.fill: parent
@@ -492,7 +493,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 30
                         active: isolateModeControl.value === index
-                        activeColor: "#69f0ae"
+                        activeColor: Theme.amber
                         text: modelData
                         onClicked: isolateModeControl.value = index
                     }
@@ -519,7 +520,7 @@ Rectangle {
 
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        accentColor: "#69f0ae"
+                        accentColor: Theme.amber
                         bipolar: true
                         key: modelData[0]
                         label: modelData[1]
@@ -529,7 +530,7 @@ Rectangle {
             // What each side of the knobs does in this mode
             Text {
                 Layout.fillWidth: true
-                color: "#69f0ae"
+                color: Theme.amber
                 font.bold: true
                 font.pixelSize: 12
                 horizontalAlignment: Text.AlignHCenter
@@ -578,7 +579,7 @@ Rectangle {
         property bool showReload: false
 
         title: "X-PAD"
-        titleColor: "#ff4081"
+        titleColor: Theme.amber
 
         actions: [
             FxButton {
@@ -616,7 +617,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: instrumentControl.value === index
-                        activeColor: "#ff4081"
+                        activeColor: Theme.amber
                         text: muteControl.value > 0 ? xpadSection.padNames[index] + " ✕" : xpadSection.padNames[index]
                         editable: true
                         // Plays the sound and makes it the one the rolls play
@@ -652,9 +653,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.minimumHeight: 36
                 Layout.preferredHeight: 3
-                border.color: "#ff4081"
+                border.color: Theme.amber
                 border.width: 1
-                color: "#1a1016"
+                color: Theme.ink800
                 radius: 6
 
                 Row {
@@ -673,7 +674,7 @@ Rectangle {
                             // on a pad controller)
                             readonly property bool lit: divisionControl.value === index + 1 || rollControl.value > 0
 
-                            color: lit ? "#ff4081" : "transparent"
+                            color: lit ? Theme.amber : "transparent"
                             height: parent.height
                             opacity: lit ? 0.8 : 1
                             radius: 5
@@ -681,14 +682,14 @@ Rectangle {
 
                             Rectangle {
                                 anchors.right: parent.right
-                                color: "#3a2430"
+                                color: Theme.ink800
                                 height: parent.height
                                 visible: parent.index < 4
                                 width: 1
                             }
                             Text {
                                 anchors.centerIn: parent
-                                color: "#ffffff"
+                                color: Theme.paper
                                 font.bold: true
                                 font.pixelSize: Math.max(11, Math.min(20, parent.height * 0.3))
                                 text: parent.modelData
@@ -742,7 +743,7 @@ Rectangle {
                             Layout.fillHeight: true
                             Layout.fillWidth: true
                             active: bankControl.value === index
-                            activeColor: "#ff4081"
+                            activeColor: Theme.amber
                             // An empty bank stays reachable, to give its pads sounds
                             opacity: bankSounds.value > 0 ? 1 : 0.55
                             text: "BANK " + (index + 1)
@@ -762,7 +763,7 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 56
                     Layout.preferredWidth: 80
-                    accentColor: "#ff4081"
+                    accentColor: Theme.amber
                     bipolar: true
                     key: "xpad_pitch"
                     label: "PITCH"
@@ -773,7 +774,7 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 56
                     Layout.preferredWidth: 80
-                    accentColor: "#ff4081"
+                    accentColor: Theme.amber
                     defaultValue: 0.8
                     key: "xpad_volume"
                     label: "LEVEL"
@@ -789,7 +790,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: overdubControl.value > 0
-                        activeColor: "#ff1744"
+                        activeColor: Theme.clip
                         text: loopStepsControl.value > 0 ? "OVERDUB ●" : "OVERDUB"
                         onClicked: overdubControl.value = overdubControl.value > 0 ? 0 : 1
                     }
@@ -797,7 +798,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: selectedMute.value > 0
-                        activeColor: "#ffd740"
+                        activeColor: Theme.amber
                         text: "MUTE " + xpadSection.padNames[Math.max(0, Math.min(3, instrumentControl.value))]
                         onClicked: selectedMute.value = selectedMute.value > 0 ? 0 : 1
 
@@ -823,7 +824,7 @@ Rectangle {
     // ---- Release ----
     component ReleaseSection: Section {
         title: "RELEASE FX"
-        titleColor: "#ff6e40"
+        titleColor: Theme.amber
 
         ColumnLayout {
             anchors.fill: parent
@@ -839,7 +840,7 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     active: releaseActiveControl.value > 0 && releaseTypeControl.value === effect
-                    activeColor: "#ff6e40"
+                    activeColor: Theme.amber
                     editable: true
                     text: root.releaseNames[effect]
                     onEdit: effectPicker.openFor("release", index, activeColor)
@@ -856,7 +857,7 @@ Rectangle {
     // ---- Tempo ----
     component ClockSection: Section {
         title: "BPM"
-        titleColor: "#e0e0e0"
+        titleColor: Theme.paper
 
         ColumnLayout {
             anchors.fill: parent
@@ -867,14 +868,14 @@ Rectangle {
                 spacing: 6
 
                 Text {
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 26
                     text: Number(bpmControl.value).toFixed(1)
                 }
                 Text {
                     Layout.fillWidth: true
-                    color: "#90a4ae"
+                    color: Theme.muted
                     font.bold: true
                     font.pixelSize: 11
                     text: sourceControl.value > 0 ? "DECK " + sourceControl.value : (bpmAutoControl.value > 0 ? "AUTO" : "TAP")
@@ -889,7 +890,7 @@ Rectangle {
                         Rectangle {
                             required property int index
 
-                            color: Math.floor(beatControl.value) === index ? (index === 0 ? "#ff1744" : "#00e5ff") : "#263040"
+                            color: Math.floor(beatControl.value) === index ? (index === 0 ? Theme.clip : Theme.amber) : Theme.hair2
                             height: 12
                             radius: 6
                             width: 12
@@ -957,7 +958,7 @@ Rectangle {
         visible: !root.strip
 
         Text {
-            color: "#ffffff"
+            color: Theme.paper
             font.bold: true
             font.letterSpacing: 2
             font.pixelSize: 16
@@ -1150,7 +1151,7 @@ Rectangle {
             open();
         }
 
-        accent: "#ff4081"
+        accent: Theme.amber
         onPicked: path => Mixxx.PlayerManager.setFxStationSound(bank, instrument, path)
     }
 
@@ -1161,7 +1162,7 @@ Rectangle {
 
         property string kind: "scene"
         property int button: 0
-        property color accent: "#ffab40"
+        property color accent: Theme.amber
         readonly property var names: kind === "scene" ? root.sceneNames : root.releaseNames
         readonly property int current: (kind === "scene" ? root.sceneEffects : root.releaseEffects)[button]
 
@@ -1186,7 +1187,7 @@ Rectangle {
         padding: 8
 
         background: Rectangle {
-            color: "#000000"
+            color: Theme.ink900
             radius: 8
             border.color: effectPicker.accent
             border.width: 1
@@ -1197,7 +1198,7 @@ Rectangle {
 
             Text {
                 text: (effectPicker.kind === "scene" ? "SCENE FX " : "RELEASE FX ") + (effectPicker.button + 1) + " · " + effectPicker.names[effectPicker.current]
-                color: "#ffffff"
+                color: Theme.paper
                 font.bold: true
                 font.pixelSize: 14
             }
@@ -1216,7 +1217,7 @@ Rectangle {
                     width: ListView.view.width
                     height: 44
                     radius: 6
-                    color: rowArea.pressed ? "#1a1a1a" : current ? Qt.rgba(effectPicker.accent.r, effectPicker.accent.g, effectPicker.accent.b, 0.16) : "#000000"
+                    color: rowArea.pressed ? Theme.ink900 : current ? Qt.rgba(effectPicker.accent.r, effectPicker.accent.g, effectPicker.accent.b, 0.16) : Theme.ink900
 
                     // Accent bar on the chosen row
                     Rectangle {
@@ -1236,7 +1237,7 @@ Rectangle {
                         anchors.rightMargin: 8
                         elide: Text.ElideRight
                         text: row.modelData + (row.index === effectPicker.button ? qsTr(" (default)") : "")
-                        color: row.current ? effectPicker.accent : "#ffffff"
+                        color: row.current ? effectPicker.accent : Theme.paper
                         font.pixelSize: 14
                         font.bold: row.current
                     }
@@ -1256,7 +1257,7 @@ Rectangle {
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: 1
-                        color: "#1f1f1f"
+                        color: Theme.ink800
                     }
                     MouseArea {
                         id: rowArea
@@ -1276,7 +1277,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: qsTr("Done")
-                    color: "#000000"
+                    color: Theme.ink900
                     font.bold: true
                     font.pixelSize: 13
                 }

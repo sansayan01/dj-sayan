@@ -205,9 +205,9 @@ ApplicationWindow {
         padding: 18
 
         background: Rectangle {
-            color: "#181b24"
+            color: Theme.ink800
             radius: 10
-            border.color: "#ff5252"
+            border.color: Theme.clip
             border.width: 1
         }
 
@@ -227,7 +227,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 text: qsTr("The music stops. The loaded tracks and the settings are saved.")
                 font.pixelSize: 12
-                color: "#b0bec5"
+                color: Theme.muted
                 wrapMode: Text.WordWrap
             }
 
@@ -249,9 +249,9 @@ ApplicationWindow {
                 Skin.Button {
                     Layout.preferredHeight: 44
                     Layout.preferredWidth: 140
-                    activeColor: "#ff5252"
-                    backgroundColor: "#4a1c1c"
-                    normalColor: "#ff8a80"
+                    activeColor: Theme.clip
+                    backgroundColor: Theme.hair2
+                    normalColor: Theme.clip
                     font.bold: true
                     text: qsTr("QUIT")
                     onClicked: root.quit()
@@ -263,7 +263,7 @@ ApplicationWindow {
     Rectangle {
         id: splash
         anchors.fill: parent
-        color: "#0e1117"
+        color: Theme.ink900
         z: 99999
         visible: opacity > 0
 
@@ -305,249 +305,84 @@ ApplicationWindow {
 
         Column {
             id: splashContent
+
             anchors.centerIn: parent
-            spacing: 12
+            spacing: 20
 
-            // Clean Vinyl Donut Turntable (rotating vinyl donut disc + stationary tonearm)
-            Item {
-                width: 92
-                height: 86
+            // The one idea, before the app: a 2 dp amber rule over the name.
+            Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
-
-                // Spinning Vinyl Donut Platter
-                Item {
-                    id: vinylDonutDisc
-                    width: 82
-                    height: 82
-                    anchors.left: parent.left
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    // Metallic platter rim & dark vinyl outer edge
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width / 2
-                        color: "#15171c"
-                        border.color: "#383d47"
-                        border.width: 2
-                    }
-
-                    // Vinyl groove ring
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: 74
-                        height: 74
-                        radius: 37
-                        color: "transparent"
-                        border.color: "#252932"
-                        border.width: 1
-                    }
-
-                    // Golden donut dough ring
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: 66
-                        height: 66
-                        radius: 33
-                        color: "#d5944a"
-                        border.color: "#b3722d"
-                        border.width: 2
-                    }
-
-                    // Pink frosting glaze
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: 56
-                        height: 56
-                        radius: 28
-                        color: "#e63380"
-                        border.color: "#ff99ca"
-                        border.width: 1.5
-
-                        // Subtle groove ring in the glaze
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: 44
-                            height: 44
-                            radius: 22
-                            color: "transparent"
-                            border.color: "#ba1b5c"
-                            border.width: 1
-                        }
-
-                        // Rainbow sprinkles embedded on the frosting ring (spin with disc)
-                        Rectangle { x: 24; y: 5;  width: 8; height: 3; radius: 1.5; rotation: -22; color: "#0091ff" }
-                        Rectangle { x: 41; y: 15; width: 8; height: 3; radius: 1.5; rotation: 35;  color: "#ffffff" }
-                        Rectangle { x: 42; y: 34; width: 8; height: 3; radius: 1.5; rotation: -40; color: "#ffb300" }
-                        Rectangle { x: 25; y: 46; width: 8; height: 3; radius: 1.5; rotation: 15;  color: "#ff6b57" }
-                        Rectangle { x: 8;  y: 35; width: 8; height: 3; radius: 1.5; rotation: 48;  color: "#7cfc00" }
-                        Rectangle { x: 9;  y: 15; width: 8; height: 3; radius: 1.5; rotation: -32; color: "#ffffff" }
-                    }
-
-                    // Dark vinyl center label & donut hole
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: 26
-                        height: 26
-                        radius: 13
-                        color: "#1b1c20"
-                        border.color: "#2c2e34"
-                        border.width: 1.5
-
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: 16
-                            height: 16
-                            radius: 8
-                            color: "transparent"
-                            border.color: "#383b42"
-                            border.width: 1
-                        }
-
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: 6
-                            height: 6
-                            radius: 3
-                            color: "#0e1117"
-                            border.color: "#cfd4dc"
-                            border.width: 1.5
-                        }
-                    }
-
-                    RotationAnimator on rotation {
-                        running: splash.visible
-                        from: 0
-                        to: 360
-                        duration: 2800
-                        loops: Animation.Infinite
-                    }
-                }
-
-                // Stationary Turntable Tonearm (top-right corner, resting on the groove)
-                Item {
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    width: 30
-                    height: 54
-
-                    // Pivot base
-                    Rectangle {
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        width: 16
-                        height: 16
-                        radius: 8
-                        color: "#252830"
-                        border.color: "#6c7380"
-                        border.width: 1.5
-
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: 6
-                            height: 6
-                            radius: 3
-                            color: "#d0d5dd"
-                        }
-                    }
-
-                    // Tonearm shaft + pink cartridge headshell
-                    Item {
-                        x: 18
-                        y: 8
-                        rotation: 28
-                        transformOrigin: Item.Top
-
-                        Rectangle {
-                            x: -1.5
-                            y: 0
-                            width: 3
-                            height: 36
-                            radius: 1.5
-                            color: "#d0d5dd"
-                        }
-
-                        Rectangle {
-                            x: -3.5
-                            y: 33
-                            width: 7
-                            height: 10
-                            radius: 2
-                            color: "#252830"
-                            border.color: "#ff99ca"
-                            border.width: 1
-                        }
-                    }
-                }
+                color: Theme.amber
+                height: 2
+                radius: 1
+                width: 46
             }
 
-            // Clean DJ SAYAN wordmark
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 8
+                spacing: 10
 
                 Text {
+                    color: Theme.muted
+                    font.bold: true
+                    font.family: Theme.fontFamily
+                    font.letterSpacing: 5
+                    font.pixelSize: 22
                     text: "DJ"
-                    font.pixelSize: 24
-                    font.bold: true
-                    font.letterSpacing: 3
-                    color: "#ffffff"
                 }
+
                 Text {
-                    text: "SAYAN"
-                    font.pixelSize: 24
+                    color: Theme.paper
                     font.bold: true
-                    font.letterSpacing: 3
-                    color: "#ff99ca"
+                    font.family: Theme.fontFamily
+                    font.letterSpacing: 5
+                    font.pixelSize: 22
+                    text: "SAYAN"
                 }
             }
 
-            // Progress bar
             Item {
                 id: progressBarContainer
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 240
-                height: 28
+
+                height: 30
+                width: 220
 
                 Rectangle {
                     id: progressTrack
+
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: parent.top
+                    color: Theme.ink700
+                    height: 3
+                    radius: 2
                     width: parent.width
-                    height: 6
-                    radius: 3
-                    color: "#161b24"
-                    border.color: "#283444"
-                    border.width: 1
-                    clip: true
 
                     Rectangle {
                         id: progressFill
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: Math.max(8, parent.width * splash.progress)
-                        radius: 3
-                        gradient: Gradient {
-                            orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: "#e63380" }
-                            GradientStop { position: 0.55; color: "#ff99ca" }
-                            GradientStop { position: 1.0; color: "#D85486" }
-                        }
 
                         Behavior on width {
-                            NumberAnimation { duration: 100; easing.type: Easing.OutCubic }
+                            NumberAnimation {
+                                duration: 100
+                                easing.type: Easing.OutCubic
+                            }
                         }
+                        anchors.bottom: parent.bottom
+                        anchors.left: parent.left
+                        anchors.top: parent.top
+                        color: Theme.amber
+                        radius: 2
+                        width: Math.max(6, parent.width * splash.progress)
                     }
                 }
 
                 Text {
-                    anchors.top: progressTrack.bottom
-                    anchors.topMargin: 6
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: splash.progress >= 1.0 ? qsTr("Ready to mix!") : (splash.progress > 0.5 ? qsTr("Loading library and decks...") : qsTr("Starting audio engine..."))
-                    font.pixelSize: 11
-                    font.weight: Font.DemiBold
-                    color: "#8fa1b8"
+                    anchors.top: progressTrack.bottom
+                    anchors.topMargin: 10
+                    color: Theme.muted
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontMicro
+                    text: splash.progress >= 1.0 ? qsTr("Ready to mix") : (splash.progress > 0.5 ? qsTr("Loading library and decks") : qsTr("Starting audio engine"))
                 }
             }
         }

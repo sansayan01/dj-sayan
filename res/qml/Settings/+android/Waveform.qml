@@ -640,8 +640,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
         radius: 8
 
@@ -655,8 +655,8 @@ Category {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: statusRow.implicitWidth + 24
                 radius: 17
-                color: root.dirty ? "#332200" : "#0d2b1a"
-                border.color: root.dirty ? "#ffb300" : "#00c853"
+                color: root.dirty ? Theme.ink800 : Theme.ink800
+                border.color: root.dirty ? Theme.amber : Theme.amber
                 border.width: 1
 
                 RowLayout {
@@ -667,13 +667,13 @@ Category {
                         text: root.dirty ? "●" : "✓"
                         font.bold: true
                         font.pixelSize: 13
-                        color: root.dirty ? "#ffb300" : "#00e676"
+                        color: root.dirty ? Theme.amber : Theme.amber
                     }
                     Text {
                         text: root.dirty ? qsTr("Unsaved changes") : qsTr("Waveforms saved")
                         font.bold: true
                         font.pixelSize: 12
-                        color: root.dirty ? "#ffe082" : "#b9f6ca"
+                        color: root.dirty ? Theme.paper : Theme.amber
                     }
                 }
             }
@@ -683,7 +683,7 @@ Category {
                 id: errorMessage
                 Layout.alignment: Qt.AlignVCenter
                 visible: text.length > 0
-                color: "#ff5252"
+                color: Theme.clip
                 font.pixelSize: 12
                 text: ""
             }
@@ -695,19 +695,19 @@ Category {
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 140
                 radius: 6
-                color: resetMouse.pressed ? "#5c2b2b" : (resetMouse.containsMouse ? "#4a2222" : "#371e1e")
-                border.color: "#772b2b"
+                color: resetMouse.pressed ? Theme.ink800 : (resetMouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                border.color: Theme.ink800
                 border.width: 1
 
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "↺"; color: Theme.clip; font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffcdd2"
+                        color: Theme.paper
                     }
                 }
 
@@ -728,8 +728,8 @@ Category {
                 Layout.preferredWidth: 110
                 radius: 6
                 visible: root.dirty
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.hair2 : (discardMouse.containsMouse ? Theme.ink700 : Theme.ink800)
+                border.color: Theme.hair2
                 border.width: 1
 
                 Text {
@@ -737,7 +737,7 @@ Category {
                     text: qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.paper
                 }
 
                 MouseArea {
@@ -758,9 +758,9 @@ Category {
                 Layout.preferredWidth: 230
                 radius: 6
                 color: root.dirty
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00e676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: root.dirty ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.amber : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                       : (saveMouse.pressed ? Theme.ink700 : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                border.color: root.dirty ? Theme.amber : Theme.paper
                 border.width: 1.5
 
                 RowLayout {
@@ -770,14 +770,14 @@ Category {
                     Text {
                         text: root.dirty ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
 
                     Text {
                         text: root.dirty ? qsTr("Save waveforms") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 

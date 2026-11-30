@@ -23,16 +23,8 @@ Skin.Button {
         leaderControl.value = !leaderControl.value;
     }
 
-    activeColor: {
-        switch (mode) {
-            case SyncButton.SyncMode.ImplicitLeader:
-                return Theme.yellow;
-            case SyncButton.SyncMode.ExplicitLeader:
-                return Theme.red;
-            default:
-                return Theme.deckActiveColor;
-        }
-    }
+    activeColor: Theme.onAmber
+    armedFilled: true
     text: {
         switch (mode) {
             case SyncButton.SyncMode.ImplicitLeader:

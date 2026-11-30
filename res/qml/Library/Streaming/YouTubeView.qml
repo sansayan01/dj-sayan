@@ -146,7 +146,7 @@ Item {
     // "search", "liked", "playlists" (the account's playlists listed),
     // "playlist" (one open)
     property string listKind: "search"
-    readonly property color ytRed: "#ff0033"
+    readonly property color ytRed: Theme.amber
     property string playlistName: ""
     property string listId: ""
     function openList(listId, name) {
@@ -333,14 +333,14 @@ Item {
                     anchors.horizontalCenterOffset: 1
                     width: 11
                     height: 13
-                    color: "#ffffff"
+                    color: Theme.paper
                     pointsRight: true
                 }
             }
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 30
-                color: "#000000"
+                color: Theme.ink900
                 border.color: searchField.activeFocus ? root.ytRed : Theme.midGray3
                 border.width: 1
                 radius: 15
@@ -352,7 +352,7 @@ Item {
                     anchors.leftMargin: 12
                     anchors.rightMargin: 12
                     clip: true
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 12
                     verticalAlignment: TextInput.AlignVCenter
                     onAccepted: root.doSearch()
@@ -380,7 +380,7 @@ Item {
                 Layout.preferredHeight: 30
                 Layout.preferredWidth: 80
                 activeColor: Theme.accentColor
-                normalColor: "#ffffff"
+                normalColor: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
                 text: root.isBusy ? "..." : qsTr("SEARCH")
@@ -398,8 +398,8 @@ Item {
                 background: Rectangle {
                     radius: 15
                     color: Mixxx.YouTube.youTubeSignedIn
-                        ? (ytAccountButton.pressed ? "#3a0d0d" : "#240a0a")
-                        : (ytAccountButton.pressed ? "#cc0000" : root.ytRed)
+                        ? (ytAccountButton.pressed ? Theme.ink800 : Theme.ink800)
+                        : (ytAccountButton.pressed ? Theme.clip : root.ytRed)
                     border.color: root.ytRed
                     border.width: 1
                 }
@@ -419,7 +419,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                color: "#ffffff"
+                                color: Theme.paper
                                 font.bold: true
                                 font.pixelSize: 11
                                 text: (Mixxx.YouTube.youTubeAccount || "Y").charAt(0).toUpperCase()
@@ -430,7 +430,7 @@ Item {
 
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.min(implicitWidth, 120)
-                            color: "#ffffff"
+                            color: Theme.paper
                             elide: Text.ElideRight
                             font.bold: true
                             font.pixelSize: 10
@@ -461,8 +461,8 @@ Item {
                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
 
                     background: Rectangle {
-                        color: "#121419"
-                        border.color: "#2c3038"
+                        color: Theme.ink900
+                        border.color: Theme.hair2
                         border.width: 1
                         radius: 12
                     }
@@ -473,7 +473,7 @@ Item {
                             width: parent.width
                             leftPadding: 6
                             visible: root.channels.length > 0
-                            color: "#9a9ea6"
+                            color: Theme.muted
                             font.bold: true
                             font.pixelSize: 9
                             text: qsTr("SWITCH ACCOUNT")
@@ -490,8 +490,8 @@ Item {
                                 width: parent.width
                                 height: 40
                                 radius: 8
-                                color: modelData.selected ? "#3a1016" : (channelTap.pressed ? "#23262e" : "#1b1e24")
-                                border.color: modelData.selected ? root.ytRed : "#2c3038"
+                                color: modelData.selected ? Theme.ink800 : (channelTap.pressed ? Theme.hair2 : Theme.ink800)
+                                border.color: modelData.selected ? root.ytRed : Theme.hair2
                                 border.width: 1
 
                                 Rectangle {
@@ -503,11 +503,11 @@ Item {
                                     width: 26
                                     height: 26
                                     radius: 13
-                                    color: channelRow.modelData.selected ? root.ytRed : "#3a3e48"
+                                    color: channelRow.modelData.selected ? root.ytRed : Theme.hair2
 
                                     Text {
                                         anchors.centerIn: parent
-                                        color: "#ffffff"
+                                        color: Theme.paper
                                         font.bold: true
                                         font.pixelSize: 12
                                         text: (channelRow.modelData.name || "?").charAt(0).toUpperCase()
@@ -522,7 +522,7 @@ Item {
 
                                     Text {
                                         width: parent.width
-                                        color: "#ffffff"
+                                        color: Theme.paper
                                         elide: Text.ElideRight
                                         font.bold: channelRow.modelData.selected
                                         font.pixelSize: 12
@@ -531,7 +531,7 @@ Item {
                                     Text {
                                         width: parent.width
                                         visible: text.length > 0
-                                        color: "#9a9ea6"
+                                        color: Theme.muted
                                         elide: Text.ElideRight
                                         font.pixelSize: 9
                                         text: channelRow.modelData.handle ?? ""
@@ -560,8 +560,8 @@ Item {
                         Skin.Button {
                             width: parent.width
                             height: 30
-                            activeColor: "#ff5252"
-                            normalColor: "#ff5252"
+                            activeColor: Theme.clip
+                            normalColor: Theme.clip
                             font.bold: true
                             font.pixelSize: 10
                             text: qsTr("SIGN OUT")
@@ -598,7 +598,7 @@ Item {
                         width: parent.height - 4
                         height: width
                         radius: width / 2
-                        color: "#ffffff"
+                        color: Theme.paper
 
                         Behavior on x {
                             NumberAnimation {
@@ -610,7 +610,7 @@ Item {
                 contentItem: Text {
                     leftPadding: sponsorBlockSwitch.indicator.width + 6
                     verticalAlignment: Text.AlignVCenter
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 9
                     text: qsTr("AUTO SKIP SPONSORS")
@@ -641,7 +641,7 @@ Item {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 100
                     activeColor: root.ytRed
-                    normalColor: root.listKind === modelData.kind || (modelData.kind === "playlists" && root.listKind === "playlist") ? root.ytRed : "#b3b3b3"
+                    normalColor: root.listKind === modelData.kind || (modelData.kind === "playlists" && root.listKind === "playlist") ? root.ytRed : Theme.muted
                     font.bold: true
                     font.pixelSize: 9
                     text: modelData.label
@@ -655,7 +655,7 @@ Item {
             }
             Text {
                 Layout.fillWidth: true
-                color: "#9a9ea6"
+                color: Theme.muted
                 font.pixelSize: 10
                 text: (root.listKind === "playlist" ? root.playlistName + "  ·  " : "") + root.statusMessage
                 elide: Text.ElideRight
@@ -681,7 +681,7 @@ Item {
                 width: ListView.view.width
                 height: 48
                 radius: 4
-                color: playlistTap.pressed ? "#2a2f38" : "#1e222a"
+                color: playlistTap.pressed ? Theme.hair2 : Theme.ink800
 
                 Image {
                     id: playlistArt
@@ -705,7 +705,7 @@ Item {
 
                     Text {
                         width: parent.width
-                        color: "#ffffff"
+                        color: Theme.paper
                         elide: Text.ElideRight
                         font.bold: true
                         font.pixelSize: 12
@@ -713,7 +713,7 @@ Item {
                     }
                     Text {
                         width: parent.width
-                        color: "#9a9ea6"
+                        color: Theme.muted
                         elide: Text.ElideRight
                         font.pixelSize: 10
                         text: playlistRow.modelData.subtitle ?? ""
@@ -751,7 +751,7 @@ Item {
             highlight: Rectangle {
                 z: 2
                 color: "transparent"
-                border.color: "#00e5ff"
+                border.color: Theme.amber
                 border.width: 2
                 radius: 4
             }
@@ -765,7 +765,7 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    color: "#9a9ea6"
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: qsTr("Loading more results...")
                 }
@@ -785,8 +785,8 @@ Item {
 
                 width: ListView.view.width
                 height: 48
-                color: index % 2 === 0 ? "#0c0d0f" : "#16181b"
-                border.color: isDownloading ? "#e63380" : "#2a2c30"
+                color: index % 2 === 0 ? Theme.ink900 : Theme.ink800
+                border.color: isDownloading ? Theme.amber : Theme.hair2
                 border.width: 1
                 radius: 6
                 clip: true
@@ -821,7 +821,7 @@ Item {
                     anchors.bottom: parent.bottom
                     visible: videoCard.downloadProg >= 0
                     width: parent.width * Math.max(0.04, Math.min(1.0, videoCard.downloadProg))
-                    color: "#22e63380"
+                    color: "#22F2A63B"
                     Behavior on width {
                         NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
                     }
@@ -838,7 +838,7 @@ Item {
                     width: 64
                     height: 36
                     radius: 4
-                    color: "#1e222a"
+                    color: Theme.ink800
                     clip: true
 
                     Image {
@@ -875,15 +875,15 @@ Item {
                             Layout.preferredWidth: genreLabel.implicitWidth + 10
                             Layout.maximumWidth: 110
                             radius: 7
-                            color: "#2a1640"
-                            border.color: "#ea80fc"
+                            color: Theme.ink800
+                            border.color: Theme.paper
                             border.width: 1
 
                             Text {
                                 id: genreLabel
                                 anchors.centerIn: parent
                                 width: Math.min(implicitWidth, 100)
-                                color: "#f3c4fb"
+                                color: Theme.paper
                                 font.pixelSize: 8
                                 font.bold: true
                                 text: videoCard.genre
@@ -892,7 +892,7 @@ Item {
                         }
                         Text {
                             Layout.fillWidth: true
-                            color: "#ffffff"
+                            color: Theme.paper
                             font.pixelSize: 11
                             font.bold: true
                             text: video.title ?? ""
@@ -906,10 +906,10 @@ Item {
                         // Played this session (this upload or another of the song)
                         Repeater {
                             model: [
-                                { show: videoCard.timesPlayed > 0, text: qsTr("▶ played"), fg: "#a5d6a7", bg: "#14301a" },
-                                { show: videoCard.bpm > 0, text: videoCard.bpm.toFixed(0) + " BPM", fg: root.fitsDeck(videoCard.bpm) ? "#ffe082" : "#b0bec5", bg: root.fitsDeck(videoCard.bpm) ? "#3a2f0a" : "#1e252b" },
-                                { show: videoCard.musicKey !== "", text: videoCard.musicKey, fg: "#90caf9", bg: "#0f2233" },
-                                { show: videoCard.versions > 1, text: qsTr("%1 versions").arg(videoCard.versions), fg: "#cfd8dc", bg: "#262b31" }
+                                { show: videoCard.timesPlayed > 0, text: qsTr("▶ played"), fg: Theme.amber, bg: Theme.ink800 },
+                                { show: videoCard.bpm > 0, text: videoCard.bpm.toFixed(0) + " BPM", fg: root.fitsDeck(videoCard.bpm) ? Theme.paper : Theme.muted, bg: root.fitsDeck(videoCard.bpm) ? Theme.ink800 : Theme.ink800 },
+                                { show: videoCard.musicKey !== "", text: videoCard.musicKey, fg: Theme.paper, bg: Theme.ink800 },
+                                { show: videoCard.versions > 1, text: qsTr("%1 versions").arg(videoCard.versions), fg: Theme.paper, bg: Theme.hair2 }
                             ]
                             delegate: Rectangle {
                                 required property var modelData
@@ -931,7 +931,7 @@ Item {
                         }
                     Text {
                         Layout.fillWidth: true
-                        color: videoCard.downloadProg >= 0 ? "#ff99ca" : "#9a9ea6"
+                        color: videoCard.downloadProg >= 0 ? Theme.paper : Theme.muted
                         font.pixelSize: 9
                         font.bold: videoCard.downloadProg >= 0
                         text: {
@@ -954,14 +954,14 @@ Item {
                     Repeater {
                         model: [
                             { deck: "[Channel1]", label: "D1", color: Qt.lighter(Theme.accentColor, 1.2) },
-                            { deck: "[Channel2]", label: "D2", color: "#e8650f" }
+                            { deck: "[Channel2]", label: "D2", color: Theme.amber }
                         ]
                         delegate: Skin.Button {
                             required property var modelData
                             Layout.preferredHeight: 30
                             Layout.preferredWidth: 46
                             activeColor: modelData.color
-                            normalColor: "#ffffff"
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 10
                             text: videoCard.isDownloading
@@ -987,8 +987,8 @@ Item {
                         }
 
                         background: Rectangle {
-                            color: saveButton.pressed ? "#1500e676" : "transparent"
-                            border.color: "#00e676"
+                            color: saveButton.pressed ? "#22F2A63B" : "transparent"
+                            border.color: Theme.amber
                             border.width: 2
                             radius: 10
                         }
@@ -1001,14 +1001,14 @@ Item {
                                 width: 18
 
                                 Rectangle {
-                                    color: "#00e676"
+                                    color: Theme.amber
                                     height: 11
                                     width: 4
                                     x: 7
                                     y: 0
                                 }
                                 Skin.Triangle {
-                                    color: "#00e676"
+                                    color: Theme.amber
                                     height: 16
                                     pointsRight: true
                                     rotation: 90
@@ -1027,7 +1027,7 @@ Item {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
                     height: 4
-                    color: "#1e222a"
+                    color: Theme.ink800
                     visible: videoCard.downloadProg >= 0
 
                     Rectangle {
@@ -1038,9 +1038,9 @@ Item {
                         radius: 2
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: "#e63380" }
-                            GradientStop { position: 0.55; color: "#ff99ca" }
-                            GradientStop { position: 1.0; color: "#00e5ff" }
+                            GradientStop { position: 0.0; color: Theme.amber }
+                            GradientStop { position: 0.55; color: Theme.paper }
+                            GradientStop { position: 1.0; color: Theme.amber }
                         }
                         Behavior on width {
                             NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
@@ -1069,7 +1069,7 @@ Item {
                         anchors.horizontalCenterOffset: 2
                         width: 16
                         height: 18
-                        color: "#ffffff"
+                        color: Theme.paper
                         pointsRight: true
                     }
                 }
@@ -1078,7 +1078,7 @@ Item {
                     width: Math.min(parent.width - 20, 380)
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
-                    color: "#c8ccd4"
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: root.listKind === "liked" ? qsTr("No liked songs here yet: like songs on YouTube Music or YouTube and they show up")
                         : root.listKind === "playlist" ? qsTr("This playlist is empty")

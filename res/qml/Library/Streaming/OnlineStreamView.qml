@@ -116,8 +116,8 @@ Item {
                     Layout.preferredHeight: 22
                     Layout.preferredWidth: liveText.implicitWidth + 14
                     radius: 11
-                    color: "#00e67622"
-                    border.color: "#00e676"
+                    color: Theme.amber
+                    border.color: Theme.paper
                     border.width: 1
 
                     Text {
@@ -125,7 +125,7 @@ Item {
                         anchors.centerIn: parent
                         font.pixelSize: 10
                         font.bold: true
-                        color: "#00e676"
+                        color: Theme.paper
                         text: qsTr("● Free online")
                     }
                 }
@@ -145,7 +145,7 @@ Item {
                     Layout.preferredHeight: 23
                     Layout.preferredWidth: 96
                     activeColor: Theme.activeColor
-                    normalColor: "#ffffff"
+                    normalColor: Theme.paper
                     font.bold: true
                     font.pixelSize: 9
                     text: root.isBusy ? qsTr("🔄 Loading...") : qsTr("🔄 Trending")
@@ -179,7 +179,7 @@ Item {
                     Layout.preferredHeight: 24
                     placeholderText: qsTr("Search tracks, remixes, acapellas...")
                     Skin.SearchClearButton {}
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 11
                     background: Rectangle {
                         color: Theme.darkGray2
@@ -200,7 +200,7 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 38
-                    normalColor: "#ffffff"
+                    normalColor: Theme.paper
                     text: "🔍"
                     onClicked: searchInput.accepted()
                 }
@@ -231,7 +231,7 @@ Item {
                                 width: chipText.implicitWidth + 20
                                 height: 23
                                 radius: 16
-                                color: root.currentGenre === modelData.genre && searchInput.text === "" ? "#e65100" : Theme.darkGray2
+                                color: root.currentGenre === modelData.genre && searchInput.text === "" ? Theme.clip : Theme.darkGray2
                                 border.color: root.currentGenre === modelData.genre && searchInput.text === "" ? Theme.libraryDeck2Background : Theme.midGray3
                                 border.width: 1
 
@@ -241,7 +241,7 @@ Item {
                                     text: modelData.name
                                     font.bold: true
                                     font.pixelSize: 9
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                 }
 
                                 MouseArea {
@@ -357,7 +357,7 @@ Item {
                                 text: track.title
                                 font.bold: true
                                 font.pixelSize: 11
-                                color: "#ffffff"
+                                color: Theme.paper
                                 elide: Text.ElideRight
                             }
 
@@ -410,8 +410,8 @@ Item {
                             Layout.preferredHeight: 20
                             Layout.preferredWidth: cacheStatusText.implicitWidth + 10
                             radius: 10
-                            color: track.isCached ? "#00e67622" : "#ff910022"
-                            border.color: track.isCached ? "#00e676" : Theme.libraryDeck2Background
+                            color: track.isCached ? Theme.amber : Theme.clip
+                            border.color: track.isCached ? Theme.paper : Theme.libraryDeck2Background
                             border.width: 1
 
                             Text {
@@ -419,7 +419,7 @@ Item {
                                 anchors.centerIn: parent
                                 font.pixelSize: 9
                                 font.bold: true
-                                color: track.isCached ? "#00e676" : Theme.libraryDeck2Background
+                                color: track.isCached ? Theme.paper : Theme.libraryDeck2Background
                                 text: track.isCached ? qsTr("💾 Ready") : qsTr("☁️ Stream")
                             }
                         }
@@ -429,7 +429,7 @@ Item {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: 80
                             activeColor: Theme.libraryDeck1Background
-                            normalColor: "#ffffff"
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                             arrowLeft: true
@@ -447,7 +447,7 @@ Item {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: 80
                             activeColor: Theme.libraryDeck2Background
-                            normalColor: "#ffffff"
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                             arrowRight: true
@@ -533,7 +533,7 @@ Item {
                         text: qsTr("Connecting...")
                         font.bold: true
                         font.pixelSize: 10
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
             }

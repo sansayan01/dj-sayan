@@ -77,9 +77,9 @@ Popup {
     padding: 16
 
     background: Rectangle {
-        color: "#14171f"
+        color: Theme.ink800
         radius: 10
-        border.color: "#2a3648"
+        border.color: Theme.hair2
         border.width: 1
     }
 
@@ -129,14 +129,14 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     text: qsTr("🎚 Separate into stems")
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 15
                 }
                 Skin.Button {
                     Layout.preferredHeight: 28
                     Layout.preferredWidth: 32
-                    activeColor: "#ffffff"
+                    activeColor: Theme.paper
                     font.bold: true
                     text: "X"
                     onClicked: root.close()
@@ -152,10 +152,10 @@ Popup {
                 Skin.Button {
                     Layout.fillWidth: true
                     implicitHeight: 34
-                    activeColor: "#ffffff"
+                    activeColor: Theme.paper
                     highlight: !root.allTracks
-                    backgroundColor: !root.allTracks ? "#1e3a5f" : "#222733"
-                    normalColor: "#ffffff"
+                    backgroundColor: !root.allTracks ? Theme.ink700 : Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("SELECTED TRACK")
                     onClicked: root.allTracks = false
@@ -163,10 +163,10 @@ Popup {
                 Skin.Button {
                     Layout.fillWidth: true
                     implicitHeight: 34
-                    activeColor: "#ffffff"
+                    activeColor: Theme.paper
                     highlight: root.allTracks
-                    backgroundColor: root.allTracks ? "#1e3a5f" : "#222733"
-                    normalColor: "#ffffff"
+                    backgroundColor: root.allTracks ? Theme.ink700 : Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("WHOLE LIST")
                     onClicked: root.allTracks = true
@@ -176,7 +176,7 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                color: "#cfd8dc"
+                color: Theme.paper
                 font.pixelSize: 12
                 text: {
                     if (!root.allTracks)
@@ -188,7 +188,7 @@ Popup {
             // The model
             Text {
                 text: qsTr("Model")
-                color: "#90a4ae"
+                color: Theme.muted
                 font.pixelSize: 11
             }
 
@@ -214,7 +214,7 @@ Popup {
                 Layout.fillWidth: true
                 visible: root.model === "htdemucs" && root.freeMemoryMb >= 0 && root.freeMemoryMb < 2500
                 wrapMode: Text.WordWrap
-                color: "#ffb74d"
+                color: Theme.amber
                 font.pixelSize: 11
                 text: qsTr("⚠ Only %1 GB of memory is free now: HTDemucs may run out of memory. Close other apps or use Spleeter.").arg((root.freeMemoryMb / 1024).toFixed(1))
             }
@@ -225,8 +225,8 @@ Popup {
                 visible: root.anyDeckPlaying
                 implicitHeight: playingText.implicitHeight + 16
                 radius: 6
-                color: "#3a2a12"
-                border.color: "#ff9800"
+                color: Theme.ink800
+                border.color: Theme.amber
                 border.width: 1
 
                 Text {
@@ -235,7 +235,7 @@ Popup {
                     anchors.fill: parent
                     anchors.margins: 8
                     wrapMode: Text.WordWrap
-                    color: "#ffcc80"
+                    color: Theme.paper
                     font.pixelSize: 11
                     text: Mixxx.Stems.whilePlaying === "pause"
                             ? qsTr("⚠ A deck is playing: the queue will wait until you stop the decks.")
@@ -253,16 +253,16 @@ Popup {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     text: qsTr("Separate again the tracks that have stems")
-                    color: "#cfd8dc"
+                    color: Theme.paper
                     font.pixelSize: 11
                 }
                 Skin.Button {
                     implicitWidth: 70
                     implicitHeight: 30
-                    activeColor: "#ffffff"
+                    activeColor: Theme.paper
                     highlight: root.replace
-                    backgroundColor: root.replace ? "#1e3a5f" : "#222733"
-                    normalColor: "#ffffff"
+                    backgroundColor: root.replace ? Theme.ink700 : Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("YES")
                     onClicked: root.replace = true
@@ -270,10 +270,10 @@ Popup {
                 Skin.Button {
                     implicitWidth: 70
                     implicitHeight: 30
-                    activeColor: "#ffffff"
+                    activeColor: Theme.paper
                     highlight: !root.replace
-                    backgroundColor: !root.replace ? "#1e3a5f" : "#222733"
-                    normalColor: "#ffffff"
+                    backgroundColor: !root.replace ? Theme.ink700 : Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("NO")
                     onClicked: root.replace = false
@@ -284,7 +284,7 @@ Popup {
                 Layout.fillWidth: true
                 visible: root.message !== ""
                 wrapMode: Text.WordWrap
-                color: "#81c784"
+                color: Theme.amber
                 font.pixelSize: 12
                 text: root.message
             }
@@ -297,9 +297,9 @@ Popup {
                     visible: root.stemTracks > 0
                     implicitWidth: 150
                     implicitHeight: 38
-                    activeColor: "#ffffff"
-                    backgroundColor: "#5f1e1e"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: root.allTracks ? qsTr("🗑 DELETE STEMS (%1)").arg(root.stemTracks) : qsTr("🗑 DELETE STEMS")
                     onClicked: {
@@ -318,9 +318,9 @@ Popup {
                 Skin.Button {
                     implicitWidth: 100
                     implicitHeight: 38
-                    activeColor: "#ffffff"
-                    backgroundColor: "#2e3440"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink700
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("CLOSE")
                     onClicked: root.close()
@@ -330,9 +330,9 @@ Popup {
                     implicitWidth: 170
                     implicitHeight: 38
                     enabled: root.modelInstalled && root.tracksToSeparate > 0 && !closeTimer.running
-                    activeColor: "#ffffff"
-                    backgroundColor: enabled ? "#1e5f3a" : "#262930"
-                    normalColor: enabled ? "#ffffff" : "#78909c"
+                    activeColor: Theme.paper
+                    backgroundColor: enabled ? Theme.ink800 : Theme.ink800
+                    normalColor: enabled ? Theme.paper : Theme.muted2
                     font.bold: true
                     text: root.allTracks ? qsTr("🎚 SEPARATE %1").arg(root.tracksToSeparate) : qsTr("🎚 SEPARATE")
                     onClicked: root.separate()
@@ -358,8 +358,8 @@ Popup {
         Layout.preferredWidth: 1
         implicitHeight: choiceLayout.implicitHeight + 16
         radius: 8
-        color: chosen ? "#1e3a5f" : "#1a1e27"
-        border.color: chosen ? "#42a5f5" : "#2a3648"
+        color: chosen ? Theme.ink700 : Theme.ink800
+        border.color: chosen ? Theme.amber : Theme.hair2
         border.width: chosen ? 2 : 1
 
         MouseArea {
@@ -378,21 +378,21 @@ Popup {
 
             Text {
                 text: StemsText.modelLabel(choice.name) + (choice.chosen ? "  ✓" : "")
-                color: "#ffffff"
+                color: Theme.paper
                 font.bold: true
                 font.pixelSize: 12
             }
             Text {
                 Layout.fillWidth: true
                 text: choice.summary
-                color: "#cfd8dc"
+                color: Theme.paper
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
             }
             Text {
                 Layout.fillWidth: true
                 text: choice.speed > 0 ? qsTr("This device: ~%1 per 5 minute track").arg(StemsText.trackTime(choice.speed)) : choice.ranges
-                color: choice.speed > 0 ? "#4fc3f7" : "#90a4ae"
+                color: choice.speed > 0 ? Theme.amber : Theme.muted
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
             }
@@ -401,9 +401,9 @@ Popup {
                 visible: !!choice && !choice.installed
                 implicitHeight: 30
                 enabled: (!!choice && choice.downloading) || Mixxx.Stems.downloadingModel === ""
-                activeColor: "#ffffff"
-                backgroundColor: choice.downloading ? "#5f1e1e" : "#1e5f3a"
-                normalColor: "#ffffff"
+                activeColor: Theme.paper
+                backgroundColor: choice.downloading ? Theme.ink800 : Theme.ink800
+                normalColor: Theme.paper
                 font.bold: true
                 text: choice.downloading
                         ? qsTr("%1% · CANCEL").arg(Math.round(Mixxx.Stems.downloadProgress * 100))

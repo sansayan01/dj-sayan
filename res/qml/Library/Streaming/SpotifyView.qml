@@ -11,7 +11,7 @@ import ".." as Library
 Item {
     id: root
 
-    readonly property color spotifyGreen: "#1db954"
+    readonly property color spotifyGreen: Theme.muted
     property string targetDeck: "[Channel1]"
     property string statusMessage: ""
     property bool isBusy: false
@@ -194,7 +194,7 @@ function refreshList() {
 
         Text {
             Layout.fillWidth: true
-            color: "#ffffff"
+            color: Theme.paper
             font.bold: true
             font.pixelSize: 16
             horizontalAlignment: Text.AlignHCenter
@@ -202,7 +202,7 @@ function refreshList() {
         }
         Text {
             Layout.fillWidth: true
-            color: "#9a9ea6"
+            color: Theme.muted
             font.pixelSize: 12
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
@@ -225,7 +225,7 @@ function refreshList() {
             Layout.preferredHeight: 28
             Layout.preferredWidth: 120
             activeColor: root.spotifyGreen
-            normalColor: "#9a9ea6"
+            normalColor: Theme.muted
             font.pixelSize: 11
             visible: Mixxx.Spotify.loggingIn
             text: qsTr("CANCEL")
@@ -233,7 +233,7 @@ function refreshList() {
         }
         Text {
             Layout.fillWidth: true
-            color: "#ff8a80"
+            color: Theme.clip
             font.pixelSize: 11
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
@@ -256,7 +256,7 @@ function refreshList() {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 30
-                color: "#000000"
+                color: Theme.ink900
                 border.color: searchField.activeFocus ? root.spotifyGreen : Theme.midGray3
                 border.width: 1
                 radius: 4
@@ -266,7 +266,7 @@ function refreshList() {
 
                     anchors.fill: parent
                     anchors.margins: 6
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 12
                     verticalAlignment: TextInput.AlignVCenter
                     onAccepted: root.doSearch()
@@ -288,7 +288,7 @@ function refreshList() {
                 Layout.preferredHeight: 30
                 Layout.preferredWidth: 80
                 activeColor: root.spotifyGreen
-                normalColor: "#ffffff"
+                normalColor: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
                 text: root.isBusy && root.listKind === "search" ? "..." : qsTr("SEARCH")
@@ -319,7 +319,7 @@ function refreshList() {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 100
                     activeColor: root.spotifyGreen
-                    normalColor: root.listKind === modelData.kind || (modelData.kind === "playlists" && root.listKind === "playlist") ? root.spotifyGreen : "#b3b3b3"
+                    normalColor: root.listKind === modelData.kind || (modelData.kind === "playlists" && root.listKind === "playlist") ? root.spotifyGreen : Theme.muted
                     font.bold: true
                     font.pixelSize: 9
                     text: modelData.label
@@ -328,21 +328,21 @@ function refreshList() {
             }
             Text {
                 Layout.fillWidth: true
-                color: "#9a9ea6"
+                color: Theme.muted
                 elide: Text.ElideRight
                 font.pixelSize: 11
                 text: (root.listKind === "playlist" ? root.playlistName + "  ·  " : "") + root.statusMessage
             }
             Text {
-                color: "#b3b3b3"
+                color: Theme.muted
                 font.pixelSize: 10
                 text: Mixxx.Spotify.userName
             }
             Skin.Button {
                 Layout.preferredHeight: 24
                 Layout.preferredWidth: 64
-                activeColor: "#ff5252"
-                normalColor: "#b3b3b3"
+                activeColor: Theme.clip
+                normalColor: Theme.muted
                 font.pixelSize: 9
                 text: qsTr("LOG OUT")
                 onClicked: {
@@ -384,7 +384,7 @@ function refreshList() {
 
                 Text {
                     anchors.centerIn: parent
-                    color: "#9a9ea6"
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: qsTr("Loading more...")
                 }
@@ -422,8 +422,8 @@ function refreshList() {
                     fetchId: trackRow.sid
                     fetchSource: Mixxx.Spotify
                 }
-                color: index % 2 === 0 ? "#0c0d0f" : "#16181b"
-                border.color: isDownloading ? root.spotifyGreen : "#2a2c30"
+                color: index % 2 === 0 ? Theme.ink900 : Theme.ink800
+                border.color: isDownloading ? root.spotifyGreen : Theme.hair
                 border.width: 1
 
                 MouseArea {
@@ -443,7 +443,7 @@ function refreshList() {
                     Rectangle {
                         Layout.preferredWidth: 40
                         Layout.preferredHeight: 40
-                        color: "#1e222a"
+                        color: Theme.ink700
                         radius: 3
 
                         Image {
@@ -463,7 +463,7 @@ function refreshList() {
 
                         Text {
                             Layout.fillWidth: true
-                            color: "#ffffff"
+                            color: Theme.paper
                             elide: Text.ElideRight
                             font.pixelSize: 12
                             font.bold: true
@@ -471,7 +471,7 @@ function refreshList() {
                         }
                         Text {
                             Layout.fillWidth: true
-                            color: "#9a9ea6"
+                            color: Theme.muted
                             elide: Text.ElideRight
                             font.pixelSize: 10
                             text: trackRow.isPlaylist ? qsTr("%1 tracks").arg(trackRow.count) : trackRow.isDownloading ? qsTr("Downloading %1%").arg(Math.round(trackRow.downloadProg * 100)) : trackRow.artist + "  ·  " + root.formatDuration(trackRow.durationSec) + (trackRow.album !== "" ? "  ·  " + trackRow.album : "")
@@ -488,7 +488,7 @@ function refreshList() {
                             {
                                 "deck": "[Channel2]",
                                 "label": "D2",
-                                "color": "#e8650f"
+                                "color": Theme.amber
                             }
                         ]
 
@@ -498,7 +498,7 @@ function refreshList() {
                             Layout.preferredHeight: 30
                             Layout.preferredWidth: 46
                             activeColor: modelData.color
-                            normalColor: "#ffffff"
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 10
                             text: trackRow.isDownloading ? `${Math.round(trackRow.downloadProg * 100)}%` : modelData.label

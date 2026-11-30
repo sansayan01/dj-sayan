@@ -50,19 +50,19 @@ Category {
                         text: qsTr("🎚 STEMS")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        color: "#cfd8dc"
+                        color: Theme.paper
                         font.pixelSize: 11
                         text: qsTr("Splits the tracks you choose into drums, bass, vocals and the rest, so that you can mute or mix each part on the deck. In the library, select a track or open a list and tap 🎚 STEMS. The stems are saved next to each track, in a hidden .stems folder, and they are used whenever you load the track. If its folder can't be written, they stay in the app.")
                     }
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        color: "#ffb74d"
+                        color: Theme.amber
                         font.pixelSize: 11
                         text: qsTr("⚠ Separating uses a lot of CPU. While you play it may cause audio dropouts: better prepare your tracks before the session.")
                     }
@@ -80,12 +80,12 @@ Category {
                         text: qsTr("🧠 MODELS")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        color: "#90a4ae"
+                        color: Theme.muted
                         font.pixelSize: 11
                         text: qsTr("Download the models you want to use. The times are for a 5 minute track and depend a lot on the device: tap MEASURE to know yours.")
                     }
@@ -111,7 +111,7 @@ Category {
                         Layout.fillWidth: true
                         visible: root.message !== ""
                         wrapMode: Text.WordWrap
-                        color: "#ef9a9a"
+                        color: Theme.clip
                         font.pixelSize: 11
                         text: root.message
                     }
@@ -129,7 +129,7 @@ Category {
                         text: qsTr("⚙️ OPTIONS")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
 
                     ChoiceRow {
@@ -191,7 +191,7 @@ Category {
                         text: qsTr("📋 QUEUE")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
 
                     Skin.StemsQueue {
@@ -211,7 +211,7 @@ Category {
                         text: qsTr("💾 STORAGE")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
 
                     RowLayout {
@@ -225,7 +225,7 @@ Category {
 
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
-                            color: "#cfd8dc"
+                            color: Theme.onAmber
                             font.pixelSize: 11
                             text: qsTr("Stems kept in the app (tracks of folders that can't be written): %1 MB. The stems next to your tracks are deleted from the library, with 🎚 STEMS.").arg(storedMb)
 
@@ -241,9 +241,9 @@ Category {
                             implicitWidth: 110
                             implicitHeight: 34
                             enabled: storedText.storedMb > 0
-                            activeColor: "#ffffff"
-                            backgroundColor: "#5f1e1e"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.paper
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.paper
                             font.bold: true
                             text: qsTr("DELETE")
                             onClicked: {
@@ -263,9 +263,9 @@ Category {
 
         Layout.fillWidth: true
         implicitHeight: (holder.children.length > 0 ? holder.children[0].implicitHeight : 0) + 24
-        color: "#181b24"
+        color: Theme.ink800
         radius: 8
-        border.color: "#282d3b"
+        border.color: Theme.hair2
         border.width: 1
 
         Item {
@@ -296,14 +296,14 @@ Category {
             Text {
                 Layout.fillWidth: true
                 text: choiceRow.label
-                color: "#ffffff"
+                color: Theme.paper
                 font.pixelSize: 12
             }
             Text {
                 Layout.fillWidth: true
                 visible: choiceRow.hint !== ""
                 text: choiceRow.hint
-                color: "#78909c"
+                color: Theme.muted2
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
             }
@@ -317,9 +317,9 @@ Category {
 
                 implicitWidth: Math.max(80, choiceMetrics.width + 24)
                 implicitHeight: 32
-                activeColor: "#ffffff"
-                backgroundColor: choiceRow.value === modelData.value ? "#1e3a5f" : "#222733"
-                normalColor: choiceRow.value === modelData.value ? "#ffffff" : "#90a4ae"
+                activeColor: Theme.paper
+                backgroundColor: choiceRow.value === modelData.value ? Theme.ink700 : Theme.ink800
+                normalColor: choiceRow.value === modelData.value ? Theme.paper : Theme.muted
                 highlight: choiceRow.value === modelData.value
                 font.bold: true
                 font.pixelSize: 11
@@ -352,8 +352,8 @@ Category {
         Layout.fillWidth: true
         implicitHeight: modelLayout.implicitHeight + 16
         radius: 6
-        color: "#1a1e27"
-        border.color: installed ? "#2e7d32" : "#262c38"
+        color: Theme.ink800
+        border.color: installed ? Theme.amber : Theme.hair2
         border.width: 1
 
         Connections {
@@ -377,21 +377,21 @@ Category {
 
                 Text {
                     text: StemsText.modelLabel(modelRow.model) + (modelRow.installed ? "  ✓" : "")
-                    color: modelRow.installed ? "#81c784" : "#ffffff"
+                    color: modelRow.installed ? Theme.amber : Theme.paper
                     font.bold: true
                     font.pixelSize: 12
                 }
                 Text {
                     Layout.fillWidth: true
                     text: modelRow.description
-                    color: "#cfd8dc"
+                    color: Theme.paper
                     font.pixelSize: 10
                     wrapMode: Text.WordWrap
                 }
                 Text {
                     Layout.fillWidth: true
                     text: modelRow.ranges
-                    color: "#90a4ae"
+                    color: Theme.muted
                     font.pixelSize: 10
                     wrapMode: Text.WordWrap
                 }
@@ -399,7 +399,7 @@ Category {
                     Layout.fillWidth: true
                     visible: modelRow.speed > 0
                     text: qsTr("This device: ~%1 per 5 minute track").arg(StemsText.trackTime(modelRow.speed))
-                    color: "#4fc3f7"
+                    color: Theme.amber
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -407,7 +407,7 @@ Category {
                     Layout.fillWidth: true
                     visible: modelRow.warning !== ""
                     text: modelRow.warning
-                    color: "#ffb74d"
+                    color: Theme.amber
                     font.pixelSize: 10
                     wrapMode: Text.WordWrap
                 }
@@ -415,7 +415,7 @@ Category {
                     Layout.fillWidth: true
                     visible: modelRow.downloading
                     text: qsTr("Downloading… %1%").arg(Math.round(Mixxx.Stems.downloadProgress * 100))
-                    color: "#4fc3f7"
+                    color: Theme.amber
                     font.pixelSize: 10
                 }
             }
@@ -425,9 +425,9 @@ Category {
                 implicitWidth: 100
                 implicitHeight: 34
                 enabled: !Mixxx.Stems.benchmarking && Mixxx.Stems.pendingCount === 0
-                activeColor: "#ffffff"
-                backgroundColor: "#2e3440"
-                normalColor: "#ffffff"
+                activeColor: Theme.paper
+                backgroundColor: Theme.ink700
+                normalColor: Theme.paper
                 font.bold: true
                 text: Mixxx.Stems.benchmarking ? qsTr("MEASURING…") : qsTr("⏱ MEASURE")
                 onClicked: {
@@ -440,9 +440,9 @@ Category {
                 implicitWidth: 130
                 implicitHeight: 34
                 enabled: modelRow.downloading || Mixxx.Stems.downloadingModel === ""
-                activeColor: "#ffffff"
-                backgroundColor: modelRow.installed || modelRow.downloading ? "#5f1e1e" : "#1e5f3a"
-                normalColor: "#ffffff"
+                activeColor: Theme.paper
+                backgroundColor: modelRow.installed || modelRow.downloading ? Theme.ink800 : Theme.ink800
+                normalColor: Theme.paper
                 font.bold: true
                 text: {
                     if (modelRow.downloading)

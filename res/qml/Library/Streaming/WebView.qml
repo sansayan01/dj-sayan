@@ -21,12 +21,12 @@ Item {
         {
             "label": qsTr("NAVIDROME"),
             "icon": "qrc:/images/library/ic_library_navidrome.svg",
-            "color": "#00e5ff"
+            "color": Theme.paper
         },
         {
             "label": qsTr("URL / RADIO"),
             "icon": "",
-            "color": "#ffb300"
+            "color": Theme.amber
         }
     ]
 
@@ -74,7 +74,7 @@ Item {
 
                     Layout.fillWidth: true
                     Layout.preferredHeight: 26
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 11
                     inputMethodHints: Qt.ImhNoPredictiveText
                     placeholderText: qsTr("Search your library, or paste a link: Navidrome / Subsonic server, MP3, radio stream...")
@@ -91,7 +91,7 @@ Item {
                     Layout.preferredHeight: 26
                     Layout.preferredWidth: 64
                     activeColor: root.sources[root.source].color
-                    normalColor: "#ffffff"
+                    normalColor: Theme.paper
                     font.bold: true
                     font.pixelSize: 10
                     text: qsTr("GO")
@@ -107,7 +107,7 @@ Item {
                         Layout.preferredHeight: 26
                         Layout.preferredWidth: modelData.icon !== "" ? 118 : 90
                         activeColor: modelData.color
-                        normalColor: root.source === index ? modelData.color : "#9e9e9e"
+                        normalColor: root.source === index ? modelData.color : Theme.muted
                         font.bold: true
                         font.pixelSize: 9
                         text: modelData.label
@@ -140,7 +140,7 @@ Item {
         Text {
             Layout.fillWidth: true
             Layout.leftMargin: 8
-            color: "#9a9ea6"
+            color: Theme.muted
             elide: Text.ElideRight
             font.pixelSize: 10
             text: root.hint

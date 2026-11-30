@@ -38,14 +38,14 @@ Item {
 
         Layout.preferredWidth: 24
         radius: 4
-        color: control.value > 0 ? "#37474f" : "#141924"
-        border.color: "#37474f"
+        color: control.value > 0 ? Theme.hair2 : Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
 
         // Drawn, as Android draws ◀ ▶ as emoji
         Skin.Triangle {
             anchors.centerIn: parent
-            color: "#b0bec5"
+            color: Theme.muted
             height: 8
             pointsRight: parent.pointsRight
             width: 7
@@ -66,15 +66,15 @@ Item {
         required property string group
         required property bool isDeck1
 
-        readonly property color accentColor: isDeck1 ? "#00b0ff" : "#ff6d00"
-        readonly property color accentDim: isDeck1 ? "#0d47a1" : "#bf360c"
+        readonly property color accentColor: isDeck1 ? Theme.amber : Theme.paper
+        readonly property color accentDim: isDeck1 ? Theme.ink700 : Theme.ink700
         readonly property var deckPlayer: Mixxx.PlayerManager.getPlayer(group)
         readonly property var currentTrack: deckPlayer?.currentTrack
         readonly property bool isLoaded: !!deckPlayer?.isLoaded
 
-        color: "#0f131a"
+        color: Theme.ink900
         radius: 6
-        border.color: isDeck1 ? "#00b0ff55" : "#ff6d0055"
+        border.color: isDeck1 ? "#55F2A63B" : "#55F1ECE3"
         border.width: 1
         clip: true
 
@@ -121,7 +121,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: card.isDeck1 ? "DECK 1" : "DECK 2"
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.bold: true
                         font.pixelSize: 10
                         font.letterSpacing: 0.5
@@ -138,7 +138,7 @@ Item {
                         var a = card.currentTrack?.artist || "";
                         return a.length > 0 ? (a + " - " + t) : t;
                     }
-                    color: card.isLoaded ? "#ffffff" : "#78909c"
+                    color: card.isLoaded ? Theme.paper : Theme.muted2
                     font.bold: true
                     font.pixelSize: 11
                 }
@@ -149,7 +149,7 @@ Item {
                     Layout.preferredHeight: 18
                     Layout.preferredWidth: keyText.implicitWidth + 10
                     radius: 3
-                    color: "#182030"
+                    color: Theme.ink700
                     border.color: card.accentColor
                     border.width: 1
 
@@ -157,7 +157,7 @@ Item {
                         id: keyText
                         anchors.centerIn: parent
                         text: keyControl.value ? Mixxx.KeyUtils.keyToString(keyControl.value) : ""
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.bold: true
                         font.pixelSize: 10
                     }
@@ -169,14 +169,14 @@ Item {
                     Layout.preferredHeight: 18
                     Layout.preferredWidth: 26
                     radius: 3
-                    color: quantizeControl.value > 0 ? card.accentColor : "#182030"
+                    color: quantizeControl.value > 0 ? card.accentColor : Theme.ink700
                     border.color: card.accentColor
                     border.width: 1
 
                     Text {
                         anchors.centerIn: parent
                         text: "Q"
-                        color: quantizeControl.value > 0 ? "#000000" : "#78909c"
+                        color: quantizeControl.value > 0 ? Theme.onAmber : Theme.muted2
                         font.bold: true
                         font.pixelSize: 10
                     }
@@ -200,8 +200,8 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: 4
-                    color: "#080b10"
-                    border.color: timeMouse.containsMouse ? card.accentColor : "#1e293b"
+                    color: Theme.ink900
+                    border.color: timeMouse.containsMouse ? card.accentColor : Theme.hair2
                     border.width: 1
 
                     RowLayout {
@@ -223,7 +223,7 @@ Item {
                             font.family: "monospace"
                             font.bold: true
                             font.pixelSize: card.width < 380 ? 13 : 15
-                            color: "#ffffff"
+                            color: Theme.paper
                             text: {
                                 var total = durationControl.value || 0;
                                 var pos = playPositionControl.value || 0;
@@ -263,8 +263,8 @@ Item {
                     Layout.preferredHeight: parent.height
                     Layout.preferredWidth: card.width < 380 ? 46 : 56
                     radius: 4
-                    color: "#080b10"
-                    border.color: "#1e293b"
+                    color: Theme.ink900
+                    border.color: Theme.hair2
                     border.width: 1
 
                     ColumnLayout {
@@ -275,7 +275,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
                             text: "TEMPO"
                             font.pixelSize: 7
-                            color: "#90a4ae"
+                            color: Theme.muted
                             font.bold: true
                         }
                         Text {
@@ -302,8 +302,8 @@ Item {
                     Layout.preferredHeight: parent.height
                     Layout.preferredWidth: card.width < 380 ? 70 : 84
                     radius: 4
-                    color: "#080b10"
-                    border.color: (syncModeControl.value >= 2) ? "#ff9100" : (syncEnabledControl.value > 0 ? "#00e676" : card.accentColor)
+                    color: Theme.ink900
+                    border.color: (syncModeControl.value >= 2) ? Theme.amber : (syncEnabledControl.value > 0 ? Theme.amber : card.accentColor)
                     border.width: 1
 
                     RowLayout {
@@ -320,14 +320,14 @@ Item {
                                 Layout.alignment: Qt.AlignHCenter
                                 text: "BPM"
                                 font.pixelSize: 7
-                                color: "#90a4ae"
+                                color: Theme.muted
                                 font.bold: true
                             }
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
                                 font.bold: true
                                 font.pixelSize: card.width < 380 ? 12 : 14
-                                color: (syncModeControl.value >= 2) ? "#ffb74d" : "#ffffff"
+                                color: (syncModeControl.value >= 2) ? Theme.amber : Theme.paper
                                 text: bpmControl.value > 0 ? bpmControl.value.toFixed(1) : "--.-"
                             }
                         }
@@ -340,8 +340,8 @@ Item {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: 38
                             radius: 3
-                            color: (syncModeControl.value >= 2) ? "#ff9100" : (syncEnabledControl.value > 0 ? "#00e676" : (syncMouse.pressed ? "#263238" : "#1a2230"))
-                            border.color: "#00e676"
+                            color: (syncModeControl.value >= 2) ? Theme.amber : (syncEnabledControl.value > 0 ? Theme.amber : (syncMouse.pressed ? Theme.ink800 : Theme.ink700))
+                            border.color: Theme.amber
                             border.width: 1
 
                             Text {
@@ -349,7 +349,7 @@ Item {
                                 text: (syncModeControl.value >= 2) ? "MSTR" : (syncEnabledControl.value > 0 ? "LOCK" : "SYNC")
                                 font.bold: true
                                 font.pixelSize: 9
-                                color: (syncModeControl.value >= 2 || syncEnabledControl.value > 0) ? "#000000" : "#b0bec5"
+                                color: (syncModeControl.value >= 2 || syncEnabledControl.value > 0) ? Theme.onAmber : Theme.muted
                             }
 
                             MouseArea {
@@ -380,8 +380,8 @@ Item {
                     Layout.preferredHeight: parent.height
                     Layout.preferredWidth: 36
                     radius: 4
-                    color: cueMouse.pressed ? "#ff9100" : "#141924"
-                    border.color: "#ff9100"
+                    color: cueMouse.pressed ? Theme.amber : Theme.ink800
+                    border.color: Theme.amber
                     border.width: 1
 
                     Text {
@@ -389,7 +389,7 @@ Item {
                         text: "CUE"
                         font.bold: true
                         font.pixelSize: 10
-                        color: cueMouse.pressed ? "#000000" : "#ff9100"
+                        color: cueMouse.pressed ? Theme.onAmber : Theme.amber
                     }
 
                     MouseArea {
@@ -404,8 +404,8 @@ Item {
                     Layout.preferredHeight: parent.height
                     Layout.preferredWidth: 38
                     radius: 4
-                    color: playControl.value > 0 ? "#00e676" : (playMouse.pressed ? "#00b248" : "#141924")
-                    border.color: "#00e676"
+                    color: playControl.value > 0 ? Theme.amber : (playMouse.pressed ? Theme.amber : Theme.ink800)
+                    border.color: Theme.amber
                     border.width: 1
 
                     // Drawn, as the fonts of Android lack the pause sign and
@@ -419,7 +419,7 @@ Item {
                             model: 2
 
                             Rectangle {
-                                color: "#000000"
+                                color: Theme.onAmber
                                 height: 11
                                 width: 3
                             }
@@ -428,7 +428,7 @@ Item {
                     Skin.Triangle {
                         anchors.centerIn: parent
                         anchors.horizontalCenterOffset: 1
-                        color: "#00e676"
+                        color: Theme.amber
                         height: 12
                         visible: playControl.value <= 0
                         width: 10
@@ -447,8 +447,8 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 26
                 radius: 4
-                color: "#05070a"
-                border.color: "#1e293b"
+                color: Theme.ink900
+                border.color: Theme.hair2
                 border.width: 1
                 clip: true
 

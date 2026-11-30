@@ -59,8 +59,8 @@ Item {
                     Skin.Button {
                         Layout.fillHeight: true
                         Layout.preferredWidth: 196
-                        activeColor: "#00e5ff"
-                        normalColor: root.activePlatform === 0 ? "#00e5ff" : "#80d8ff"
+                        activeColor: Theme.paper
+                        normalColor: root.activePlatform === 0 ? Theme.paper : Theme.paper
                         font.bold: true
                         font.pixelSize: 9
                         text: qsTr("NAVIDROME · URL · RADIO")
@@ -82,8 +82,8 @@ Item {
                     Skin.Button {
                         Layout.fillHeight: true
                         Layout.preferredWidth: 96
-                        activeColor: "#ea80fc"
-                        normalColor: root.activePlatform === 1 ? "#ea80fc" : "#e1bee7"
+                        activeColor: Theme.muted
+                        normalColor: root.activePlatform === 1 ? Theme.muted : Theme.paper
                         font.bold: true
                         font.pixelSize: 9
                         text: qsTr("AUDIUS")
@@ -104,8 +104,8 @@ Item {
                     Skin.Button {
                         Layout.fillHeight: true
                         Layout.preferredWidth: 96
-                        activeColor: "#ff0000"
-                        normalColor: root.activePlatform === 2 ? "#ff5252" : "#ff8a80"
+                        activeColor: Theme.clip
+                        normalColor: root.activePlatform === 2 ? Theme.clip : Theme.clip
                         font.bold: true
                         font.pixelSize: 9
                         text: qsTr("YOUTUBE")
@@ -121,12 +121,12 @@ Item {
                             width: 18
                             height: 12
                             radius: 3
-                            color: "#ff0000"
+                            color: Theme.clip
 
                             Skin.Triangle {
                                 anchors.centerIn: parent
                                 anchors.horizontalCenterOffset: 1
-                                color: "#ffffff"
+                                color: Theme.paper
                                 height: 7
                                 pointsRight: true
                                 width: 6
@@ -140,8 +140,8 @@ Item {
                         // wide enough that the centered text starts right
                         // of the 20 px cloud icon instead of under it
                         Layout.preferredWidth: 128
-                        activeColor: "#ff5500"
-                        normalColor: root.activePlatform === 3 ? "#ff7733" : "#ffab80"
+                        activeColor: Theme.clip
+                        normalColor: root.activePlatform === 3 ? Theme.amber : Theme.amber
                         font.bold: true
                         font.pixelSize: 9
                         text: qsTr("SOUNDCLOUD")
@@ -163,8 +163,8 @@ Item {
                     Skin.Button {
                         Layout.fillHeight: true
                         Layout.preferredWidth: 104
-                        activeColor: "#1db954"
-                        normalColor: root.activePlatform === 4 ? "#1ed760" : "#a7e8bd"
+                        activeColor: Theme.muted
+                        normalColor: root.activePlatform === 4 ? Theme.muted : Theme.paper
                         font.bold: true
                         font.pixelSize: 9
                         text: qsTr("SPOTIFY")
@@ -190,8 +190,8 @@ Item {
                     Layout.preferredHeight: 20
                     Layout.preferredWidth: 90
                     radius: 4
-                    color: root.targetDeck === "[Channel1]" ? "#0d47a1" : "#bf360c"
-                    border.color: root.targetDeck === "[Channel1]" ? "#00b0ff" : "#ff6d00"
+                    color: root.targetDeck === "[Channel1]" ? Theme.hair2 : Theme.clip
+                    border.color: root.targetDeck === "[Channel1]" ? Theme.muted : Theme.amber
                     border.width: 1
 
                     RowLayout {
@@ -201,13 +201,13 @@ Item {
 
                         Text {
                             text: qsTr("Target:")
-                            color: "#b0bec5"
+                            color: Theme.muted
                             font.pixelSize: 9
                         }
 
                         Text {
                             text: root.targetDeck === "[Channel1]" ? "DECK 1" : "DECK 2"
-                            color: "#ffffff"
+                            color: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                         }

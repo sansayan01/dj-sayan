@@ -137,8 +137,8 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 33
-            color: "#1c202a"
-            border.color: "#282d3b"
+            color: Theme.ink800
+            border.color: Theme.hair2
             border.width: 1
 
             RowLayout {
@@ -152,15 +152,15 @@ Item {
                     font.bold: true
                     font.pixelSize: 11
                     font.letterSpacing: 1
-                    color: "#00e5ff"
+                    color: Theme.amber
                 }
 
                 Rectangle {
                     Layout.preferredHeight: 22
                     Layout.preferredWidth: statusText.implicitWidth + 14
                     radius: 11
-                    color: Mixxx.StreamingManager.isSubsonicConnected ? "#00e67622" : "#ff525222"
-                    border.color: Mixxx.StreamingManager.isSubsonicConnected ? "#00e676" : "#ff5252"
+                    color: Mixxx.StreamingManager.isSubsonicConnected ? "#22F2A63B" : "#22E5484D"
+                    border.color: Mixxx.StreamingManager.isSubsonicConnected ? Theme.amber : Theme.clip
                     border.width: 1
 
                     Text {
@@ -168,7 +168,7 @@ Item {
                         anchors.centerIn: parent
                         font.pixelSize: 10
                         font.bold: true
-                        color: Mixxx.StreamingManager.isSubsonicConnected ? "#00e676" : "#ff5252"
+                        color: Mixxx.StreamingManager.isSubsonicConnected ? Theme.amber : Theme.clip
                         text: Mixxx.StreamingManager.isSubsonicConnected ? qsTr("● Connected") : qsTr("● Disconnected")
                     }
                 }
@@ -179,7 +179,7 @@ Item {
                     visible: root.statusMessage !== ""
                     text: root.statusMessage
                     font.pixelSize: 9
-                    color: "#b0bec5"
+                    color: Theme.muted
                     elide: Text.ElideRight
                     Layout.maximumWidth: 280
                 }
@@ -187,8 +187,8 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 23
                     Layout.preferredWidth: 80
-                    activeColor: "#00e5ff"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.amber
+                    normalColor: Theme.paper
                     font.bold: true
                     text: root.showSettings ? qsTr("▲ Hide") : qsTr("⚙ Settings")
                     onClicked: root.showSettings = !root.showSettings
@@ -204,8 +204,8 @@ Item {
             implicitHeight: 90
             visible: root.showSettings
             clip: true
-            color: "#141720"
-            border.color: "#262c3a"
+            color: Theme.ink800
+            border.color: Theme.hair2
             border.width: 1
 
             Behavior on Layout.preferredHeight {
@@ -227,11 +227,11 @@ Item {
                         Layout.preferredHeight: 24
                         placeholderText: qsTr("Server URL (e.g. http://192.168.1.50:4533)")
                         text: Mixxx.StreamingManager.subsonicUrl
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.pixelSize: 10
                         background: Rectangle {
-                            color: "#1f2430"
-                            border.color: serverUrlField.activeFocus ? "#00e5ff" : "#374151"
+                            color: Theme.ink700
+                            border.color: serverUrlField.activeFocus ? Theme.amber : Theme.hair2
                             border.width: 1
                             radius: 4
                         }
@@ -244,11 +244,11 @@ Item {
                         Layout.preferredHeight: 24
                         placeholderText: qsTr("Username")
                         text: Mixxx.StreamingManager.subsonicUsername
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.pixelSize: 10
                         background: Rectangle {
-                            color: "#1f2430"
-                            border.color: userField.activeFocus ? "#00e5ff" : "#374151"
+                            color: Theme.ink700
+                            border.color: userField.activeFocus ? Theme.amber : Theme.hair2
                             border.width: 1
                             radius: 4
                         }
@@ -262,11 +262,11 @@ Item {
                         placeholderText: qsTr("Password")
                         echoMode: TextInput.Password
                         text: Mixxx.StreamingManager.subsonicPassword
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.pixelSize: 10
                         background: Rectangle {
-                            color: "#1f2430"
-                            border.color: passField.activeFocus ? "#00e5ff" : "#374151"
+                            color: Theme.ink700
+                            border.color: passField.activeFocus ? Theme.amber : Theme.hair2
                             border.width: 1
                             radius: 4
                         }
@@ -276,8 +276,8 @@ Item {
                     Skin.Button {
                         Layout.preferredHeight: 24
                         Layout.preferredWidth: 88
-                        activeColor: "#00e676"
-                        normalColor: "#ffffff"
+                        activeColor: Theme.amber
+                        normalColor: Theme.paper
                         font.bold: true
                         text: root.isBusy ? qsTr("🔄 Connecting") : qsTr("✔ Connect")
                         enabled: !root.isBusy
@@ -299,14 +299,14 @@ Item {
                     Text {
                         text: qsTr("💡 Compatible with Navidrome, Funkwhale, Ampache, Subsonic, Airsonic and Nextcloud Music.")
                         font.pixelSize: 9
-                        color: "#78909c"
+                        color: Theme.muted2
                         Layout.fillWidth: true
                     }
 
                     Skin.Button {
                         Layout.preferredHeight: 26
                         Layout.preferredWidth: 112
-                        normalColor: "#90a4ae"
+                        normalColor: Theme.muted
                         font.pixelSize: 10
                         text: qsTr("🧹 Clear cache")
                         onClicked: {
@@ -322,8 +322,8 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 33
-            color: "#181b24"
-            border.color: "#232834"
+            color: Theme.ink800
+            border.color: Theme.hair2
             border.width: 1
 
             RowLayout {
@@ -334,8 +334,8 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 80
-                    activeColor: "#00e5ff"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.amber
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("🔍 Search")
                     onClicked: {
@@ -351,8 +351,8 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 84
-                    activeColor: "#00e5ff"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.amber
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("📜 Playlists")
                     onClicked: {
@@ -368,11 +368,11 @@ Item {
                     Layout.preferredHeight: 24
                     placeholderText: qsTr("Search artists, tracks or albums in your cloud...")
                     Skin.SearchClearButton {}
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 11
                     background: Rectangle {
-                        color: "#212632"
-                        border.color: searchInput.activeFocus ? "#00e5ff" : "#2e3646"
+                        color: Theme.ink700
+                        border.color: searchInput.activeFocus ? Theme.amber : Theme.hair2
                         border.width: 1
                         radius: 4
                     }
@@ -389,7 +389,7 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 24
                     Layout.preferredWidth: 40
-                    normalColor: "#ffffff"
+                    normalColor: Theme.paper
                     text: "🔍"
                     onClicked: searchInput.accepted()
                 }
@@ -401,7 +401,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: root.activeMode === "playlist_tracks" ? 34 : 0
             visible: root.activeMode === "playlist_tracks"
-            color: "#1c2833"
+            color: Theme.ink800
             clip: true
 
             RowLayout {
@@ -412,7 +412,7 @@ Item {
                 Skin.Button {
                     Layout.preferredHeight: 26
                     Layout.preferredWidth: 80
-                    normalColor: "#ffffff"
+                    normalColor: Theme.paper
                     font.bold: true
                     arrowLeft: true
                     text: qsTr("Back")
@@ -423,7 +423,7 @@ Item {
                     text: "📁 " + root.currentPlaylistName
                     font.bold: true
                     font.pixelSize: 11
-                    color: "#80d8ff"
+                    color: Theme.amber
                     Layout.fillWidth: true
                 }
             }
@@ -451,7 +451,7 @@ Item {
                         implicitWidth: 10
                         implicitHeight: 40
                         radius: 5
-                        color: subScroll.pressed ? "#00e5ff" : "#4a5568"
+                        color: subScroll.pressed ? Theme.amber : Theme.hair2
                     }
                 }
 
@@ -459,8 +459,8 @@ Item {
                     id: trackDelegate
                     width: tracksList.width
                     height: 40
-                    color: index % 2 === 0 ? "#171a22" : "#13161e"
-                    border.color: "#222734"
+                    color: index % 2 === 0 ? Theme.ink800 : Theme.ink900
+                    border.color: Theme.ink800
                     border.width: 1
 
                     readonly property var song: modelData
@@ -486,7 +486,7 @@ Item {
                             Layout.preferredWidth: 40
                             Layout.preferredHeight: 29
                             radius: 4
-                            color: "#262d3d"
+                            color: Theme.ink800
                             clip: true
 
                             Image {
@@ -518,7 +518,7 @@ Item {
                                 text: song.title
                                 font.bold: true
                                 font.pixelSize: 11
-                                color: "#ffffff"
+                                color: Theme.paper
                                 elide: Text.ElideRight
                             }
 
@@ -529,7 +529,7 @@ Item {
                                 Text {
                                     text: song.artist + (song.album ? (" • " + song.album) : "")
                                     font.pixelSize: 9
-                                    color: "#90a4ae"
+                                    color: Theme.muted
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -540,7 +540,7 @@ Item {
                         Rectangle {
                             Layout.preferredHeight: 18
                             Layout.preferredWidth: formatText.implicitWidth + 8
-                            color: "#1e293b"
+                            color: Theme.hair2
                             radius: 3
 
                             Text {
@@ -549,7 +549,7 @@ Item {
                                 text: (song.suffix ? song.suffix : "MP3") + (song.bitRate ? (" " + song.bitRate + "k") : "")
                                 font.pixelSize: 9
                                 font.bold: true
-                                color: "#38bdf8"
+                                color: Theme.amber
                             }
                         }
 
@@ -562,7 +562,7 @@ Item {
                                 return m + ":" + (sec < 10 ? "0" : "") + sec;
                             }
                             font.pixelSize: 9
-                            color: "#78909c"
+                            color: Theme.muted2
                         }
 
                         // Offline Cache Status Pill
@@ -570,8 +570,8 @@ Item {
                             Layout.preferredHeight: 20
                             Layout.preferredWidth: cacheStatusText.implicitWidth + 10
                             radius: 10
-                            color: song.isCached ? "#00e67622" : "#0288d122"
-                            border.color: song.isCached ? "#00e676" : "#0288d1"
+                            color: song.isCached ? "#22F2A63B" : "#22F2A63B"
+                            border.color: song.isCached ? Theme.amber : Theme.amber
                             border.width: 1
 
                             Text {
@@ -579,7 +579,7 @@ Item {
                                 anchors.centerIn: parent
                                 font.pixelSize: 9
                                 font.bold: true
-                                color: song.isCached ? "#00e676" : "#0288d1"
+                                color: song.isCached ? Theme.amber : Theme.amber
                                 text: song.isCached ? qsTr("💾 Ready") : qsTr("☁️ Cloud")
                             }
                         }
@@ -588,8 +588,8 @@ Item {
                         Skin.Button {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: 80
-                            activeColor: "#64b5f6"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.amber
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                             arrowLeft: true
@@ -606,8 +606,8 @@ Item {
                         Skin.Button {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: 80
-                            activeColor: "#ffb74d"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.amber
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                             arrowRight: true
@@ -628,7 +628,7 @@ Item {
                         height: 3
                         visible: trackDelegate.isDownloading
                         width: parent.width * Math.max(0.05, trackDelegate.downloadProg)
-                        color: "#00e5ff"
+                        color: Theme.amber
                     }
                 }
 
@@ -649,7 +649,7 @@ Item {
                                 ? qsTr("🔍 Type an artist, title or album to search your server")
                                 : qsTr("☁️ Connect your Navidrome / Subsonic server in the settings above")
                             font.pixelSize: 11
-                            color: "#78909c"
+                            color: Theme.muted2
                             horizontalAlignment: Text.AlignHCenter
                             Layout.alignment: Qt.AlignHCenter
                         }
@@ -680,8 +680,8 @@ Item {
                 delegate: Rectangle {
                     width: playlistsList.width
                     height: 37
-                    color: index % 2 === 0 ? "#171a22" : "#13161e"
-                    border.color: "#222734"
+                    color: index % 2 === 0 ? Theme.ink800 : Theme.ink900
+                    border.color: Theme.ink800
                     border.width: 1
 
                     RowLayout {
@@ -703,7 +703,7 @@ Item {
                                 text: modelData.name
                                 font.bold: true
                                 font.pixelSize: 12
-                                color: "#ffffff"
+                                color: Theme.paper
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -711,15 +711,15 @@ Item {
                             Text {
                                 text: qsTr("%1 tracks").arg(modelData.songCount)
                                 font.pixelSize: 9
-                                color: "#90a4ae"
+                                color: Theme.muted
                             }
                         }
 
                         Skin.Button {
                             Layout.preferredHeight: 23
                             Layout.preferredWidth: 76
-                            activeColor: "#00e5ff"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.amber
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 9
                             arrowRight: true
@@ -748,8 +748,8 @@ Item {
                 width: 140
                 height: 29
                 radius: 6
-                color: "#1e2433"
-                border.color: "#00e5ff"
+                color: Theme.ink800
+                border.color: Theme.amber
                 border.width: 1
                 visible: root.isBusy
 
@@ -760,7 +760,7 @@ Item {
                     Text {
                         text: "🔄"
                         font.pixelSize: 14
-                        color: "#00e5ff"
+                        color: Theme.amber
                         RotationAnimation on rotation {
                             from: 0
                             to: 360
@@ -774,7 +774,7 @@ Item {
                         text: qsTr("Loading...")
                         font.bold: true
                         font.pixelSize: 10
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
             }

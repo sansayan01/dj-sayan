@@ -76,9 +76,13 @@ QString computeResourcePathImpl() {
             qResourcePath = QCoreApplication::applicationDirPath();
         }
 #elif defined(__ANDROID__)
-        // On Android, use the QRC.
         else {
-            qResourcePath = "assets:/";
+            const QString devResourcePath = QStringLiteral(
+                    "/sdcard/Android/data/org.mixxx/files/dev-res");
+            qResourcePath = QFileInfo::exists(
+                                   devResourcePath + QStringLiteral("/qml/main.qml"))
+                    ? devResourcePath
+                    : QStringLiteral("assets:/");
         }
 #elif defined(Q_OS_IOS)
         // On iOS the bundle contains the resources directly.

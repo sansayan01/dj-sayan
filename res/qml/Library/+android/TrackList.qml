@@ -94,7 +94,9 @@ Rectangle {
         anchors.margins: 5
         anchors.right: parent.right
         anchors.top: parent.top
+        height: 0
         syncView: view
+        visible: false
 
         delegate: Item {
             id: column
@@ -148,7 +150,7 @@ Rectangle {
                     id: sortIndicator
 
                     anchors.centerIn: parent
-                    color: "red"
+                    color: Theme.clip
                     height: Math.round(Theme.buttonFontPixelSize * 0.7)
                     rotation: horizontalHeader.sortingOrder == Qt.AscendingOrder ? 90 : -90
                     visible: horizontalHeader.sortingColumn == index
@@ -257,7 +259,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.margins: 5
         anchors.right: parent.right
-        anchors.top: horizontalHeader.bottom
+        anchors.top: parent.top
         clip: true
         columnWidthProvider: function (column) {
             const columnDef = view.model.columns[column];
@@ -284,19 +286,19 @@ Rectangle {
         ScrollBar.vertical: ScrollBar {
             id: verticalScrollBar
             policy: ScrollBar.AlwaysOn
-            width: 16
+            width: 4
             interactive: true
             contentItem: Rectangle {
-                implicitWidth: 12
-                implicitHeight: 48
-                radius: 6
+                implicitWidth: 4
+                implicitHeight: 40
+                radius: 2
                 color: verticalScrollBar.pressed ? Theme.libraryScrollHandlePressed : (verticalScrollBar.hovered ? Theme.libraryScrollHandleHovered : Theme.libraryScrollHandle)
             }
             background: Rectangle {
-                implicitWidth: 16
+                implicitWidth: 4
                 color: Theme.libraryScrollTrack
-                opacity: 0.7
-                radius: 4
+                opacity: 0.5
+                radius: 2
             }
         }
         delegate: Item {
@@ -314,7 +316,7 @@ Rectangle {
                 return item.file_url ? Mixxx.YouTube.videoProgress(item.file_url) : -1;
             }
 
-            implicitHeight: 38
+            implicitHeight: Theme.libraryRowHeight
 
             Loader {
                 id: loader
@@ -339,7 +341,7 @@ Rectangle {
                 anchors.bottom: parent.bottom
                 height: 3
                 visible: item.ytProgress >= 0
-                color: "#22e63380"
+                color: Theme.ink700
                 z: 10
 
                 Rectangle {
@@ -347,12 +349,7 @@ Rectangle {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     width: parent.width * Math.max(0.05, Math.min(1.0, item.ytProgress))
-                    gradient: Gradient {
-                        orientation: Gradient.Horizontal
-                        GradientStop { position: 0.0; color: "#e63380" }
-                        GradientStop { position: 0.6; color: "#ff99ca" }
-                        GradientStop { position: 1.0; color: "#00e5ff" }
-                    }
+                    color: Theme.amber
                     Behavior on width {
                         NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
                     }
@@ -433,10 +430,10 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        color: Theme.sunkenBackgroundColor
-        height: 48
-        border.color: Theme.panelSplitterBackground
-        border.width: 1
+        color: Theme.ink800
+        height: 64
+        border.color: Theme.hair
+        border.width: Theme.hairline
 
         readonly property var selectedUrls: view.selectionModel ? view.selectionModel.selectedTrackUrls() : []
         readonly property bool hasTrack: selectedUrls && selectedUrls.length > 0
@@ -445,15 +442,15 @@ Rectangle {
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 5
+            anchors.margins: 8
             spacing: 8
 
             Rectangle {
                 id: selectedSongBox
                 Layout.fillHeight: true
                 Layout.fillWidth: true
-                color: Theme.darkGray3
-                radius: 4
+                color: Theme.ink700
+                radius: Theme.radiusControl
                 clip: true
 
                 readonly property real selectedYtProgress: {
@@ -479,7 +476,8 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     visible: selectedSongBox.selectedYtProgress >= 0
                     width: parent.width * Math.max(0.04, Math.min(1.0, selectedSongBox.selectedYtProgress))
-                    color: "#28e63380"
+                    color: Theme.amber
+                    opacity: 0.16
                     Behavior on width {
                         NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
                     }
@@ -492,9 +490,10 @@ Rectangle {
 
                     Text {
                         Layout.fillWidth: true
-                        color: quickLoadBar.hasTrack ? Theme.white : Theme.lightGray3
+                        color: quickLoadBar.hasTrack ? Theme.paper : Theme.muted2
                         elide: Text.ElideRight
                         font.bold: quickLoadBar.hasTrack || selectedSongBox.selectedYtProgress >= 0
+                        font.family: Theme.fontFamily
                         font.pixelSize: 13
                         text: {
                             if (selectedSongBox.selectedYtProgress >= 0) {
@@ -517,8 +516,9 @@ Rectangle {
                     Text {
                         visible: selectedSongBox.selectedYtProgress >= 0
                         text: `${Math.round(selectedSongBox.selectedYtProgress * 100)}%`
-                        color: "#ff99ca"
+                        color: Theme.amber
                         font.bold: true
+                        font.family: Theme.fontFamilyDisplay
                         font.pixelSize: 12
                     }
                 }
@@ -530,19 +530,14 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     height: 3
                     visible: selectedSongBox.selectedYtProgress >= 0
-                    color: "#1a1d24"
+                    color: Theme.ink900
 
                     Rectangle {
                         anchors.left: parent.left
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
                         width: parent.width * Math.max(0.04, Math.min(1.0, selectedSongBox.selectedYtProgress))
-                        gradient: Gradient {
-                            orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: "#e63380" }
-                            GradientStop { position: 0.55; color: "#ff99ca" }
-                            GradientStop { position: 1.0; color: "#00e5ff" }
-                        }
+                        color: Theme.amber
                         Behavior on width {
                             NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
                         }
@@ -551,84 +546,104 @@ Rectangle {
             }
 
             Skin.Button {
-                id: addToPlaylistBtn
-
-                Layout.preferredHeight: 38
-                Layout.preferredWidth: 110
-                activeColor: Theme.accentColor
-                backgroundColor: quickLoadBar.hasTracks ? Theme.libraryActionBackground : Theme.libraryActionDisabledBackground
-                normalColor: quickLoadBar.hasTracks ? Theme.libraryActionText : Theme.libraryActionDisabledText
-                enabled: quickLoadBar.hasTracks
-                font.bold: true
-                text: quickLoadBar.hasTrack ? qsTr("+ PLAYLIST") : qsTr("+ ALL")
-
-                onClicked: playlistPopup.openFor(quickLoadBar.hasTrack ? quickLoadBar.selectedUrls[0] : "")
-            }
-
-            // Copies a Rekordbox playlist of a USB drive to the device
-            Skin.Button {
-                Layout.preferredHeight: 38
-                Layout.preferredWidth: 100
-                visible: root.isRekordboxPlaylist
-                activeColor: Theme.accentColor
-                backgroundColor: Theme.libraryActionBackground
-                normalColor: Theme.libraryActionText
-                font.bold: true
-                text: Mixxx.MobileLibrary.playlistCopyRunning ? "%1/%2".arg(Mixxx.MobileLibrary.playlistCopyDone).arg(Mixxx.MobileLibrary.playlistCopyTotal) : qsTr("⬇ COPY")
-
-                onClicked: copyPopup.openForList()
-            }
-
-            // Separates the selected track or the whole list into stems
-            Skin.Button {
-                Layout.preferredHeight: 38
-                Layout.preferredWidth: 100
-                activeColor: Theme.accentColor
-                backgroundColor: quickLoadBar.hasTracks ? Theme.libraryActionBackground : Theme.libraryActionDisabledBackground
-                normalColor: quickLoadBar.hasTracks ? Theme.libraryActionText : Theme.libraryActionDisabledText
-                enabled: quickLoadBar.hasTracks
-                font.bold: true
-                // Marked when the selected track has stems
-                text: quickLoadBar.hasTrack && Mixxx.Stems.jobs && Mixxx.Stems.hasStems(quickLoadBar.selectedUrls[0]) ? qsTr("🎚 STEMS ✓") : qsTr("🎚 STEMS")
-
-                onClicked: stemsPopup.openFor(quickLoadBar.hasTrack ? quickLoadBar.selectedUrls[0] : "")
-            }
-
-            Skin.Button {
                 id: loadDeck1Btn
 
-                Layout.preferredHeight: 38
-                Layout.preferredWidth: 115
-                activeColor: Theme.libraryDeck1Pressed
-                backgroundColor: quickLoadBar.hasTrack ? Theme.libraryDeck1Background : Theme.libraryActionDisabledBackground
-                normalColor: quickLoadBar.hasTrack ? Theme.libraryActionText : Theme.libraryActionDisabledText
-                highlight: quickLoadBar.hasTrack
+                Layout.fillHeight: true
+                Layout.preferredWidth: 52
+                activeColor: Theme.paper
+                backgroundColor: quickLoadBar.hasTrack ? Theme.ink700 : Theme.ink800
                 enabled: quickLoadBar.hasTrack
-                font.bold: true
-                arrowLeft: true
-                text: "DECK 1"
+                normalColor: quickLoadBar.hasTrack ? Theme.paper : Theme.muted2
+                font.pixelSize: Theme.fontMicro
+                text: qsTr("D1")
 
-                onClicked: {
-                    view.loadSelectedTrack("[Channel1]", false);
-                }
+                onClicked: view.loadSelectedTrack("[Channel1]", false)
             }
 
             Skin.Button {
                 id: loadDeck2Btn
 
-                Layout.preferredHeight: 38
-                Layout.preferredWidth: 115
-                activeColor: Theme.libraryDeck2Pressed
-                backgroundColor: quickLoadBar.hasTrack ? Theme.libraryDeck2Background : Theme.libraryActionDisabledBackground
-                normalColor: quickLoadBar.hasTrack ? Theme.libraryActionText : Theme.libraryActionDisabledText
-                highlight: quickLoadBar.hasTrack
+                Layout.fillHeight: true
+                Layout.preferredWidth: 52
+                activeColor: Theme.paper
+                backgroundColor: quickLoadBar.hasTrack ? Theme.ink700 : Theme.ink800
                 enabled: quickLoadBar.hasTrack
-                font.bold: true
-                arrowRight: true
-                text: "DECK 2"
+                normalColor: quickLoadBar.hasTrack ? Theme.paper : Theme.muted2
+                font.pixelSize: Theme.fontMicro
+                text: qsTr("D2")
 
-                onClicked: {
-                    view.loadSelectedTrack("[Channel2]", false);
+                onClicked: view.loadSelectedTrack("[Channel2]", false)
+            }
+
+            // Playlist and stems actions live behind this: five buttons do
+            // not fit a phone bar, and loading is the common action.
+            Skin.Button {
+                id: moreButton
+
+                Layout.fillHeight: true
+                Layout.preferredWidth: 56
+                activeColor: Theme.paper
+                backgroundColor: Theme.ink700
+                font.pixelSize: Theme.fontMicro
+                text: qsTr("MENU")
+
+                onClicked: moreMenu.open()
+            }
+        }
+
+        Popup {
+            id: moreMenu
+
+            anchors.bottom: quickLoadBar.top
+            anchors.right: quickLoadBar.right
+            padding: 8
+            parent: quickLoadBar
+            width: 236
+
+            background: Rectangle {
+                color: Theme.ink800
+                border.color: Theme.hair
+                border.width: Theme.hairline
+                radius: Theme.radiusPanel
+            }
+            contentItem: Column {
+                spacing: 6
+
+                Skin.Button {
+                    width: parent.width
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink700
+                    enabled: quickLoadBar.hasTracks
+                    text: quickLoadBar.hasTrack ? qsTr("ADD TO PLAYLIST") : qsTr("ADD ALL TO PLAYLIST")
+
+                    onClicked: {
+                        moreMenu.close();
+                        playlistPopup.openFor(quickLoadBar.hasTrack ? quickLoadBar.selectedUrls[0] : "");
+                    }
+                }
+                Skin.Button {
+                    width: parent.width
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink700
+                    enabled: quickLoadBar.hasTracks
+                    text: qsTr("SEPARATE STEMS")
+
+                    onClicked: {
+                        moreMenu.close();
+                        stemsPopup.openFor(quickLoadBar.hasTrack ? quickLoadBar.selectedUrls[0] : "");
+                    }
+                }
+                Skin.Button {
+                    width: parent.width
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink700
+                    text: Mixxx.MobileLibrary.playlistCopyRunning ? qsTr("COPYING %1 OF %2").arg(Mixxx.MobileLibrary.playlistCopyDone).arg(Mixxx.MobileLibrary.playlistCopyTotal) : qsTr("COPY PLAYLIST TO DEVICE")
+                    visible: root.isRekordboxPlaylist
+
+                    onClicked: {
+                        moreMenu.close();
+                        copyPopup.openForList();
+                    }
                 }
             }
         }

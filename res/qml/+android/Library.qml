@@ -108,55 +108,54 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        height: 26
-        color: Theme.librarySourceBarBackground
-        border.color: Theme.librarySourceBarBorder
-        border.width: 1
+        height: 48
+        color: Theme.ink900
+        border.color: Theme.hair
+        border.width: Theme.hairline
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 2
-            spacing: 4
+            anchors.leftMargin: 8
+            anchors.rightMargin: 8
+            anchors.topMargin: 2
+            anchors.bottomMargin: 2
+            spacing: 6
 
             Skin.Button {
                 Layout.fillHeight: true
-                Layout.preferredWidth: 90
-                activeColor: Theme.libraryLocalTabColor
-                backgroundColor: root.librarySourceMode === 0 ? Theme.libraryLocalTabBackground : Theme.librarySourceTabBackground
-                normalColor: root.librarySourceMode === 0 ? Theme.libraryLocalTabColor : Theme.librarySourceTabText
-                font.bold: true
-                font.pixelSize: 10
-                text: qsTr("LOCAL MUSIC")
+                Layout.preferredWidth: 84
+                armedFilled: true
+                font.pixelSize: Theme.fontMicro
+                highlight: root.librarySourceMode === 0
+                text: qsTr("LOCAL")
+
                 onClicked: root.librarySourceMode = 0
             }
 
             Skin.Button {
                 Layout.fillHeight: true
-                Layout.preferredWidth: 106
-                activeColor: Theme.libraryStreamingTabColor
-                backgroundColor: root.librarySourceMode === 1 ? Theme.libraryStreamingTabBackground : Theme.librarySourceTabBackground
-                normalColor: root.librarySourceMode === 1 ? Theme.libraryStreamingTabColor : Theme.libraryStreamingTabText
-                font.bold: true
-                font.pixelSize: 10
-                text: qsTr("STREAMING HUB")
+                Layout.preferredWidth: 108
+                armedFilled: true
+                font.pixelSize: Theme.fontMicro
+                highlight: root.librarySourceMode === 1
+                text: qsTr("STREAMING")
+
                 onClicked: root.librarySourceMode = 1
             }
 
             Item { Layout.fillWidth: true }
 
-            // Shows or hides the sidebar (playlists, crates, history...),
-            // remembered across restarts. A toggle rather than a tab: always
-            // the same label, lit while the sidebar is shown.
+            // Shows or hides the playlists, crates and folders, remembered
+            // across restarts. One label, lit while the pane is open.
             Skin.Button {
-                visible: root.librarySourceMode === 0
                 Layout.fillHeight: true
-                Layout.preferredWidth: 64
-                activeColor: Theme.libraryActionText
-                normalColor: Theme.librarySourceTabText
+                Layout.preferredWidth: 84
+                armedFilled: true
+                font.pixelSize: Theme.fontMicro
                 highlight: root.showSidebar
-                font.bold: true
-                font.pixelSize: 9
-                text: qsTr("SIDEBAR")
+                text: qsTr("BROWSE")
+                visible: root.librarySourceMode === 0
+
                 onClicked: Mixxx.MobileLibrary.sidebarVisible = !Mixxx.MobileLibrary.sidebarVisible
             }
         }
@@ -181,21 +180,22 @@ Item {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: parent.top
-                anchors.margins: 6
-                height: 40
-                leftPadding: 40
-                color: "#ffffff"
+                anchors.margins: 8
+                height: 44
+                leftPadding: 38
+                color: Theme.paper
+                font.family: Theme.fontFamily
                 font.pixelSize: 14
                 placeholderText: qsTr("Search songs, artists, albums")
-                placeholderTextColor: "#80868f"
+                placeholderTextColor: Theme.muted2
                 selectByMouse: true
                 verticalAlignment: TextInput.AlignVCenter
                 inputMethodHints: Qt.ImhNoPredictiveText
                 background: Rectangle {
-                    radius: height / 2
-                    color: "#000000"
-                    border.width: searchField.activeFocus ? 2 : 1
-                    border.color: searchField.activeFocus ? "#00e5ff" : "#262a31"
+                    color: Theme.ink800
+                    radius: Theme.radiusPanel
+                    border.color: searchField.activeFocus ? Theme.amber : Theme.hair
+                    border.width: searchField.activeFocus ? 2 : Theme.hairline
 
                     // Magnifier, drawn: no icon font needed
                     Item {
@@ -211,7 +211,7 @@ Item {
                             radius: width / 2
                             color: "transparent"
                             border.width: 2
-                            border.color: searchField.activeFocus ? "#00e5ff" : "#80868f"
+                            border.color: searchField.activeFocus ? Theme.amber : Theme.muted2
                         }
                         Rectangle {
                             x: 9
@@ -221,7 +221,7 @@ Item {
                             radius: 1
                             rotation: 45
                             antialiasing: true
-                            color: searchField.activeFocus ? "#00e5ff" : "#80868f"
+                            color: searchField.activeFocus ? Theme.amber : Theme.muted2
                         }
                     }
                 }
@@ -290,8 +290,8 @@ Item {
                     id: sideBarSplitView
                     visible: root.showSidebar
                     SplitView.maximumWidth: 400
-                    SplitView.minimumWidth: root.showSidebar ? 140 : 0
-                    SplitView.preferredWidth: root.showSidebar ? Math.min(220, root.width * 0.25) : 0
+                    SplitView.minimumWidth: root.showSidebar ? 120 : 0
+                    SplitView.preferredWidth: root.showSidebar ? Math.min(176, root.width * 0.42) : 0
                     orientation: Qt.Vertical
 
                     handle: Rectangle {

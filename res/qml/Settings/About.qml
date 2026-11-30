@@ -28,8 +28,8 @@ Category {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 96
                 radius: 8
-                color: "#161b24"
-                border.color: "#2a3648"
+                color: Theme.ink800
+                border.color: Theme.hair2
                 border.width: 1
 
                 ColumnLayout {
@@ -39,14 +39,14 @@ Category {
 
                     Text {
                         Layout.fillWidth: true
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.bold: true
                         font.pixelSize: 20
                         text: "DJSayan"
                     }
                     Text {
                         Layout.fillWidth: true
-                        color: "#9a9ea6"
+                        color: Theme.muted
                         font.pixelSize: 13
                         text: qsTr("Mixxx %1 (package %2)").arg(Mixxx.Application.version).arg(Mixxx.MobileApp.packageVersion)
                     }
@@ -57,8 +57,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#161b24"
-                border.color: "#2a3648"
+                color: Theme.ink800
+                border.color: Theme.hair2
                 border.width: 1
                 implicitHeight: updatesCol.implicitHeight + 24
 
@@ -73,13 +73,13 @@ Category {
                         Text {
                             text: "⬆"
                             font.pixelSize: 15
-                            color: "#00e5ff"
+                            color: Theme.amber
                         }
                         Text {
                             text: qsTr("UPDATES")
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#00e5ff"
+                            color: Theme.amber
                             font.letterSpacing: 0.5
                         }
                     }
@@ -104,8 +104,8 @@ Category {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 150
                             visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Available || (Mixxx.AppUpdate.state === Mixxx.AppUpdate.Failed && Mixxx.AppUpdate.latestVersion !== "")
-                            activeColor: "#00e5ff"
-                            normalColor: "#80deea"
+                            activeColor: Theme.amber
+                            normalColor: Theme.paper
                             font.bold: true
                             text: qsTr("DOWNLOAD")
                             onClicked: Mixxx.AppUpdate.download()
@@ -121,8 +121,8 @@ Category {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 150
                             visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Downloaded
-                            activeColor: "#00e5ff"
-                            normalColor: "#80deea"
+                            activeColor: Theme.amber
+                            normalColor: Theme.paper
                             font.bold: true
                             text: qsTr("INSTALL")
                             onClicked: updateInstallPopup.open()
@@ -135,8 +135,8 @@ Category {
                         Layout.preferredHeight: 6
                         visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Downloading
                         radius: 3
-                        color: "#0e1117"
-                        border.color: "#283444"
+                        color: Theme.ink900
+                        border.color: Theme.ink700
                         border.width: 1
 
                         Rectangle {
@@ -145,7 +145,7 @@ Category {
                             anchors.bottom: parent.bottom
                             width: parent.width * Mixxx.AppUpdate.progress
                             radius: 3
-                            color: "#00e5ff"
+                            color: Theme.amber
                         }
                     }
 
@@ -156,8 +156,8 @@ Category {
                         text: Mixxx.AppUpdate.releaseNotes
                         textFormat: Text.MarkdownText
                         font.pixelSize: 11
-                        color: "#b0bec5"
-                        linkColor: "#80deea"
+                        color: Theme.muted
+                        linkColor: Theme.paper
                         wrapMode: Text.WordWrap
                         onLinkActivated: link => Qt.openUrlExternally(link)
                     }
@@ -179,8 +179,8 @@ Category {
                                 implicitWidth: 48
                                 implicitHeight: 26
                                 radius: 13
-                                color: autoCheckSwitch.checked ? "#0d3640" : "#1a202c"
-                                border.color: autoCheckSwitch.checked ? "#00e5ff" : "#546e7a"
+                                color: autoCheckSwitch.checked ? Theme.ink800 : Theme.ink900
+                                border.color: autoCheckSwitch.checked ? Theme.amber : Theme.muted2
                                 border.width: 1
 
                                 Rectangle {
@@ -189,7 +189,7 @@ Category {
                                     width: 20
                                     height: 20
                                     radius: 10
-                                    color: autoCheckSwitch.checked ? "#00e5ff" : "#78909c"
+                                    color: autoCheckSwitch.checked ? Theme.amber : Theme.muted2
                                 }
                             }
                         }
@@ -197,7 +197,7 @@ Category {
                             Layout.fillWidth: true
                             text: qsTr("Look for updates when Mixxx starts (once a day at most). The versions are read from the GitHub releases of DJ Sayan, and nothing is downloaded without asking.")
                             font.pixelSize: 10
-                            color: "#90a4ae"
+                            color: Theme.muted
                             wrapMode: Text.WordWrap
                         }
                     }

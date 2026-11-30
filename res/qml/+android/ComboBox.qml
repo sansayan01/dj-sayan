@@ -64,13 +64,13 @@ ComboBox {
         width: ListView.view ? ListView.view.width : root.popup.width
 
         background: Rectangle {
-            border.color: itemDlgt.highlighted ? "#D85486" : "transparent"
+            border.color: itemDlgt.highlighted ? Theme.clip : "transparent"
             border.width: 1
-            color: itemDlgt.down ? "#37474f" : (itemDlgt.highlighted ? "#263238" : "transparent")
+            color: itemDlgt.down ? Theme.hair2 : (itemDlgt.highlighted ? Theme.hair : "transparent")
             radius: 4
         }
         contentItem: Text {
-            color: itemDlgt.highlighted ? "#ffffff" : Theme.deckTextColor
+            color: itemDlgt.highlighted ? Theme.paper : Theme.deckTextColor
             elide: Text.ElideRight
             font.pixelSize: Math.max(12, root.font.pixelSize)
             font.bold: itemDlgt.highlighted
@@ -135,8 +135,8 @@ ComboBox {
         }
 
         background: Rectangle {
-            color: "#181a20"
-            border.color: "#37474f"
+            color: Theme.ink700
+            border.color: Theme.hair2
             border.width: 1
             radius: 8
 
@@ -172,7 +172,7 @@ ComboBox {
                     policy: popupListView.contentHeight > popupListView.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
                     width: 8
                     contentItem: Rectangle {
-                        color: popupScrollBar.pressed ? "#D85486" : "#546e7a"
+                        color: popupScrollBar.pressed ? Theme.clip : Theme.muted2
                         radius: 4
                     }
                 }

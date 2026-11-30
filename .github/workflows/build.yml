@@ -3,6 +3,14 @@
 name: Build
 
 on:
+  # Manual, Android-only runs for on-device UI testing. The full matrix is
+  # still used by workflow_call (develop.yml, release.yml).
+  workflow_dispatch:
+    inputs:
+      android_only:
+        description: "Build only the Android 15 arm64 APK"
+        type: boolean
+        default: true
   workflow_call:
     inputs:
       publish:
@@ -47,6 +55,8 @@ permissions:
 
 jobs:
   build:
+    # workflow_dispatch with android_only skips the other platforms.
+    if: ${{ !inputs.android_only || startsWith(matrix.artifacts_slug, 'android') }}
     permissions:
       contents: read #  to fetch code (actions/checkout)
       actions: write # to delete outdated caches (gh cache delete)
@@ -559,7 +569,7 @@ jobs:
         # save are only visible to themselves and evict the base branch caches
         # from the 10 GB repository quota.
         id: ccache_cache
-        if: runner.os != 'windows'
+        if: runner.os != 'windows' && !startsWith(matrix.artifacts_slug, 'android')
         uses: actions/cache/restore@v6
         with:
           path: ${{ matrix.compiler_cache_path }}
@@ -578,7 +588,7 @@ jobs:
         run: |
           ${{ matrix.compiler_cache }} --zero-stats
           ${{ matrix.compiler_cache }} --max-size=2G
-        if: runner.os != 'windows'
+        if: runner.os != 'windows' && !startsWith(matrix.artifacts_slug, 'android')
 
       # Remove unused pre-installed software as the runner runs out of space otherwise
       # Currently freeing up about 17.7G, ~20%
@@ -694,7 +704,7 @@ jobs:
           CXX: ${{ matrix.cxx }}
 
       - name: "[Ubuntu/macOS] Print compiler cache stats"
-        if: runner.os != 'windows'
+        if: runner.os != 'windows' && !startsWith(matrix.artifacts_slug, 'android')
         run: |
           ${{ matrix.compiler_cache }} --show-stats
           ${{ matrix.compiler_cache }} --cleanup
@@ -711,7 +721,7 @@ jobs:
 
       - name: "[Ubuntu/macOS] Save ccache cache"
         id: ccache_save
-        if: runner.os != 'windows' && steps.ccache_cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref_type == 'branch'
+        if: runner.os != 'windows' && !startsWith(matrix.artifacts_slug, 'android') && steps.ccache_cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref_type == 'branch'
         uses: actions/cache/save@v6
         with:
           path: ${{ matrix.compiler_cache_path }}
@@ -720,7 +730,7 @@ jobs:
       - name: "[Ubuntu/macOS] Delete outdated ccache caches"
         # Every source change creates a new cache entry for this branch. Drop
         # the older ones so they don't evict the caches of other branches.
-        if: steps.ccache_save.outcome == 'success'
+        if: steps.ccache_save.outcome == 'success' && !startsWith(matrix.artifacts_slug, 'android')
         run: |
           # A build of a newer commit may have saved its cache already
           if [ "$(gh api "repos/$GH_REPO/commits/$GITHUB_REF" --jq .sha)" != "$GITHUB_SHA" ]; then

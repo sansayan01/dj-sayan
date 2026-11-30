@@ -14,10 +14,10 @@ Item {
 
     readonly property color deckAccentColor: {
         switch (root.group) {
-        case "[Channel1]": return "#00b0ff";
-        case "[Channel2]": return "#ff6d00";
-        case "[Channel3]": return "#00e676";
-        case "[Channel4]": return "#e040fb";
+        case "[Channel1]": return Theme.muted;
+        case "[Channel2]": return Theme.amber;
+        case "[Channel3]": return Theme.amber;
+        case "[Channel4]": return Theme.clip;
         default: return Theme.accentColor;
         }
     }
@@ -37,8 +37,8 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: 6
         anchors.verticalCenter: parent.verticalCenter
-        color: "#181a20"
-        border.color: trackLoadedControl.value ? root.deckAccentColor : "#353842"
+        color: Theme.ink700
+        border.color: trackLoadedControl.value ? root.deckAccentColor : Theme.hair2
         border.width: 2.5
         // The wheel grows with the space it gets, but stays within a thumb
         // friendly range so it does not swallow the whole deck on a tablet.
@@ -51,7 +51,7 @@ Item {
             anchors.fill: parent
             anchors.margins: 6
             color: "transparent"
-            border.color: "#282b35"
+            border.color: Theme.hair
             border.width: 1.5
             radius: width / 2
         }
@@ -61,7 +61,7 @@ Item {
             anchors.fill: parent
             anchors.margins: 14
             color: "transparent"
-            border.color: "#232630"
+            border.color: Theme.hair
             border.width: 1
             radius: width / 2
         }
@@ -99,8 +99,8 @@ Item {
 
             anchors.centerIn: parent
             clip: true
-            color: "#0c0d10"
-            border.color: "#282a32"
+            color: Theme.ink900
+            border.color: Theme.hair
             border.width: 1
             height: Math.round(spinner.height * 0.44)
             radius: height / 2
@@ -124,7 +124,7 @@ Item {
                     readonly property real bpm: bpmControl.value
 
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     // shrinks to the width of the label, so "128.00 BPM" fits the
                     // label on small spinners instead of being cut off

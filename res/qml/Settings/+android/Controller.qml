@@ -79,9 +79,9 @@ Category {
 Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: topBarCol.implicitHeight + 20
-                color: "#1c202a"
+                color: Theme.ink800
                 radius: 12
-                border.color: "#2a364f"
+                border.color: Theme.ink700
                 border.width: 1
                 visible: root.selectedController == null
 
@@ -99,8 +99,8 @@ Rectangle {
                             width: 38
                             height: 38
                             radius: 19
-                            color: "#0d47a1"
-                            border.color: "#1e88e5"
+                            color: Theme.ink700
+                            border.color: Theme.amber
                             border.width: 1
                             Text {
                                 anchors.centerIn: parent
@@ -108,7 +108,7 @@ Rectangle {
                                 font.bold: true
                                 font.pixelSize: 11
                                 font.letterSpacing: 1
-                                color: "#64b5f6"
+                                color: Theme.paper
                             }
                         }
 
@@ -120,7 +120,7 @@ Rectangle {
                                 text: qsTr("DJ controllers & USB / MIDI devices")
                                 font.pixelSize: 16
                                 font.bold: true
-                                color: "#ffffff"
+                                color: Theme.paper
                             }
                             Text {
                                 text: root.activeDevices.length > 0
@@ -130,7 +130,7 @@ Rectangle {
                                          ? qsTr("%1 device(s) detected without a mapping").arg(root.unmappedDevices.length)
                                          : qsTr("No USB controller is currently detected"))
                                 font.pixelSize: 12
-                                color: root.activeDevices.length > 0 ? "#4caf50" : (root.unmappedDevices.length > 0 ? "#ffb74d" : "#9e9e9e")
+                                color: root.activeDevices.length > 0 ? Theme.amber : (root.unmappedDevices.length > 0 ? Theme.amber : Theme.muted2)
                             }
                         }
 
@@ -139,8 +139,8 @@ Rectangle {
                             Layout.preferredWidth: 230
                             Layout.preferredHeight: 38
                             radius: 8
-                            color: rescanMouse.pressed ? "#1565c0" : (rescanMouse.containsMouse ? "#1e88e5" : "#0d47a1")
-                            border.color: "#64b5f6"
+                            color: rescanMouse.pressed ? Theme.ink700 : (rescanMouse.containsMouse ? Theme.amber : Theme.ink700)
+                            border.color: Theme.paper
                             border.width: 1
 
                             RowLayout {
@@ -158,14 +158,14 @@ Rectangle {
                                         onPaint: {
                                             var ctx = getContext("2d");
                                             ctx.reset();
-                                            ctx.strokeStyle = "#ffffff";
+                                            ctx.strokeStyle = Theme.paper;
                                             ctx.lineWidth = 2.2;
                                             ctx.lineCap = "round";
                                             ctx.beginPath();
                                             ctx.arc(8, 8, 5.5, -0.2 * Math.PI, 1.4 * Math.PI, false);
                                             ctx.stroke();
                                             // Arrowhead
-                                            ctx.fillStyle = "#ffffff";
+                                            ctx.fillStyle = Theme.paper;
                                             ctx.beginPath();
                                             ctx.moveTo(11, 2);
                                             ctx.lineTo(15, 5);
@@ -189,7 +189,7 @@ Rectangle {
                                     text: root.isRescanning ? qsTr("Searching...") : qsTr("Scan USB")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                 }
                             }
 
@@ -212,9 +212,9 @@ Rectangle {
                             Layout.preferredHeight: 38
                             radius: 8
                             color: Mixxx.MobileControllers.bleScanning
-                                ? "#623857"
-                                : (bleScanMouse.containsMouse ? "#D85486" : "#D85486")
-                            border.color: "#E878A6"
+                                ? Theme.ink800
+                                : (bleScanMouse.containsMouse ? Theme.amber : Theme.amber)
+                            border.color: Theme.amber
                             border.width: 1
 
                             RowLayout {
@@ -226,7 +226,7 @@ Rectangle {
                                     text: "BT"
                                     font.pixelSize: 11
                                     font.bold: true
-                                    color: "#E878A6"
+                                    color: Theme.amber
                                 }
 
                                 Text {
@@ -235,7 +235,7 @@ Rectangle {
                                         : qsTr("Scan Bluetooth")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.onAmber
                                 }
                             }
 
@@ -263,8 +263,8 @@ Rectangle {
                 Layout.preferredWidth: showBleBtnRow.implicitWidth + 24
                 Layout.preferredHeight: 38
                 radius: 8
-                color: "#1A0D15"
-                border.color: "#D85486"
+                color: Theme.ink800
+                border.color: Theme.amber
                 border.width: 1
 
                 RowLayout {
@@ -276,14 +276,14 @@ Rectangle {
                         text: "BT"
                         font.pixelSize: 11
                         font.bold: true
-                        color: "#E878A6"
+                        color: Theme.amber
                     }
 
                     Text {
                         text: qsTr("Show BLE Panel")
                         font.pixelSize: 13
                         font.bold: true
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 
@@ -301,9 +301,9 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: blePanelCol.implicitHeight + 24
-                color: "#000000"
+                color: Theme.ink900
                 radius: 12
-                border.color: Mixxx.MobileControllers.bleScanning ? "#D85486" : "#1A0D15"
+                border.color: Mixxx.MobileControllers.bleScanning ? Theme.amber : Theme.ink800
                 border.width: Mixxx.MobileControllers.bleScanning ? 2 : 1
                 visible: root.selectedController == null && root.showBlePanel
 
@@ -321,8 +321,8 @@ Rectangle {
                             width: 38
                             height: 38
                             radius: 19
-                            color: "#1A0D15"
-                            border.color: "#D85486"
+                            color: Theme.ink800
+                            border.color: Theme.amber
                             border.width: 1
 
                             Text {
@@ -331,7 +331,7 @@ Rectangle {
                                 font.bold: true
                                 font.pixelSize: 11
                                 font.letterSpacing: 1
-                                color: "#E878A6"
+                                color: Theme.amber
                             }
                         }
 
@@ -343,7 +343,7 @@ Rectangle {
                                 text: qsTr("Bluetooth / BLE MIDI Controllers (DDJ-FLX4, DDJ-200, Hercules, etc.)")
                                 font.pixelSize: 14
                                 font.bold: true
-                                color: "#ffffff"
+                                color: Theme.paper
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -351,7 +351,7 @@ Rectangle {
                             Text {
                                 text: Mixxx.MobileControllers.bleStatus
                                 font.pixelSize: 12
-                                color: "#E8C8D8"
+                                color: Theme.paper
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                             }
@@ -364,7 +364,7 @@ Rectangle {
                             height: 32
                             radius: 16
                             color: "transparent"
-                            border.color: "#D85486"
+                            border.color: Theme.amber
                             border.width: 1
                             visible: true
 
@@ -373,7 +373,7 @@ Rectangle {
                                 text: "×"
                                 font.bold: true
                                 font.pixelSize: 20
-                                color: "#E878A6"
+                                color: Theme.amber
                             }
 
                             MouseArea {
@@ -395,10 +395,10 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 48
                             radius: 8
-                            color: modelData.connected ? "#0D1A0D" : "#1A0D15"
+                            color: modelData.connected ? Theme.ink800 : Theme.ink800
                             border.color: modelData.connected
-                                ? "#00E676"
-                                : (modelData.isMidi ? "#D85486" : "#1A0D15")
+                                ? Theme.amber
+                                : (modelData.isMidi ? Theme.amber : Theme.ink800)
                             border.width: 1
 
                             RowLayout {
@@ -412,8 +412,8 @@ Rectangle {
                                     height: 8
                                     radius: 4
                                     color: modelData.connected
-                                        ? "#00E676"
-                                        : (modelData.isMidi ? "#E878A6" : "#888888")
+                                        ? Theme.amber
+                                        : (modelData.isMidi ? Theme.amber : Theme.muted)
                                 }
 
                                 ColumnLayout {
@@ -426,14 +426,14 @@ Rectangle {
                                             text: modelData.name || modelData.address
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: "#ffffff"
+                                            color: Theme.onAmber
                                             elide: Text.ElideRight
                                         }
                                         Rectangle {
                                             visible: !!modelData.isMidi
                                             radius: 4
-                                            color: "#4a1535"
-                                            border.color: "#D85486"
+                                            color: Theme.ink800
+                                            border.color: Theme.amber
                                             border.width: 1
                                             implicitWidth: midiBadgeText.implicitWidth + 10
                                             implicitHeight: 18
@@ -443,7 +443,7 @@ Rectangle {
                                                 text: "MIDI"
                                                 font.pixelSize: 9
                                                 font.bold: true
-                                                color: "#E878A6"
+                                                color: Theme.amber
                                             }
                                         }
                                     }
@@ -451,7 +451,7 @@ Rectangle {
                                     Text {
                                         text: modelData.address + (modelData.connected ? qsTr(" • Connected") : "")
                                         font.pixelSize: 11
-                                        color: modelData.connected ? "#69f0ae" : "#9e94b0"
+                                        color: modelData.connected ? Theme.amber : Theme.muted
                                     }
                                 }
 
@@ -459,8 +459,8 @@ Rectangle {
                                     Layout.preferredWidth: 100
                                     Layout.preferredHeight: 32
                                     radius: 6
-                                    color: modelData.connected ? "#b71c1c" : "#D85486"
-                                    border.color: modelData.connected ? "#ef5350" : "#E878A6"
+                                    color: modelData.connected ? Theme.clip : Theme.amber
+                                    border.color: modelData.connected ? Theme.clip : Theme.amber
                                     border.width: 1
 
                                     Text {
@@ -468,7 +468,7 @@ Rectangle {
                                         text: modelData.connected ? qsTr("Disconnect") : qsTr("Connect")
                                         font.pixelSize: 12
                                         font.bold: true
-                                        color: "#ffffff"
+                                        color: Theme.onAmber
                                     }
 
                                     MouseArea {
@@ -494,9 +494,9 @@ Rectangle {
 Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 52
-                border.color: learnMouse.containsMouse ? "#00e5ff" : "#273a4b"
+                border.color: learnMouse.containsMouse ? Theme.amber : Theme.ink700
                 border.width: 1
-                color: learnMouse.pressed ? "#1d2a36" : "#181f26"
+                color: learnMouse.pressed ? Theme.ink800 : Theme.ink800
                 radius: 12
                 visible: root.selectedController == null
 
@@ -507,14 +507,14 @@ Rectangle {
                     spacing: 10
 
                     Text {
-                        color: "#00e5ff"
+                        color: Theme.amber
                         font.bold: true
                         font.pixelSize: 14
                         text: qsTr("🎛 Learn controller")
                     }
                     Text {
                         Layout.fillWidth: true
-                        color: "#90a4ae"
+                        color: Theme.muted
                         elide: Text.ElideRight
                         font.pixelSize: 12
                         text: qsTr("Make your own mapping by pressing each control (players like CDJs, controllers without a mapping)")
@@ -533,9 +533,9 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: guideContent.implicitHeight + 24
-                color: "#181f26"
+                color: Theme.ink800
                 radius: 12
-                border.color: "#273a4b"
+                border.color: Theme.ink700
                 border.width: 1
                 visible: root.selectedController == null
 
@@ -553,7 +553,7 @@ Rectangle {
                             text: qsTr("💡 How do I connect my DJ controller to Android properly?")
                             font.pixelSize: 14
                             font.bold: true
-                            color: "#90caf9"
+                            color: Theme.paper
                         }
 
                         Item { Layout.fillWidth: true }
@@ -562,15 +562,15 @@ Rectangle {
                             width: 80
                             height: 24
                             radius: 12
-                            color: guideToggleArea.containsMouse ? "#263238" : "#1c252d"
-                            border.color: "#37474f"
+                            color: guideToggleArea.containsMouse ? Theme.ink800 : Theme.ink800
+                            border.color: Theme.hair2
                             border.width: 1
 
                             Text {
                                 anchors.centerIn: parent
                                 text: root.showGuide ? qsTr("Hide") : qsTr("Show guide")
                                 font.pixelSize: 11
-                                color: "#b0bec5"
+                                color: Theme.muted
                             }
 
                             MouseArea {
@@ -598,11 +598,11 @@ Rectangle {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#0288d1"
+                                color: Theme.amber
                                 Text {
                                     anchors.centerIn: parent
                                     text: "1"
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -615,12 +615,12 @@ Rectangle {
                                     text: qsTr("USB OTG Type-C adapter")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                 }
                                 Text {
                                     text: qsTr("Use an OTG-capable USB-C to USB-B/A adapter or cable directly to the phone.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                 }
                             }
                         }
@@ -634,11 +634,11 @@ Rectangle {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#f57c00"
+                                color: Theme.amber
                                 Text {
                                     anchors.centerIn: parent
                                     text: "2"
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -651,12 +651,12 @@ Rectangle {
                                     text: qsTr("⚡ Power supply: connect through a USB-C hub")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffa726"
+                                    color: Theme.amber
                                 }
                                 Text {
                                     text: qsTr("Tablets only supply ~500mA. To keep your controller (Pioneer DDJ-400, etc.) from flickering or disconnecting, connect the tablet charger to the USB-C PD port of the hub, the controller to a USB port of the hub, and the hub cable to the tablet.")
                                     font.pixelSize: 11
-                                    color: "#cfd8dc"
+                                    color: Theme.onAmber
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -672,11 +672,11 @@ Rectangle {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#388e3c"
+                                color: Theme.amber
                                 Text {
                                     anchors.centerIn: parent
                                     text: "3"
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -689,12 +689,12 @@ Rectangle {
                                     text: qsTr("USB permission on Android")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                 }
                                 Text {
                                     text: qsTr("MIDI controllers (like the DDJ-400) need no permission. If Android asks 'Allow Mixxx to access the USB device?' (HID controllers), tick 'Always use for this device' and press OK.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -710,11 +710,11 @@ Rectangle {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#7b1fa2"
+                                color: Theme.amber
                                 Text {
                                     anchors.centerIn: parent
                                     text: "4"
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -727,12 +727,12 @@ Rectangle {
                                     text: qsTr("Enable audio on the controller (main + CUE headphones)")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                 }
                                 Text {
                                     text: qsTr("• <b>Full DJ booth</b>: speakers to the RCA outputs of the controller and headphones to the front jack. Select the 'DJ controller' profile.<br>• <b>Hybrid mode</b>: if you have no external speakers, select 'Tablet + controller headphones' so the music plays through the tablet and the pre-listening through your headphones.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -741,13 +741,13 @@ Rectangle {
                                     Layout.preferredWidth: 260
                                     Layout.preferredHeight: 30
                                     radius: 6
-                                    color: audioBtnMouse.pressed ? "#6a1b9a" : (audioBtnMouse.containsMouse ? "#8e24aa" : "#7b1fa2")
+                                    color: audioBtnMouse.pressed ? Theme.amber : (audioBtnMouse.containsMouse ? Theme.amber : Theme.amber)
                                     Text {
                                         anchors.centerIn: parent
                                         text: qsTr("🎧 Go to audio outputs and profiles")
                                         font.bold: true
                                         font.pixelSize: 11
-                                        color: "#ffffff"
+                                        color: Theme.onAmber
                                     }
                                     MouseArea {
                                         id: audioBtnMouse
@@ -769,11 +769,11 @@ Rectangle {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#00b0ff"
+                                color: Theme.amber
                                 Text {
                                     anchors.centerIn: parent
                                     text: "5"
-                                    color: "#ffffff"
+                                    color: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -786,12 +786,12 @@ Rectangle {
                                     text: qsTr("DJ mappings (.midi.xml / .js)")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#80d8ff"
+                                    color: Theme.amber
                                 }
                                 Text {
                                     text: qsTr("✓ <b>Pioneer DDJ-400</b>, FLX4, Inpulse and 100+ controllers come with an official mapping: it is assigned and enabled automatically the first time they are connected.<br>To add a new or modified mapping, copy it to the public Mixxx folder and press 'Scan for USB devices':")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -803,9 +803,9 @@ Rectangle {
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 28
-                                        color: "#10161a"
+                                        color: Theme.ink900
                                         radius: 4
-                                        border.color: "#263238"
+                                        border.color: Theme.ink800
                                         border.width: 1
 
                                         Text {
@@ -818,7 +818,7 @@ Rectangle {
                                             text: Mixxx.MobileControllers.mappingsDirectory || "/storage/emulated/0/Mixxx/controllers/"
                                             font.pixelSize: 11
                                             font.family: "monospace"
-                                            color: "#80d8ff"
+                                            color: Theme.amber
                                         }
                                     }
 
@@ -826,14 +826,14 @@ Rectangle {
                                         Layout.preferredWidth: 150
                                         Layout.preferredHeight: 28
                                         radius: 4
-                                        color: copyMouse.pressed ? "#00838f" : (copyMouse.containsMouse ? "#0097a7" : "#00695c")
+                                        color: copyMouse.pressed ? Theme.ink700 : (copyMouse.containsMouse ? Theme.ink700 : Theme.ink700)
 
                                         Text {
                                             anchors.centerIn: parent
                                             text: copyTimer.running ? qsTr("✓ Copied!") : qsTr("📋 Copy path")
                                             font.pixelSize: 11
                                             font.bold: true
-                                            color: "#ffffff"
+                                            color: Theme.onAmber
                                         }
 
                                         MouseArea {
@@ -862,13 +862,13 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 32
                             radius: 6
-                            color: "#1e272e"
+                            color: Theme.ink800
 
                             Text {
                                 anchors.centerIn: parent
                                 text: qsTr("✨ Compatible with Pioneer DDJ (FLX4, 400, SB3, 200), Hercules Inpulse, Traktor S2/S4, Numark, Reloop and 100+ controllers.")
                                 font.pixelSize: 11
-                                color: "#81c784"
+                                color: Theme.amber
                             }
                         }
                     }
@@ -879,9 +879,9 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
-                color: "#181818"
+                color: Theme.ink800
                 radius: 12
-                border.color: "#2c2c2c"
+                border.color: Theme.hair2
                 border.width: 1
                 visible: root.selectedController == null && root.activeDevices.length === 0 && root.unmappedDevices.length === 0
 
@@ -900,14 +900,14 @@ Rectangle {
                         text: qsTr("No connected DJ controller was detected")
                         font.pixelSize: 14
                         font.bold: true
-                        color: "#9e9e9e"
+                        color: Theme.muted2
                     }
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: qsTr("Connect your controller via USB OTG and press 'Scan for USB devices'")
                         font.pixelSize: 12
-                        color: "#616161"
+                        color: Theme.muted2
                     }
                 }
             }
@@ -916,9 +916,9 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 58
-                color: "#0d47a1"
+                color: Theme.ink700
                 radius: 10
-                border.color: "#42a5f5"
+                border.color: Theme.amber
                 border.width: 1.5
                 visible: root.selectedController != null
 
@@ -939,14 +939,14 @@ Rectangle {
                             text: qsTr("Configuring: %1").arg(root.selectedController?.name || "")
                             font.bold: true
                             font.pixelSize: 13
-                            color: "#ffffff"
+                            color: Theme.paper
                         }
                         Text {
                             text: root.selectedController?.mapping
                                   ? qsTr("Assigned mapping: %1 (%2)").arg(root.selectedController.mapping.name).arg(root.selectedController.enabled ? qsTr("Enabled") : qsTr("Disabled"))
                                   : qsTr("Select its mapping in the drop-down list and press Save")
                             font.pixelSize: 11
-                            color: root.selectedController?.mapping ? "#a7ffeb" : "#ffe082"
+                            color: root.selectedController?.mapping ? Theme.paper : Theme.paper
                         }
                     }
 
@@ -955,8 +955,8 @@ Rectangle {
                         Layout.preferredWidth: 105
                         Layout.preferredHeight: 32
                         radius: 6
-                        color: audioNavMouse.pressed ? "#4a148c" : (audioNavMouse.containsMouse ? "#7b1fa2" : "#6a1b9a")
-                        border.color: "#ce93d8"
+                        color: audioNavMouse.pressed ? Theme.ink700 : (audioNavMouse.containsMouse ? Theme.amber : Theme.amber)
+                        border.color: Theme.paper
                         border.width: 1
 
                         Text {
@@ -964,7 +964,7 @@ Rectangle {
                             text: qsTr("🎧 Audio outputs")
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.paper
                         }
                         MouseArea {
                             id: audioNavMouse
@@ -980,8 +980,8 @@ Rectangle {
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 32
                         radius: 6
-                        color: backMouse.pressed ? "#0b3c8a" : (backMouse.containsMouse ? "#1565c0" : "#1976d2")
-                        border.color: "#90caf9"
+                        color: backMouse.pressed ? Theme.ink700 : (backMouse.containsMouse ? Theme.ink700 : Theme.amber)
+                        border.color: Theme.paper
                         border.width: 1
 
                         Text {
@@ -989,7 +989,7 @@ Rectangle {
                             text: qsTr("Show all")
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.paper
                         }
                         MouseArea {
                             id: backMouse
@@ -1069,7 +1069,7 @@ Rectangle {
                     required property int index
                     required property var modelData
 
-                    color: index % 2 == 0 ? '#0C0C0C' : '#272727'
+                    color: index % 2 == 0 ? Theme.ink900 : Theme.ink700
                     height: 38
                     width: ListView.view.width
 
@@ -1093,12 +1093,12 @@ Rectangle {
                         Rectangle {
                             Layout.preferredHeight: 22
                             Layout.preferredWidth: 44
-                            color: '#393939'
+                            color: Theme.hair2
                             radius: 4
 
                             Text {
                                 anchors.centerIn: parent
-                                color: '#FFFFFF'
+                                color: Theme.paper
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                                 text: {
@@ -1116,13 +1116,13 @@ Rectangle {
                         }
                         Text {
                             Layout.fillWidth: true
-                            color: '#FFFFFF'
+                            color: Theme.paper
                             font.pixelSize: 14
                             font.weight: Font.Medium
                             text: modelData.name
                         }
                         Skin.FormButton {
-                            activeColor: "#1e88e5"
+                            activeColor: Theme.amber
                             text: qsTr("Configure mapping")
                             visible: true
 
@@ -1141,7 +1141,7 @@ Rectangle {
                     }
                 }
                 header: Rectangle {
-                    color: "#161616"
+                    color: Theme.ink900
                     implicitHeight: 36
                     width: ListView.view.width
                     visible: root.unmappedDevices.length > 0
@@ -1151,7 +1151,7 @@ Rectangle {
                         anchors.leftMargin: 20
                         anchors.margins: 10
                         anchors.rightMargin: 20
-                        color: '#FFFFFF'
+                        color: Theme.paper
                         font.pixelSize: 15
                         font.weight: Font.DemiBold
                         text: qsTr("Other USB devices detected without a mapping")
@@ -1168,8 +1168,8 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
         radius: 8
 
@@ -1183,8 +1183,8 @@ Rectangle {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: statusRow.implicitWidth + 24
                 radius: 17
-                color: root.dirty ? "#332200" : (root.activeDevices.length > 0 ? "#0d2b1a" : "#1a2233")
-                border.color: root.dirty ? "#ffb300" : (root.activeDevices.length > 0 ? "#00c853" : "#2196f3")
+                color: root.dirty ? Theme.ink800 : (root.activeDevices.length > 0 ? Theme.ink800 : Theme.ink800)
+                border.color: root.dirty ? Theme.amber : (root.activeDevices.length > 0 ? Theme.amber : Theme.amber)
                 border.width: 1
 
                 RowLayout {
@@ -1195,7 +1195,7 @@ Rectangle {
                         text: root.dirty ? "●" : (root.activeDevices.length > 0 ? "✓" : "🎛️")
                         font.bold: true
                         font.pixelSize: 13
-                        color: root.dirty ? "#ffb300" : (root.activeDevices.length > 0 ? "#00E676" : "#64b5f6")
+                        color: root.dirty ? Theme.amber : (root.activeDevices.length > 0 ? Theme.amber : Theme.paper)
                     }
                     Text {
                         text: root.dirty
@@ -1205,7 +1205,7 @@ Rectangle {
                                  : (root.activeDevices.length > 0 ? qsTr("Controller ready") : qsTr("USB MIDI")))
                         font.bold: true
                         font.pixelSize: 12
-                        color: root.dirty ? "#ffe082" : (root.activeDevices.length > 0 ? "#b9f6ca" : "#bbdefb")
+                        color: root.dirty ? Theme.paper : (root.activeDevices.length > 0 ? Theme.amber : Theme.paper)
                     }
                 }
             }
@@ -1215,7 +1215,7 @@ Rectangle {
                 id: errorMessage
                 Layout.alignment: Qt.AlignVCenter
                 visible: text.length > 0
-                color: "#ff5252"
+                color: Theme.clip
                 font.pixelSize: 12
                 text: ""
             }
@@ -1228,19 +1228,19 @@ Rectangle {
                 Layout.preferredWidth: 140
                 radius: 6
                 visible: !!root.selectedController?.mapping?.hasSettings
-                color: resetMouse.pressed ? "#5c2b2b" : (resetMouse.containsMouse ? "#4a2222" : "#371e1e")
-                border.color: "#772b2b"
+                color: resetMouse.pressed ? Theme.ink800 : (resetMouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                border.color: Theme.ink800
                 border.width: 1
 
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "↺"; color: Theme.clip; font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffcdd2"
+                        color: Theme.paper
                     }
                 }
 
@@ -1262,8 +1262,8 @@ Rectangle {
                 Layout.preferredWidth: 130
                 radius: 6
                 visible: root.dirty || root.selectedController !== null
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.hair2 : (discardMouse.containsMouse ? Theme.ink700 : Theme.ink800)
+                border.color: Theme.hair2
                 border.width: 1
 
                 Text {
@@ -1271,7 +1271,7 @@ Rectangle {
                     text: root.selectedController ? qsTr("Back to list") : qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.paper
                 }
 
                 MouseArea {
@@ -1293,9 +1293,9 @@ Rectangle {
                 Layout.preferredWidth: 220
                 radius: 6
                 color: root.dirty
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00E676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: root.dirty ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.amber : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                       : (saveMouse.pressed ? Theme.ink700 : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                border.color: root.dirty ? Theme.amber : Theme.paper
                 border.width: 1.5
 
                 RowLayout {
@@ -1305,14 +1305,14 @@ Rectangle {
                     Text {
                         text: root.dirty ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
 
                     Text {
                         text: root.dirty ? qsTr("Save changes") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 

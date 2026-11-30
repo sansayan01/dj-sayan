@@ -13,9 +13,22 @@ Popup {
     property int activeTab: 0 // 0: Local Library, 1: Streaming Hub
 
     readonly property bool isDeck1: targetDeck === "[Channel1]"
-    readonly property color deckColor: isDeck1 ? "#00b0ff" : "#ff6d00"
-    readonly property color deckBgColor: isDeck1 ? "#0d47a1" : "#bf360c"
+    readonly property color deckColor: Theme.amber
+    readonly property color deckBgColor: Theme.ink700
     readonly property string deckName: isDeck1 ? "DECK 1" : "DECK 2"
+
+    // Bottom sheet: slides up over the decks, 160 ms, one surface only.
+    width: parent ? parent.width : 400
+    height: Math.min(620, (parent ? parent.height : 800) * 0.78)
+    x: 0
+    y: parent ? parent.height - height + (opened ? 0 : 40) : 0
+
+    Behavior on y {
+        NumberAnimation {
+            duration: 160
+            easing.type: Easing.OutCubic
+        }
+    }
 
     modal: true
     focus: true
@@ -48,10 +61,10 @@ Popup {
     }
 
     background: Rectangle {
-        color: "#12151c"
-        border.color: root.deckColor
-        border.width: 2
-        radius: 8
+        color: Theme.ink800
+        border.color: Theme.hair
+        border.width: Theme.hairline
+        radius: Theme.radiusSheet
 
         MouseArea {
             anchors.fill: parent
@@ -61,7 +74,8 @@ Popup {
     }
 
     Overlay.modal: Rectangle {
-        color: "#b0000000"
+        color: Theme.ink900
+        opacity: 0.72
 
         MouseArea {
             anchors.fill: parent
@@ -78,8 +92,8 @@ Popup {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 50
-            color: "#181d26"
-            border.color: "#283040"
+            color: Theme.ink800
+            border.color: Theme.hair
             border.width: 1
 
             RowLayout {
@@ -100,9 +114,9 @@ Popup {
                     Text {
                         anchors.centerIn: parent
                         text: root.deckName
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.bold: true
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fontMicro
                         font.letterSpacing: 1
                     }
                 }
@@ -110,7 +124,7 @@ Popup {
                 Text {
                     visible: root.width >= 500
                     text: qsTr("Load track into %1").arg(root.deckName)
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 14
                 }
@@ -119,8 +133,8 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 66 : 130
-                    activeColor: root.isDeck1 ? "#ff6d00" : "#00b0ff"
-                    normalColor: root.isDeck1 ? "#ffb74d" : "#80d8ff"
+                    activeColor: Theme.onAmber
+                    normalColor: Theme.paper
                     font.bold: true
                     font.pixelSize: root.width < 500 ? 8 : 10
                     text: root.width < 500
@@ -137,8 +151,8 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 72 : 110
-                    activeColor: "#00e5ff"
-                    normalColor: root.activeTab === 0 ? "#00e5ff" : "#90a4ae"
+                    activeColor: Theme.onAmber
+                    normalColor: root.activeTab === 0 ? Theme.paper : Theme.muted2
                     font.bold: true
                     font.pixelSize: 10
                     text: qsTr("LOCAL MUSIC")
@@ -148,8 +162,8 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 84 : 120
-                    activeColor: "#00ffff"
-                    normalColor: root.activeTab === 1 ? "#00ffff" : "#80deea"
+                    activeColor: Theme.onAmber
+                    normalColor: root.activeTab === 1 ? Theme.paper : Theme.muted2
                     font.bold: true
                     font.pixelSize: 10
                     text: qsTr("STREAMING HUB")
@@ -160,8 +174,8 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 42 : 72
-                    activeColor: "#ff5252"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.clip
+                    normalColor: Theme.paper
                     font.bold: true
                     font.pixelSize: root.width < 500 ? 8 : 10
                     text: root.width < 500 ? qsTr("X") : qsTr("CLOSE")
@@ -191,7 +205,7 @@ Popup {
 
                         Text {
                             text: qsTr("Local track collection")
-                            color: "#b0bec5"
+                            color: Theme.muted
                             font.bold: true
                             font.pixelSize: 12
                         }
@@ -201,8 +215,8 @@ Popup {
                         Skin.Button {
                             Layout.preferredHeight: 32
                             Layout.preferredWidth: 210
-                            activeColor: "#00e5ff"
-                            normalColor: "#80d8ff"
+                            activeColor: Theme.onAmber
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: qsTr("📂 Open full library view")

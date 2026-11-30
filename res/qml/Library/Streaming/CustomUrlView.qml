@@ -46,8 +46,8 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 37
-            color: "#1f1b0a"
-            border.color: "#ffb30044"
+            color: Theme.ink700
+            border.color: Theme.clip
             border.width: 1
             radius: 4
 
@@ -90,7 +90,7 @@ Item {
 
                 Text {
                     text: qsTr("URL of the audio file or stream:")
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 10
                 }
@@ -101,7 +101,7 @@ Item {
                     Layout.preferredHeight: 27
                     placeholderText: qsTr("https://example.com/dj-set.mp3")
                     text: "https://cdn.freesound.org/previews/682/682245_11861866-lq.mp3"
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 10
                     background: Rectangle {
                         color: Theme.darkGray3
@@ -120,7 +120,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 23
                         placeholderText: qsTr("Optional title (e.g. Future Rave Set)")
-                        color: "#ffffff"
+                        color: Theme.paper
                         font.pixelSize: 9
                         background: Rectangle {
                             color: Theme.darkGray3
@@ -133,7 +133,7 @@ Item {
                         Layout.preferredHeight: 24
                         Layout.preferredWidth: 112
                         activeColor: Theme.libraryDeck1Background
-                        normalColor: "#ffffff"
+                        normalColor: Theme.paper
                         font.bold: true
                         font.pixelSize: 9
                         arrowLeft: true
@@ -159,7 +159,7 @@ Item {
                         Layout.preferredHeight: 24
                         Layout.preferredWidth: 112
                         activeColor: Theme.libraryDeck2Background
-                        normalColor: "#ffffff"
+                        normalColor: Theme.paper
                         font.bold: true
                         font.pixelSize: 9
                         arrowRight: true

@@ -179,8 +179,7 @@ Item {
                 height: 40
                 width: active ? stemsIndicatorMetrics.width + 20 : 0
                 activeColor: Theme.accentColor
-                backgroundColor: Mixxx.Stems.hold !== "" ? "#4a3a12" : "#1e3a5f"
-                normalColor: "#ffffff"
+                backgroundColor: Mixxx.Stems.hold !== "" ? Theme.ink700 : Theme.ink800
                 font.bold: true
                 font.pixelSize: 11
                 text: Mixxx.Stems.hold !== ""
@@ -244,9 +243,9 @@ Item {
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 300 * root.shownTopBarViews / 4
                         visible: root.shownTopBarViews > 0
-                        color: Theme.darkGray3
-                        radius: 4
-                        border.color: Theme.midGray3
+                        color: Theme.ink800
+                        radius: Theme.radiusControl
+                        border.color: Theme.hair
                         border.width: 1
 
                         RowLayout {
@@ -257,9 +256,8 @@ Item {
                             Skin.Button {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
-                                activeColor: Theme.accentColor
-                                backgroundColor: root.viewMode === 1 ? Theme.accentColor : "transparent"
-                                normalColor: root.viewMode === 1 ? "#ffffff" : Theme.lightGray3
+                                highlight: root.viewMode === 1
+                                armedFilled: true
                                 text: "DJ"
                                 font.bold: true
                                 font.pixelSize: 12
@@ -270,9 +268,8 @@ Item {
                             Skin.Button {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
-                                activeColor: Theme.accentColor
-                                backgroundColor: root.viewMode === 3 ? Theme.accentColor : "transparent"
-                                normalColor: root.viewMode === 3 ? "#ffffff" : Theme.lightGray3
+                                highlight: root.viewMode === 3
+                                armedFilled: true
                                 text: qsTr("WAVE")
                                 font.bold: true
                                 font.pixelSize: 12
@@ -283,9 +280,8 @@ Item {
                             Skin.Button {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
-                                activeColor: Theme.accentColor
-                                backgroundColor: quickLoadDrawer.opened ? Theme.accentColor : "transparent"
-                                normalColor: quickLoadDrawer.opened ? "#ffffff" : Theme.lightGray3
+                                highlight: quickLoadDrawer.opened
+                                armedFilled: true
                                 text: qsTr("MUSIC")
                                 font.bold: true
                                 font.pixelSize: 12
@@ -296,9 +292,8 @@ Item {
                             Skin.Button {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
-                                activeColor: Theme.accentColor
-                                backgroundColor: root.viewMode === 0 ? Theme.accentColor : "transparent"
-                                normalColor: root.viewMode === 0 ? "#ffffff" : Theme.lightGray3
+                                highlight: root.viewMode === 0
+                                armedFilled: true
                                 text: qsTr("CTL")
                                 font.bold: true
                                 font.pixelSize: 12
@@ -313,9 +308,6 @@ Item {
                         visible: root.topBarItemShown("load1")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 62
-                        activeColor: Theme.libraryDeck1Background
-                        backgroundColor: Theme.libraryDeck1Background
-                        normalColor: "#ffffff"
                         font.bold: true
                         font.pixelSize: 12
                         text: qsTr("LOAD %1").arg(1)
@@ -327,9 +319,6 @@ Item {
                         visible: root.topBarItemShown("load2")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 62
-                        activeColor: Theme.libraryDeck2Background
-                        backgroundColor: "#e65100"
-                        normalColor: "#ffffff"
                         font.bold: true
                         font.pixelSize: 12
                         text: qsTr("LOAD %1").arg(2)
@@ -341,11 +330,10 @@ Item {
                         visible: root.topBarItemShown("fx")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 42
-                        activeColor: "#e040fb"
-                        backgroundColor: root.showEffects ? "#4a148c" : Theme.darkGray3
-                        normalColor: root.showEffects ? Theme.activeColor : Theme.lightGray2
+
                         checkable: true
                         checked: root.showEffects
+                        armedFilled: true
                         text: "FX"
                         font.bold: true
                         font.pixelSize: 12
@@ -357,11 +345,10 @@ Item {
                         visible: root.topBarItemShown("smpl")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 54
-                        activeColor: "#FF6600"
-                        backgroundColor: root.showSamplers ? "#663300" : Theme.darkGray3
-                        normalColor: root.showSamplers ? "#FFB340" : Theme.lightGray2
+
                         checkable: true
                         checked: root.showSamplers
+                        armedFilled: true
                         text: "SMPL"
                         font.bold: true
                         font.pixelSize: 12
@@ -373,11 +360,10 @@ Item {
                         visible: root.topBarItemShown("xy")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 54
-                        activeColor: "#D85486"
-                        backgroundColor: xyPadOverlay.visible ? "#006064" : Theme.darkGray3
-                        normalColor: xyPadOverlay.visible ? "#D85486" : Theme.lightGray2
+
                         checkable: true
                         checked: xyPadOverlay.visible
+                        armedFilled: true
                         text: "XY"
                         font.bold: true
                         font.pixelSize: 12
@@ -386,16 +372,15 @@ Item {
 
                     // The FX Station panel
                     Skin.Button {
-                        Layout.preferredHeight: 30
-                        Layout.preferredWidth: 64
-                        activeColor: "#ff4081"
-                        backgroundColor: fxStationLoader.active ? "#5c1030" : "#222733"
-                        normalColor: fxStationLoader.active ? "#ff80ab" : "#b0bec5"
+                        Layout.preferredHeight: 36
+                        Layout.preferredWidth: 68
+
                         checkable: true
                         checked: fxStationLoader.active
+                        armedFilled: true
                         text: "FX ST"
                         font.bold: true
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fontMicro
                         onClicked: fxStationLoader.active = !fxStationLoader.active
                     }
 
@@ -404,11 +389,10 @@ Item {
                         visible: root.topBarItemShown("split")
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 52
-                        activeColor: Theme.libraryDeck2Background
-                        backgroundColor: headSplitControl.value > 0 ? "#e65100" : Theme.darkGray3
-                        normalColor: headSplitControl.value > 0 ? "#ffffff" : Theme.lightGray2
+
                         checkable: true
                         checked: headSplitControl.value > 0
+                        armedFilled: true
                         text: "SPLIT"
                         font.bold: true
                         font.pixelSize: 12
@@ -773,7 +757,7 @@ Item {
             property real radius: 12
 
             anchors.fill: parent
-            color: Qt.alpha('#00000010', hasHardwareAcceleration ? 1.0 : 0.6)
+            color: Qt.alpha(Theme.ink900, hasHardwareAcceleration ? 1.0 : 0.6)
 
             Repeater {
                 model: hasHardwareAcceleration ? 1 : 0

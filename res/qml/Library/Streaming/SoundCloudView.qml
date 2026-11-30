@@ -17,7 +17,7 @@ Item {
     property bool isLoadingMore: false
     // "search" or "likes"
     property string listKind: "search"
-    readonly property color scOrange: "#ff5500"
+    readonly property color scOrange: Theme.amber
 
     // Searched query; refresh re-fetches it, not the input field
     property string searchedQuery: ""  // Search query; refresh re-fetches it
@@ -165,7 +165,7 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.bold: true
                     font.pixelSize: 15
                     text: "☁"
@@ -174,7 +174,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 30
-                color: "#000000"
+                color: Theme.ink900
                 border.color: searchField.activeFocus ? root.scOrange : Theme.midGray3
                 border.width: 1
                 radius: 15
@@ -185,7 +185,7 @@ Item {
                     anchors.fill: parent
                     anchors.leftMargin: 12
                     anchors.rightMargin: 12
-                    color: "#ffffff"
+                    color: Theme.paper
                     font.pixelSize: 12
                     verticalAlignment: TextInput.AlignVCenter
                     clip: true
@@ -209,7 +209,7 @@ Item {
                 Layout.preferredHeight: 30
                 Layout.preferredWidth: 80
                 activeColor: root.scOrange
-                normalColor: "#ffffff"
+                normalColor: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
                 text: root.isBusy && root.listKind === "search" ? "..." : qsTr("SEARCH")
@@ -233,8 +233,8 @@ Item {
                 background: Rectangle {
                     radius: 15
                     color: Mixxx.YouTube.soundCloudSignedIn
-                        ? (accountButton.pressed ? "#3a1a08" : "#24140b")
-                        : (accountButton.pressed ? "#cc4400" : root.scOrange)
+                        ? (accountButton.pressed ? Theme.ink800 : Theme.ink800)
+                        : (accountButton.pressed ? Theme.amber : root.scOrange)
                     border.color: root.scOrange
                     border.width: 1
                 }
@@ -252,7 +252,7 @@ Item {
                             height: 22
                             radius: 11
                             clip: true
-                            color: "#3a3d44"
+                            color: Theme.hair2
 
                             Image {
                                 anchors.fill: parent
@@ -266,7 +266,7 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.min(implicitWidth, 120)
-                            color: "#ffffff"
+                            color: Theme.paper
                             elide: Text.ElideRight
                             font.bold: true
                             font.pixelSize: 10
@@ -287,7 +287,7 @@ Item {
                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
 
                     background: Rectangle {
-                        color: "#14161b"
+                        color: Theme.ink800
                         border.color: root.scOrange
                         border.width: 1
                         radius: 6
@@ -297,14 +297,14 @@ Item {
 
                         Text {
                             width: parent.width
-                            color: "#9a9ea6"
+                            color: Theme.muted
                             font.pixelSize: 9
                             font.bold: true
                             text: qsTr("SIGNED IN AS")
                         }
                         Text {
                             width: parent.width
-                            color: "#ffffff"
+                            color: Theme.paper
                             elide: Text.ElideRight
                             font.bold: true
                             font.pixelSize: 13
@@ -313,8 +313,8 @@ Item {
                         Skin.Button {
                             width: parent.width
                             height: 30
-                            activeColor: "#ff5252"
-                            normalColor: "#ff5252"
+                            activeColor: Theme.clip
+                            normalColor: Theme.clip
                             font.bold: true
                             font.pixelSize: 10
                             text: qsTr("SIGN OUT")
@@ -341,7 +341,7 @@ Item {
                 Layout.preferredHeight: 24
                 Layout.preferredWidth: 90
                 activeColor: root.scOrange
-                normalColor: root.listKind === "likes" ? root.scOrange : "#b3b3b3"
+                normalColor: root.listKind === "likes" ? root.scOrange : Theme.muted
                 font.bold: true
                 font.pixelSize: 9
                 text: qsTr("♥ LIKES")
@@ -350,7 +350,7 @@ Item {
             }
             Text {
                 Layout.fillWidth: true
-                color: "#9a9ea6"
+                color: Theme.muted
                 elide: Text.ElideRight
                 font.pixelSize: 11
                 text: root.statusMessage
@@ -377,7 +377,7 @@ Item {
             highlight: Rectangle {
                 z: 2
                 color: "transparent"
-                border.color: "#ff5500"
+                border.color: Theme.amber
                 border.width: 2
                 radius: 4
             }
@@ -388,7 +388,7 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    color: "#9a9ea6"
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: qsTr("Loading more results...")
                 }
@@ -414,8 +414,8 @@ Item {
                 width: ListView.view.width
                 height: 48
                 radius: 4
-                color: index % 2 === 0 ? "#0c0d0f" : "#16181b"
-                border.color: isDownloading ? "#ff5500" : "#2a2c30"
+                color: index % 2 === 0 ? Theme.ink900 : Theme.ink800
+                border.color: isDownloading ? Theme.amber : Theme.hair2
                 border.width: 1
 
                 Library.TrackDrag {
@@ -438,7 +438,7 @@ Item {
                     width: 3
                     height: parent.height - 12
                     radius: 1.5
-                    color: trackRow.preview ? "#5a5d63" : root.scOrange
+                    color: trackRow.preview ? Theme.muted2 : root.scOrange
                 }
 
                 RowLayout {
@@ -450,7 +450,7 @@ Item {
                         Layout.leftMargin: 4
                         Layout.preferredWidth: 40
                         Layout.preferredHeight: 40
-                        color: "#1e222a"
+                        color: Theme.ink800
                         radius: 4
                         clip: true
 
@@ -480,8 +480,8 @@ Item {
                                 Layout.preferredHeight: 15
                                 Layout.preferredWidth: Math.min(110, genreText.implicitWidth + 10)
                                 radius: 7
-                                color: "#2a1640"
-                                border.color: "#ea80fc"
+                                color: Theme.ink800
+                                border.color: Theme.paper
                                 border.width: 1
 
                                 Text {
@@ -489,7 +489,7 @@ Item {
 
                                     anchors.centerIn: parent
                                     width: parent.width - 8
-                                    color: "#f3c4fb"
+                                    color: Theme.paper
                                     elide: Text.ElideRight
                                     font.pixelSize: 9
                                     horizontalAlignment: Text.AlignHCenter
@@ -498,7 +498,7 @@ Item {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                color: "#ffffff"
+                                color: Theme.paper
                                 elide: Text.ElideRight
                                 font.pixelSize: 12
                                 font.bold: true
@@ -511,7 +511,7 @@ Item {
 
                             Text {
                                 Layout.fillWidth: true
-                                color: "#9a9ea6"
+                                color: Theme.muted
                                 elide: Text.ElideRight
                                 font.pixelSize: 10
                                 text: trackRow.isDownloading ? qsTr("Downloading %1%").arg(Math.round(trackRow.downloadProg * 100)) : trackRow.uploader + "  ·  " + root.formatDuration(trackRow.durationSec) + (trackRow.plays > 0 ? "  ·  ▶ " + root.formatPlays(trackRow.plays) : "")
@@ -521,26 +521,26 @@ Item {
                                     {
                                         "show": trackRow.preview,
                                         "text": qsTr("GO+ preview"),
-                                        "fg": "#ffcc80",
-                                        "bg": "#3a2410"
+                                        "fg": Theme.paper,
+                                        "bg": Theme.ink800
                                     },
                                     {
                                         "show": trackRow.timesPlayed > 0,
                                         "text": qsTr("▶ played"),
-                                        "fg": "#a5d6a7",
-                                        "bg": "#14301a"
+                                        "fg": Theme.amber,
+                                        "bg": Theme.ink800
                                     },
                                     {
                                         "show": trackRow.bpm > 0,
                                         "text": trackRow.bpm.toFixed(0) + " BPM",
-                                        "fg": root.fitsDeck(trackRow.bpm) ? "#ffe082" : "#b0bec5",
-                                        "bg": root.fitsDeck(trackRow.bpm) ? "#3a2f0a" : "#1e252b"
+                                        "fg": root.fitsDeck(trackRow.bpm) ? Theme.paper : Theme.muted,
+                                        "bg": root.fitsDeck(trackRow.bpm) ? Theme.ink800 : Theme.ink800
                                     },
                                     {
                                         "show": trackRow.musicKey !== "",
                                         "text": trackRow.musicKey,
-                                        "fg": "#90caf9",
-                                        "bg": "#0f2233"
+                                        "fg": Theme.paper,
+                                        "bg": Theme.ink800
                                     }
                                 ]
 
@@ -578,7 +578,7 @@ Item {
                             {
                                 "deck": "[Channel2]",
                                 "label": "D2",
-                                "color": "#e8650f"
+                                "color": Theme.amber
                             }
                         ]
 
@@ -588,7 +588,7 @@ Item {
                             Layout.preferredHeight: 30
                             Layout.preferredWidth: 46
                             activeColor: modelData.color
-                            normalColor: "#ffffff"
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 10
                             text: trackRow.isDownloading ? `${Math.round(trackRow.downloadProg * 100)}%` : modelData.label
@@ -615,8 +615,8 @@ Item {
                         }
 
                         background: Rectangle {
-                            color: saveButton.pressed ? "#1500e676" : "transparent"
-                            border.color: "#00e676"
+                            color: saveButton.pressed ? "#22F2A63B" : "transparent"
+                            border.color: Theme.amber
                             border.width: 2
                             radius: 10
                         }
@@ -629,14 +629,14 @@ Item {
                                 width: 18
 
                                 Rectangle {
-                                    color: "#00e676"
+                                    color: Theme.amber
                                     height: 11
                                     width: 4
                                     x: 7
                                     y: 0
                                 }
                                 Skin.Triangle {
-                                    color: "#00e676"
+                                    color: Theme.amber
                                     height: 16
                                     pointsRight: true
                                     rotation: 90
@@ -669,7 +669,7 @@ Item {
                     width: Math.min(parent.width - 20, 360)
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
-                    color: "#c8ccd4"
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: Mixxx.YouTube.soundCloudSignedIn
                         ? qsTr("Search above, or open your likes")

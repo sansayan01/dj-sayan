@@ -194,9 +194,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: card1Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -209,7 +209,7 @@ Category {
                                 text: qsTr("🎨 APPEARANCE & DISPLAY")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#D85486"
+                                color: Theme.amber
                             }
 
                             // The graphics API and antialiasing of the interface:
@@ -279,7 +279,7 @@ Category {
                                 Layout.fillWidth: true
                                 visible: false
                                 text: qsTr("UI size applies after restarting Mixxx.")
-                                color: "#ffb74d"
+                                color: Theme.amber
                                 font.pixelSize: 11
                                 wrapMode: Text.WordWrap
                             }
@@ -313,7 +313,7 @@ Category {
                                 Layout.fillWidth: true
                                 visible: !Mixxx.MobileApp.graphicsApis.some(api => api.value === "vulkan")
                                 text: qsTr("Vulkan: not available in this build or on this device.")
-                                color: "#90a4ae"
+                                color: Theme.muted
                                 font.pixelSize: 11
                                 wrapMode: Text.WordWrap
                             }
@@ -324,7 +324,7 @@ Category {
                                 Layout.fillWidth: true
                                 visible: false
                                 text: qsTr("Applies after restarting Mixxx. Now running: %1. Controller screens need OpenGL.").arg(Mixxx.MobileApp.activeGraphicsApi)
-                                color: "#ffb74d"
+                                color: Theme.amber
                                 font.pixelSize: 11
                                 wrapMode: Text.WordWrap
                             }
@@ -433,9 +433,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: topBarCol.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -448,12 +448,12 @@ Category {
                                 text: qsTr("🧭 TOP BAR")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#D85486"
+                                color: Theme.amber
                             }
                             Text {
                                 Layout.fillWidth: true
                                 text: qsTr("Choose the views and buttons shown at the top of the screen. At least one view stays visible.")
-                                color: "#90a4ae"
+                                color: Theme.muted
                                 font.pixelSize: 11
                                 wrapMode: Text.WordWrap
                             }
@@ -492,8 +492,8 @@ Category {
                                         implicitWidth: 72
                                         implicitHeight: 34
                                         activeColor: Theme.accentColor
-                                        backgroundColor: shown ? "#1e3a5f" : "#222733"
-                                        normalColor: shown ? "#ffffff" : "#607d8b"
+                                        backgroundColor: shown ? Theme.ink700 : Theme.ink800
+                                        normalColor: shown ? Theme.paper : Theme.muted2
                                         font.bold: true
                                         font.pixelSize: 11
                                         text: (shown ? "✓ " : "") + modelData.label
@@ -518,9 +518,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: card2Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -533,7 +533,7 @@ Category {
                                 text: qsTr("📁 LIBRARY & COLLECTION")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#80d8ff"
+                                color: Theme.amber
                             }
 
                             RowLayout {
@@ -600,9 +600,9 @@ Category {
 
                         Layout.fillWidth: true
                         implicitHeight: card3Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -615,7 +615,7 @@ Category {
                                 text: qsTr("🌈 COLOR PALETTES")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#ea80fc"
+                                color: Theme.amber
                             }
 
                             RowLayout {
@@ -723,9 +723,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: deckCard1Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -738,7 +738,7 @@ Category {
                                 text: qsTr("🎛️ CUE MODES & LOADING BEHAVIOR")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#D85486"
+                                color: Theme.amber
                             }
 
                             RowLayout {
@@ -799,9 +799,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: deckCard2Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -814,7 +814,7 @@ Category {
                                 text: qsTr("⏱️ TIME FORMAT & DISPLAY")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#80d8ff"
+                                color: Theme.amber
                             }
 
                             RowLayout {
@@ -857,9 +857,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: deckCard3Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -872,7 +872,7 @@ Category {
                                 text: qsTr("🎚️ PITCH, SPEED & SYNC")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#ffb74d"
+                                color: Theme.amber
                             }
 
                             RowLayout {
@@ -967,9 +967,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: deckCard4Col.implicitHeight + 20
-                        color: "#181b24"
+                        color: Theme.ink800
                         radius: 8
-                        border.color: "#282d3b"
+                        border.color: Theme.hair2
                         border.width: 1
 
                         ColumnLayout {
@@ -982,7 +982,7 @@ Category {
                                 text: qsTr("⚡ SPEED / PITCH BEND BUTTON STEPS")
                                 font.bold: true
                                 font.pixelSize: 13
-                                color: "#b0bec5"
+                                color: Theme.muted
                             }
 
                             RowLayout {
@@ -1058,8 +1058,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
         radius: 8
 
@@ -1075,8 +1075,8 @@ Category {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: statusRow.implicitWidth + 24
                 radius: 17
-                color: buttonActions.hasChanges ? "#332200" : "#0d2b1a"
-                border.color: buttonActions.hasChanges ? "#ffb300" : "#00c853"
+                color: buttonActions.hasChanges ? Theme.ink800 : Theme.ink800
+                border.color: buttonActions.hasChanges ? Theme.amber : Theme.amber
                 border.width: 1
 
                 RowLayout {
@@ -1087,13 +1087,13 @@ Category {
                         text: buttonActions.hasChanges ? "●" : "✓"
                         font.bold: true
                         font.pixelSize: 13
-                        color: buttonActions.hasChanges ? "#ffb300" : "#00e676"
+                        color: buttonActions.hasChanges ? Theme.amber : Theme.amber
                     }
                     Text {
                         text: buttonActions.hasChanges ? qsTr("Unsaved changes") : qsTr("Interface configured")
                         font.bold: true
                         font.pixelSize: 12
-                        color: buttonActions.hasChanges ? "#ffe082" : "#b9f6ca"
+                        color: buttonActions.hasChanges ? Theme.paper : Theme.amber
                     }
                 }
             }
@@ -1103,7 +1103,7 @@ Category {
                 id: errorMessage
                 Layout.alignment: Qt.AlignVCenter
                 visible: text.length > 0
-                color: "#ff5252"
+                color: Theme.clip
                 font.pixelSize: 12
                 text: ""
             }
@@ -1115,19 +1115,19 @@ Category {
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 140
                 radius: 6
-                color: resetMouse.pressed ? "#5c2b2b" : (resetMouse.containsMouse ? "#4a2222" : "#371e1e")
-                border.color: "#772b2b"
+                color: resetMouse.pressed ? Theme.ink800 : (resetMouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                border.color: Theme.ink800
                 border.width: 1
 
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "↺"; color: Theme.clip; font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffcdd2"
+                        color: Theme.paper
                     }
                 }
 
@@ -1155,8 +1155,8 @@ Category {
                 Layout.preferredWidth: 110
                 radius: 6
                 visible: buttonActions.hasChanges
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.hair2 : (discardMouse.containsMouse ? Theme.ink700 : Theme.ink800)
+                border.color: Theme.hair2
                 border.width: 1
 
                 Text {
@@ -1164,7 +1164,7 @@ Category {
                     text: qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.paper
                 }
 
                 MouseArea {
@@ -1192,9 +1192,9 @@ Category {
                 Layout.preferredWidth: 220
                 radius: 6
                 color: buttonActions.hasChanges
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00e676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: buttonActions.hasChanges ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.amber : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                       : (saveMouse.pressed ? Theme.ink700 : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                border.color: buttonActions.hasChanges ? Theme.amber : Theme.paper
                 border.width: 1.5
 
                 RowLayout {
@@ -1204,14 +1204,14 @@ Category {
                     Text {
                         text: buttonActions.hasChanges ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
 
                     Text {
                         text: buttonActions.hasChanges ? qsTr("Save interface") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 

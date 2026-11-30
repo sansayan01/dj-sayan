@@ -485,9 +485,9 @@ Category {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: presetsCol.implicitHeight + 28
-                    color: "#181f2a"
+                    color: Theme.ink800
                     radius: 12
-                    border.color: "#283b54"
+                    border.color: Theme.ink700
                     border.width: 1
 
                     ColumnLayout {
@@ -504,13 +504,13 @@ Category {
                                 text: qsTr("⚡ Quick audio output profiles")
                                 font.pixelSize: 15
                                 font.bold: true
-                                color: "#64b5f6"
+                                color: Theme.paper
                             }
                             Item { Layout.fillWidth: true }
                             Text {
                                 text: qsTr("Tap to configure automatically")
                                 font.pixelSize: 11
-                                color: "#90a4ae"
+                                color: Theme.muted
                             }
                         }
 
@@ -527,8 +527,8 @@ Category {
                                 Layout.preferredHeight: Math.max(96, presetCol1.implicitHeight + 20)
                                 Layout.fillHeight: true
                                 radius: 10
-                                color: root.activePreset === "single" ? "#1e3a5f" : (p1Mouse.containsMouse ? "#212b38" : "#1a222c")
-                                border.color: root.activePreset === "single" ? "#42a5f5" : "#324050"
+                                color: root.activePreset === "single" ? Theme.ink700 : (p1Mouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                                border.color: root.activePreset === "single" ? Theme.amber : Theme.hair2
                                 border.width: root.activePreset === "single" ? 2 : 1
 
                                 ColumnLayout {
@@ -546,19 +546,19 @@ Category {
                                             text: qsTr("Phone / Bluetooth")
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: root.activePreset === "single" ? "#ffffff" : "#cfd8dc"
+                                            color: root.activePreset === "single" ? Theme.paper : Theme.paper
                                         }
                                         Text {
                                             text: root.activePreset === "single" ? qsTr("✓ ACTIVE") : ""
                                             font.pixelSize: 10
                                             font.bold: true
-                                            color: "#64b5f6"
+                                            color: Theme.paper
                                         }
                                     }
                                     Text {
                                         text: qsTr("Single stereo output. All sound goes to the tablet speakers or Bluetooth headphones.")
                                         font.pixelSize: 11
-                                        color: "#90a4ae"
+                                        color: Theme.muted
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -579,8 +579,8 @@ Category {
                                 Layout.preferredHeight: Math.max(96, presetCol2.implicitHeight + 20)
                                 Layout.fillHeight: true
                                 radius: 10
-                                color: root.activePreset === "splitter" ? "#3e2723" : (p2Mouse.containsMouse ? "#2d221f" : "#1e1a19")
-                                border.color: root.activePreset === "splitter" ? "#ff7043" : "#4e342e"
+                                color: root.activePreset === "splitter" ? Theme.ink800 : (p2Mouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                                border.color: root.activePreset === "splitter" ? Theme.amber : Theme.ink800
                                 border.width: root.activePreset === "splitter" ? 2 : 1
 
                                 ColumnLayout {
@@ -598,19 +598,19 @@ Category {
                                             text: qsTr("DJ splitter cable")
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: root.activePreset === "splitter" ? "#ffffff" : "#cfd8dc"
+                                            color: root.activePreset === "splitter" ? Theme.paper : Theme.paper
                                         }
                                         Text {
                                             text: root.activePreset === "splitter" ? qsTr("✓ ACTIVE") : ""
                                             font.pixelSize: 10
                                             font.bold: true
-                                            color: "#ffab91"
+                                            color: Theme.muted
                                         }
                                     }
                                     Text {
                                         text: qsTr("Splitter cable on the jack: left channel = CUE (your headphones) and right channel = Main (speaker), both in mono.")
                                         font.pixelSize: 11
-                                        color: "#b0bec5"
+                                        color: Theme.muted
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -631,8 +631,8 @@ Category {
                                 Layout.preferredHeight: Math.max(96, presetCol3.implicitHeight + 20)
                                 Layout.fillHeight: true
                                 radius: 10
-                                color: root.activePreset === "controller" ? "#1b3a24" : (p3Mouse.containsMouse ? "#1c2b1e" : "#172218")
-                                border.color: root.activePreset === "controller" ? "#66bb6a" : "#2e4c34"
+                                color: root.activePreset === "controller" ? Theme.ink800 : (p3Mouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                                border.color: root.activePreset === "controller" ? Theme.amber : Theme.ink700
                                 border.width: root.activePreset === "controller" ? 2 : 1
 
                                 ColumnLayout {
@@ -650,19 +650,19 @@ Category {
                                             text: qsTr("DJ controller (RCA + headphones)")
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: root.activePreset === "controller" ? "#ffffff" : "#cfd8dc"
+                                            color: root.activePreset === "controller" ? Theme.paper : Theme.paper
                                         }
                                         Text {
                                             text: root.activePreset === "controller" ? qsTr("✓ ACTIVE") : ""
                                             font.pixelSize: 10
                                             font.bold: true
-                                            color: "#81c784"
+                                            color: Theme.amber
                                         }
                                     }
                                     Text {
                                         text: qsTr("Pro audio: channels 1-2 to the main RCA output (speakers) and channels 3-4 to the headphone jack of the controller.")
                                         font.pixelSize: 11
-                                        color: "#a5d6a7"
+                                        color: Theme.paper
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -683,8 +683,8 @@ Category {
                                 Layout.preferredHeight: Math.max(96, presetCol4.implicitHeight + 20)
                                 Layout.fillHeight: true
                                 radius: 10
-                                color: root.activePreset === "hybrid" ? "#311b92" : (p4Mouse.containsMouse ? "#211a36" : "#191624")
-                                border.color: root.activePreset === "hybrid" ? "#b388ff" : "#4527a0"
+                                color: root.activePreset === "hybrid" ? Theme.ink700 : (p4Mouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                                border.color: root.activePreset === "hybrid" ? Theme.paper : Theme.ink700
                                 border.width: root.activePreset === "hybrid" ? 2 : 1
 
                                 ColumnLayout {
@@ -702,19 +702,19 @@ Category {
                                             text: qsTr("Tablet + controller headphones (hybrid)")
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: root.activePreset === "hybrid" ? "#ffffff" : "#cfd8dc"
+                                            color: root.activePreset === "hybrid" ? Theme.paper : Theme.paper
                                         }
                                         Text {
                                             text: root.activePreset === "hybrid" ? qsTr("✓ ACTIVE") : ""
                                             font.pixelSize: 10
                                             font.bold: true
-                                            color: "#b388ff"
+                                            color: Theme.paper
                                         }
                                     }
                                     Text {
                                         text: qsTr("Main output through the tablet speakers and CUE pre-listening through the headphones (channels 3-4) of the controller.")
                                         font.pixelSize: 11
-                                        color: "#d1c4e9"
+                                        color: Theme.paper
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -736,8 +736,8 @@ Category {
                                 Layout.preferredHeight: Math.max(96, presetCol5.implicitHeight + 20)
                                 visible: root.usbCardCount >= 2 || root.activePreset === "decks"
                                 radius: 10
-                                color: root.activePreset === "decks" ? "#004d40" : (p5Mouse.containsMouse ? "#12302c" : "#112421")
-                                border.color: root.activePreset === "decks" ? "#1de9b6" : "#00695c"
+                                color: root.activePreset === "decks" ? Theme.ink700 : (p5Mouse.containsMouse ? Theme.ink800 : Theme.ink800)
+                                border.color: root.activePreset === "decks" ? Theme.amber : Theme.ink700
                                 border.width: root.activePreset === "decks" ? 2 : 1
 
                                 MouseArea {
@@ -767,19 +767,19 @@ Category {
                                                 text: qsTr("Two players, one deck each")
                                                 font.pixelSize: 13
                                                 font.bold: true
-                                                color: root.activePreset === "decks" ? "#ffffff" : "#cfd8dc"
+                                                color: root.activePreset === "decks" ? Theme.paper : Theme.paper
                                             }
                                             Text {
                                                 text: root.activePreset === "decks" ? qsTr("✓ ACTIVE") : ""
                                                 font.pixelSize: 10
                                                 font.bold: true
-                                                color: "#64ffda"
+                                                color: Theme.amber
                                             }
                                         }
                                         Text {
                                             text: qsTr("Two USB sound cards (e.g. two CDJs) into an external mixer: deck 1 plays through the first one and deck 2 through the second one. Set the deck of each player in its mapping settings.")
                                             font.pixelSize: 11
-                                            color: "#b2dfdb"
+                                            color: Theme.paper
                                             wrapMode: Text.WordWrap
                                             Layout.fillWidth: true
                                         }
@@ -803,8 +803,8 @@ Category {
                             Layout.preferredHeight: presetMessageText.implicitHeight + 16
                             radius: 8
                             visible: root.presetMessage.length > 0
-                            color: root.presetError ? "#3b1d1d" : "#16261c"
-                            border.color: root.presetError ? "#ef5350" : "#66bb6a"
+                            color: root.presetError ? Theme.ink800 : Theme.ink800
+                            border.color: root.presetError ? Theme.clip : Theme.amber
                             border.width: 1
 
                             Text {
@@ -815,7 +815,7 @@ Category {
                                       + (root.presetChosen && !root.presetError ? qsTr(" — press Save to apply it.") : "")
                                 wrapMode: Text.WordWrap
                                 font.pixelSize: 12
-                                color: root.presetError ? "#ffcdd2" : "#c8e6c9"
+                                color: root.presetError ? Theme.paper : Theme.paper
                             }
                         }
 
@@ -825,8 +825,8 @@ Category {
                             Layout.preferredHeight: 38
                             radius: 8
                             visible: root.activePreset === "custom"
-                            color: "#1e293b"
-                            border.color: "#38bdf8"
+                            color: Theme.hair2
+                            border.color: Theme.amber
                             border.width: 1
 
                             RowLayout {
@@ -839,13 +839,13 @@ Category {
                                     text: qsTr("Custom routing active (virtual cables in the matrix)")
                                     font.pixelSize: 12
                                     font.bold: true
-                                    color: "#38bdf8"
+                                    color: Theme.amber
                                 }
                                 Item { Layout.fillWidth: true }
                                 Text {
                                     text: qsTr("Manual configuration in use")
                                     font.pixelSize: 11
-                                    color: "#94a3b8"
+                                    color: Theme.muted
                                 }
                             }
                         }
@@ -855,8 +855,8 @@ Category {
                             Layout.fillWidth: true
                             Layout.preferredHeight: audioExplCol.implicitHeight + 16
                             radius: 8
-                            color: "#141c24"
-                            border.color: "#213144"
+                            color: Theme.ink800
+                            border.color: Theme.hair2
                             border.width: 1
 
                             ColumnLayout {
@@ -869,13 +869,13 @@ Category {
                                     text: qsTr("💡 How do I connect my speakers and headphones?")
                                     font.pixelSize: 12
                                     font.bold: true
-                                    color: "#90caf9"
+                                    color: Theme.paper
                                 }
 
                                 Text {
                                     text: qsTr("• <b>Main output (1-2)</b>: sound for the audience. Connect your speakers to the rear RCA outputs of your controller.<br>• <b>CUE pre-listening (3-4)</b>: private sound. Connect your headphones to the headphone jack of the controller.<br>• <b>Hybrid mode</b>: no external speakers? Choose <i>'Tablet + controller headphones'</i> so the music plays through the tablet and the pre-listening through your headphones.<br>• <b>Important</b>: after choosing your profile, press the blue <b>'Apply and save outputs'</b> button at the bottom.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -888,9 +888,9 @@ Category {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: engineSettingsCol.implicitHeight + 28
-                    color: "#181818"
+                    color: Theme.ink800
                     radius: 12
-                    border.color: "#2c2c2c"
+                    border.color: Theme.hair2
                     border.width: 1
 
                     ColumnLayout {
@@ -903,7 +903,7 @@ Category {
                             text: qsTr("⚙️ Audio engine, latency & quality")
                             font.pixelSize: 15
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.paper
                         }
 
                         // Grid with settings
@@ -1013,7 +1013,7 @@ Category {
                                         return qsTr("🛡️ Safe mode: maximum stability if you hear crackles or the phone is slow.");
                                     }
                                     font.pixelSize: 11
-                                    color: audioBuffer.currentIndex <= 1 ? "#64b5f6" : (audioBuffer.currentIndex <= 3 ? "#81c784" : "#ffb74d")
+                                    color: audioBuffer.currentIndex <= 1 ? Theme.paper : (audioBuffer.currentIndex <= 3 ? Theme.amber : Theme.amber)
                                 }
                             }
 
@@ -1145,7 +1145,7 @@ Category {
                                 Text {
                                     Layout.fillWidth: true
                                     wrapMode: Text.WordWrap
-                                    color: "#90a4ae"
+                                    color: Theme.muted
                                     font.pixelSize: 11
                                     text: qsTr("Mixxx drives the USB sound card directly when Android cannot use all of its channels (e.g. the headphones of a DJ controller). Changes take effect after restarting Mixxx.")
                                 }
@@ -1172,9 +1172,9 @@ Category {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: root.showAdvancedRouter ? 460 : 54
-                    color: "#181818"
+                    color: Theme.ink800
                     radius: 12
-                    border.color: "#2c2c2c"
+                    border.color: Theme.hair2
                     border.width: 1
                     clip: true
 
@@ -1192,7 +1192,7 @@ Category {
                                 text: qsTr("🔧 Advanced routing matrix (virtual cables)")
                                 font.pixelSize: 14
                                 font.bold: true
-                                color: "#b0bec5"
+                                color: Theme.muted
                             }
                             Item { Layout.fillWidth: true }
 
@@ -1200,8 +1200,8 @@ Category {
                                 width: 150
                                 height: 28
                                 radius: 6
-                                color: toggleRouterMouse.containsMouse ? "#2e3b4e" : "#222c3a"
-                                border.color: "#3f51b5"
+                                color: toggleRouterMouse.containsMouse ? Theme.hair2 : Theme.ink800
+                                border.color: Theme.amber
                                 border.width: 1
 
                                 Text {
@@ -1209,7 +1209,7 @@ Category {
                                     text: root.showAdvancedRouter ? qsTr("Hide matrix") : qsTr("Show full matrix")
                                     font.pixelSize: 11
                                     font.bold: true
-                                    color: "#90caf9"
+                                    color: Theme.paper
                                 }
 
                                 MouseArea {
@@ -1268,9 +1268,9 @@ Category {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: delaysCol.implicitHeight + 28
-                    color: "#181818"
+                    color: Theme.ink800
                     radius: 12
-                    border.color: "#2c2c2c"
+                    border.color: Theme.hair2
                     border.width: 1
 
                     ColumnLayout {
@@ -1283,7 +1283,7 @@ Category {
                             text: qsTr("Output delays (acoustic latency compensation)")
                             font.pixelSize: 15
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.paper
                         }
 
                         GridLayout {
@@ -1362,8 +1362,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#161b24"
-        border.color: "#283548"
+        color: Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
         radius: 8
 
@@ -1378,8 +1378,8 @@ Category {
                 Layout.preferredHeight: 30
                 Layout.preferredWidth: statusText.implicitWidth + 20
                 radius: 15
-                color: root.hasChanges ? "#3e2723" : "#1b5e20"
-                border.color: root.hasChanges ? "#ff9800" : "#4caf50"
+                color: root.hasChanges ? Theme.ink800 : Theme.ink700
+                border.color: root.hasChanges ? Theme.amber : Theme.amber
                 border.width: 1
 
                 Text {
@@ -1388,7 +1388,7 @@ Category {
                     text: root.hasChanges ? qsTr("● Unsaved changes") : qsTr("✓ Audio configured")
                     font.bold: true
                     font.pixelSize: 11
-                    color: root.hasChanges ? "#ffb74d" : "#81c784"
+                    color: root.hasChanges ? Theme.amber : Theme.amber
                 }
             }
 
@@ -1397,7 +1397,7 @@ Category {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 font.pixelSize: 12
-                color: "#ff5252"
+                color: Theme.clip
                 text: ""
             }
 
@@ -1405,9 +1405,9 @@ Category {
                 visible: root.hasChanges
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 130
-                activeColor: "#ff5252"
-                backgroundColor: "#2a1b1b"
-                normalColor: "#ff8a80"
+                activeColor: Theme.clip
+                backgroundColor: Theme.ink800
+                normalColor: Theme.clip
                 font.bold: true
                 font.pixelSize: 12
                 text: qsTr("Discard")
@@ -1422,8 +1422,8 @@ Category {
                 Layout.preferredHeight: 40
                 Layout.preferredWidth: 230
                 radius: 8
-                color: root.committing ? "#1565c0" : (root.hasChanges ? "#00c853" : (applyMouse.containsMouse ? "#2979ff" : "#1976d2"))
-                border.color: root.hasChanges ? "#b9f6ca" : "#64b5f6"
+                color: root.committing ? Theme.ink700 : (root.hasChanges ? Theme.amber : (applyMouse.containsMouse ? Theme.amber : Theme.amber))
+                border.color: root.hasChanges ? Theme.amber : Theme.paper
                 border.width: 1.5
 
                 RowLayout {
@@ -1433,14 +1433,14 @@ Category {
                     Text {
                         text: root.committing ? "⏳" : (root.hasChanges ? "💾" : "✓")
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
 
                     Text {
                         text: root.committing ? qsTr("Applying...") : qsTr("Apply and save outputs")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 

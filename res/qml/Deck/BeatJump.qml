@@ -275,11 +275,11 @@ Rectangle {
             id: backgroundImage
 
             anchors.fill: parent
-            color: '#2B2B2B'
+            color: Theme.hair
         }
         DropShadow {
             anchors.fill: backgroundImage
-            color: "#80000000"
+            color: Theme.ink900
             horizontalOffset: 0
             radius: 1.0
             source: backgroundImage
@@ -287,7 +287,7 @@ Rectangle {
         }
         InnerShadow {
             anchors.fill: backgroundImage
-            color: "#353535"
+            color: Theme.hair2
             horizontalOffset: -0
             radius: 1
             samples: 16

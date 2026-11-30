@@ -1,7 +1,8 @@
 import "Theme"
 import QtQuick
 
-// DJ Sayan logo: donut record + wordmark, drawn at any size from rectangles.
+// DJ Sayan mark: a record, drawn as three rings, plus the wordmark.
+// One accent only: the amber ring. The name stays paper and muted.
 Item {
     id: root
 
@@ -11,7 +12,6 @@ Item {
     implicitHeight: root.size
     implicitWidth: root.showWordmark ? root.size + 7 + wordmark.implicitWidth : root.size
 
-    // Donut: 66 px grid scaled to size
     Item {
         id: donut
 
@@ -19,88 +19,63 @@ Item {
         height: root.size
         width: root.size
 
-        Item {
+        // The disc.
+        Rectangle {
+            anchors.fill: parent
+            border.color: Theme.hair2
+            border.width: 1.5
+            color: Theme.ink800
+            radius: width / 2
+        }
+
+        // The one accent: a thin amber groove.
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: Math.max(3, root.size * 0.12)
+            border.color: Theme.amber
+            border.width: Math.max(1.5, root.size * 0.07)
+            color: "transparent"
+            radius: width / 2
+        }
+
+        // Label and spindle.
+        Rectangle {
             anchors.centerIn: parent
-            height: 66
-            scale: root.size / 66
-            width: 66
+            border.color: Theme.hair
+            border.width: 1
+            color: Theme.ink900
+            height: width
+            radius: width / 2
+            width: root.size * 0.42
 
-            // Golden dough ring
-            Rectangle {
-                anchors.fill: parent
-                border.color: "#b3722d"
-                border.width: 2
-                color: "#d5944a"
-                radius: 33
-            }
-            // Pink glaze
             Rectangle {
                 anchors.centerIn: parent
-                border.color: "#ff99ca"
-                border.width: 1.5
-                color: "#e63380"
-                height: 56
-                radius: 28
-                width: 56
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    border.color: "#ba1b5c"
-                    border.width: 1
-                    color: "transparent"
-                    height: 44
-                    radius: 22
-                    width: 44
-                }
-                Rectangle { color: "#0091ff"; height: 3; radius: 1.5; rotation: -22; width: 8; x: 24; y: 5 }
-                Rectangle { color: "#ffffff"; height: 3; radius: 1.5; rotation: 35; width: 8; x: 41; y: 15 }
-                Rectangle { color: "#ffb300"; height: 3; radius: 1.5; rotation: -40; width: 8; x: 42; y: 34 }
-                Rectangle { color: "#ff6b57"; height: 3; radius: 1.5; rotation: 15; width: 8; x: 25; y: 46 }
-                Rectangle { color: "#7cfc00"; height: 3; radius: 1.5; rotation: 48; width: 8; x: 8; y: 35 }
-                Rectangle { color: "#ffffff"; height: 3; radius: 1.5; rotation: -32; width: 8; x: 9; y: 15 }
-            }
-            // Record label and spindle hole
-            Rectangle {
-                anchors.centerIn: parent
-                border.color: "#2c2e34"
-                border.width: 1.5
-                color: "#1b1c20"
-                height: 26
-                radius: 13
-                width: 26
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    border.color: "#cfd4dc"
-                    border.width: 1.5
-                    color: "#0e1117"
-                    height: 6
-                    radius: 3
-                    width: 6
-                }
+                color: Theme.amber
+                height: width
+                radius: width / 2
+                width: root.size * 0.13
             }
         }
     }
 
-    // DJ in white, SAYAN in the glaze pink
     Row {
         id: wordmark
 
         anchors.left: donut.right
         anchors.leftMargin: 7
         anchors.verticalCenter: parent.verticalCenter
-        spacing: root.size * 0.12
+        spacing: root.size * 0.14
         visible: root.showWordmark
 
         Text {
-            color: Theme.textColor
+            color: Theme.muted
             font.bold: true
             font.letterSpacing: root.size * 0.08
             font.pixelSize: root.size * 0.5
             text: "DJ"
         }
         Text {
-            color: "#ff4fa8"
+            color: Theme.paper
             font.bold: true
             font.letterSpacing: root.size * 0.08
             font.pixelSize: root.size * 0.5

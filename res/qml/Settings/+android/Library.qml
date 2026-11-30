@@ -141,7 +141,7 @@ Category {
                 Layout.preferredHeight: localCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 ColumnLayout {
@@ -167,8 +167,8 @@ Category {
                             Layout.preferredHeight: 24
                             Layout.preferredWidth: scannerStatusText.implicitWidth + 16
                             radius: 12
-                            color: root.isScanning ? "#ff910022" : "#00e67622"
-                            border.color: root.isScanning ? "#ff9100" : "#00e676"
+                            color: root.isScanning ? "#33F2A63B" : "#22F2A63B"
+                            border.color: root.isScanning ? Theme.amber : Theme.amber
                             border.width: 1
 
                             Text {
@@ -176,7 +176,7 @@ Category {
                                 anchors.centerIn: parent
                                 font.pixelSize: 11
                                 font.bold: true
-                                color: root.isScanning ? "#ff9100" : "#00e676"
+                                color: root.isScanning ? Theme.amber : Theme.amber
                                 text: root.isScanning ? qsTr("🔄 Scanning...") : qsTr("✔ Collection ready")
                             }
                         }
@@ -185,7 +185,7 @@ Category {
                     Text {
                         text: qsTr("Choose the folders on your device where you keep your music. Mixxx will watch them and index the tracks it finds automatically.")
                         font.pixelSize: 11
-                        color: "#90a4ae"
+                        color: Theme.muted
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -195,7 +195,7 @@ Category {
                         text: qsTr("Folders currently added:")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#b0bec5"
+                        color: Theme.muted
                     }
 
                     ColumnLayout {
@@ -208,9 +208,9 @@ Category {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 48
-                                color: "#161b24"
+                                color: Theme.ink800
                                 radius: 6
-                                border.color: "#283344"
+                                border.color: Theme.ink700
                                 border.width: 1
 
                                 RowLayout {
@@ -232,7 +232,7 @@ Category {
                                             text: modelData.path
                                             font.bold: true
                                             font.pixelSize: 12
-                                            color: "#ffffff"
+                                            color: Theme.paper
                                             elide: Text.ElideMiddle
                                             Layout.fillWidth: true
                                         }
@@ -241,16 +241,16 @@ Category {
                                             text: qsTr("%1 tracks indexed").arg(modelData.trackCount || 0) +
                                                   (modelData.totalSecond > 0 ? " • " + qsTr("%1 min").arg(Math.round(modelData.totalSecond / 60)) : "")
                                             font.pixelSize: 10
-                                            color: "#D85486"
+                                            color: Theme.amber
                                         }
                                     }
 
                                     Skin.Button {
                                         Layout.preferredHeight: 30
                                         Layout.preferredWidth: 80
-                                        activeColor: "#ff5252"
-                                        backgroundColor: "#421e24"
-                                        normalColor: "#ff8a80"
+                                        activeColor: Theme.clip
+                                        backgroundColor: Theme.ink800
+                                        normalColor: Theme.clip
                                         font.bold: true
                                         font.pixelSize: 10
                                         text: qsTr("🗑 Remove")
@@ -266,7 +266,7 @@ Category {
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 42
-                            color: "#1c212c"
+                            color: Theme.ink800
                             radius: 6
                             visible: !root.sourcesList || root.sourcesList.length === 0
 
@@ -276,7 +276,7 @@ Category {
                                 Text {
                                     text: qsTr("⚠️ No folders added yet. Use the buttons below to add one.")
                                     font.pixelSize: 11
-                                    color: "#ffb74d"
+                                    color: Theme.amber
                                 }
                             }
                         }
@@ -287,7 +287,7 @@ Category {
                         text: qsTr("Shortcuts (standard Android locations):")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#b0bec5"
+                        color: Theme.muted
                     }
 
                     Flow {
@@ -297,9 +297,9 @@ Category {
                         Skin.Button {
                             height: 32
                             width: 170
-                            activeColor: "#D85486"
-                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Music") ? "#004d40" : "#1a2533"
-                            normalColor: root.isFolderAdded("/storage/emulated/0/Music") ? "#00e676" : "#ffffff"
+                            activeColor: Theme.amber
+                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Music") ? Theme.ink700 : Theme.ink800
+                            normalColor: root.isFolderAdded("/storage/emulated/0/Music") ? Theme.amber : Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: (root.isFolderAdded("/storage/emulated/0/Music") ? "✔ " : "➕ ") + qsTr("🎵 Music (/sdcard)")
@@ -311,9 +311,9 @@ Category {
                         Skin.Button {
                             height: 32
                             width: 180
-                            activeColor: "#D85486"
-                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Download") ? "#004d40" : "#1a2533"
-                            normalColor: root.isFolderAdded("/storage/emulated/0/Download") ? "#00e676" : "#ffffff"
+                            activeColor: Theme.amber
+                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Download") ? Theme.ink700 : Theme.ink800
+                            normalColor: root.isFolderAdded("/storage/emulated/0/Download") ? Theme.amber : Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: (root.isFolderAdded("/storage/emulated/0/Download") ? "✔ " : "➕ ") + qsTr("📥 Downloads (/Download)")
@@ -325,9 +325,9 @@ Category {
                         Skin.Button {
                             height: 32
                             width: 160
-                            activeColor: "#D85486"
-                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Mixxx") ? "#004d40" : "#1a2533"
-                            normalColor: root.isFolderAdded("/storage/emulated/0/Mixxx") ? "#00e676" : "#ffffff"
+                            activeColor: Theme.amber
+                            backgroundColor: root.isFolderAdded("/storage/emulated/0/Mixxx") ? Theme.ink700 : Theme.ink800
+                            normalColor: root.isFolderAdded("/storage/emulated/0/Mixxx") ? Theme.amber : Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: (root.isFolderAdded("/storage/emulated/0/Mixxx") ? "✔ " : "➕ ") + "💽 Mixxx DJ (/Mixxx)"
@@ -345,9 +345,9 @@ Category {
                         Skin.Button {
                             Layout.preferredHeight: 36
                             Layout.preferredWidth: 220
-                            activeColor: "#00ffff"
-                            backgroundColor: root.showFolderBrowser ? "#00363a" : "#263238"
-                            normalColor: "#D85486"
+                            activeColor: Theme.amber
+                            backgroundColor: root.showFolderBrowser ? Theme.ink700 : Theme.ink800
+                            normalColor: Theme.amber
                             font.bold: true
                             font.pixelSize: 11
                             text: root.showFolderBrowser ? qsTr("▲ Hide browser") : qsTr("📂 Browse / other folder...")
@@ -362,9 +362,9 @@ Category {
                         Skin.Button {
                             Layout.preferredHeight: 36
                             Layout.preferredWidth: 190
-                            activeColor: "#D85486"
-                            backgroundColor: "#1565c0"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.amber
+                            backgroundColor: Theme.ink700
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: qsTr("🔄 Rescan music")
@@ -381,9 +381,9 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.preferredHeight: browserCol.implicitHeight + 20
-                        color: "#111620"
+                        color: Theme.ink800
                         radius: 6
-                        border.color: "#D8548644"
+                        border.color: "#44F2A63B"
                         border.width: 1
                         visible: root.showFolderBrowser
 
@@ -397,7 +397,7 @@ Category {
                                 text: qsTr("🔍 Device folder browser:")
                                 font.bold: true
                                 font.pixelSize: 12
-                                color: "#D85486"
+                                color: Theme.amber
                             }
 
                             // Current path display with Back/Up button
@@ -408,9 +408,9 @@ Category {
                                 Skin.Button {
                                     Layout.preferredHeight: 32
                                     Layout.preferredWidth: 80
-                                    activeColor: "#00ffff"
-                                    backgroundColor: "#1c2a38"
-                                    normalColor: "#ffffff"
+                                    activeColor: Theme.amber
+                                    backgroundColor: Theme.ink800
+                                    normalColor: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 11
                                     text: qsTr("⬆ Up")
@@ -427,9 +427,9 @@ Category {
                                         required property var modelData
 
                                         Layout.preferredHeight: 32
-                                        activeColor: "#00ffff"
-                                        backgroundColor: "#1c2a38"
-                                        normalColor: "#ffffff"
+                                        activeColor: Theme.amber
+                                        backgroundColor: Theme.ink800
+                                        normalColor: Theme.paper
                                         font.bold: true
                                         font.pixelSize: 11
                                         text: "💾 " + modelData.label
@@ -445,12 +445,12 @@ Category {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 32
                                     text: root.currentBrowserPath
-                                    color: "#ffffff"
+                                    color: Theme.onAmber
                                     font.pixelSize: 11
                                     background: Rectangle {
-                                        color: "#18222d"
+                                        color: Theme.ink800
                                         radius: 4
-                                        border.color: pathInputField.activeFocus ? "#00ffff" : "#37474f"
+                                        border.color: pathInputField.activeFocus ? Theme.amber : Theme.hair2
                                         border.width: 1
                                     }
                                     onAccepted: {
@@ -464,7 +464,7 @@ Category {
                             Text {
                                 text: qsTr("Subfolders in this location (tap to open):")
                                 font.pixelSize: 10
-                                color: "#90a4ae"
+                                color: Theme.muted
                             }
 
                             Flow {
@@ -478,8 +478,8 @@ Category {
                                         height: 28
                                         width: dirLabel.implicitWidth + 20
                                         radius: 4
-                                        color: "#1e293b"
-                                        border.color: "#334155"
+                                        color: Theme.hair2
+                                        border.color: Theme.hair2
                                         border.width: 1
 
                                         RowLayout {
@@ -489,7 +489,7 @@ Category {
                                             Text {
                                                 id: dirLabel
                                                 text: modelData
-                                                color: "#e2e8f0"
+                                                color: Theme.onAmber
                                                 font.pixelSize: 11
                                             }
                                         }
@@ -507,7 +507,7 @@ Category {
                                     visible: !root.subDirectoriesList || root.subDirectoriesList.length === 0
                                     text: qsTr("(No more subfolders)")
                                     font.pixelSize: 10
-                                    color: "#64748b"
+                                    color: Theme.muted2
                                 }
                             }
 
@@ -519,9 +519,9 @@ Category {
                                 Skin.Button {
                                     Layout.preferredHeight: 34
                                     Layout.fillWidth: true
-                                    activeColor: "#00e676"
-                                    backgroundColor: "#004d40"
-                                    normalColor: "#ffffff"
+                                    activeColor: Theme.amber
+                                    backgroundColor: Theme.ink700
+                                    normalColor: Theme.paper
                                     font.bold: true
                                     font.pixelSize: 11
                                     text: qsTr("✔ Add '%1' to the library").arg(root.currentBrowserPath)
@@ -534,9 +534,9 @@ Category {
                                 Skin.Button {
                                     Layout.preferredHeight: 34
                                     Layout.preferredWidth: 90
-                                    activeColor: "#ff5252"
-                                    backgroundColor: "#2c3440"
-                                    normalColor: "#b0bec5"
+                                    activeColor: Theme.clip
+                                    backgroundColor: Theme.ink800
+                                    normalColor: Theme.muted
                                     font.pixelSize: 11
                                     text: qsTr("Close")
                                     onClicked: {
@@ -555,7 +555,7 @@ Category {
                 Layout.preferredHeight: streamingCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 ColumnLayout {
@@ -568,14 +568,14 @@ Category {
                         text: qsTr("☁️ Streaming storage & cache")
                         font.bold: true
                         font.pixelSize: 14
-                        color: "#D85486"
+                        color: Theme.amber
                         Layout.fillWidth: true
                     }
 
                     Text {
                         text: qsTr("Tracks played from streaming platforms (Navidrome, Audius, SoundCloud, Tidal) are stored locally so playback continues without dropouts even if the internet connection is lost.")
                         font.pixelSize: 11
-                        color: "#90a4ae"
+                        color: Theme.muted
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -587,9 +587,9 @@ Category {
                         Rectangle {
                             Layout.preferredHeight: 40
                             Layout.fillWidth: true
-                            color: "#181b24"
+                            color: Theme.ink800
                             radius: 6
-                            border.color: "#292f3d"
+                            border.color: Theme.hair2
                             border.width: 1
 
                             RowLayout {
@@ -600,7 +600,7 @@ Category {
                                 Text {
                                     text: qsTr("💾 Space used:")
                                     font.pixelSize: 12
-                                    color: "#b0bec5"
+                                    color: Theme.muted
                                 }
 
                                 Text {
@@ -613,14 +613,14 @@ Category {
                                     }
                                     font.bold: true
                                     font.pixelSize: 13
-                                    color: "#00e676"
+                                    color: Theme.amber
                                 }
 
                                 // Shortened to the space left next to the size
                                 Text {
                                     text: qsTr("Path: %1").arg(Mixxx.StreamingManager ? Mixxx.StreamingManager.cacheDirectory : "")
                                     font.pixelSize: 10
-                                    color: "#607d8b"
+                                    color: Theme.muted2
                                     elide: Text.ElideMiddle
                                     horizontalAlignment: Text.AlignRight
                                     Layout.fillWidth: true
@@ -631,9 +631,9 @@ Category {
                         Skin.Button {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 150
-                            activeColor: "#ff5252"
-                            backgroundColor: "#421e24"
-                            normalColor: "#ff8a80"
+                            activeColor: Theme.clip
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.clip
                             font.bold: true
                             text: qsTr("🗑️ Clear cache")
                             onClicked: {
@@ -652,7 +652,7 @@ Category {
                 Layout.preferredHeight: backupCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 ColumnLayout {
@@ -665,14 +665,14 @@ Category {
                         text: qsTr("💾 Library backup")
                         font.bold: true
                         font.pixelSize: 14
-                        color: "#D85486"
+                        color: Theme.amber
                         Layout.fillWidth: true
                     }
 
                     Text {
                         text: qsTr("Saves the library (tracks, BPM, key, cues, playlists, crates and history) and the settings to %1. That folder is kept when Mixxx is uninstalled or its data is cleared, so a backup can be restored afterwards.").arg(Mixxx.MobileLibrary.backupDirectory)
                         font.pixelSize: 11
-                        color: "#90a4ae"
+                        color: Theme.muted
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -684,9 +684,9 @@ Category {
                         Skin.Button {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 170
-                            activeColor: "#00e676"
-                            backgroundColor: "#1b3a2a"
-                            normalColor: "#69f0ae"
+                            activeColor: Theme.amber
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.amber
                             font.bold: true
                             text: qsTr("💾 Back up now")
                             onClicked: {
@@ -701,7 +701,7 @@ Category {
                             Layout.fillWidth: true
                             text: root.backupMessage
                             font.pixelSize: 11
-                            color: root.backupError ? "#ff8a80" : "#69f0ae"
+                            color: root.backupError ? Theme.clip : Theme.amber
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -710,7 +710,7 @@ Category {
                         visible: root.backupList.length === 0
                         text: qsTr("No backups yet.")
                         font.pixelSize: 11
-                        color: "#607d8b"
+                        color: Theme.muted2
                     }
 
                     Repeater {
@@ -734,9 +734,9 @@ Category {
                             Skin.Button {
                                 Layout.preferredHeight: 36
                                 Layout.preferredWidth: 130
-                                activeColor: "#ffab40"
-                                backgroundColor: "#3a2a14"
-                                normalColor: "#ffd180"
+                                activeColor: Theme.amber
+                                backgroundColor: Theme.ink800
+                                normalColor: Theme.paper
                                 font.bold: true
                                 text: qsTr("Restore")
                                 onClicked: {
@@ -762,7 +762,7 @@ Category {
                 Layout.preferredHeight: driveBackupCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 Connections {
@@ -784,14 +784,14 @@ Category {
                         text: qsTr("🎛 Rekordbox stick backup")
                         font.bold: true
                         font.pixelSize: 14
-                        color: "#D85486"
+                        color: Theme.amber
                         Layout.fillWidth: true
                     }
 
                     Text {
                         text: qsTr("Copies the Rekordbox export of a USB stick (playlists, analysis and tracks) to %1/<name>. The copy appears under Rekordbox in the library like the stick itself, also when the stick is not plugged in. Backing up the stick again only copies what changed, and deletes what was removed from the stick.").arg("/storage/emulated/0/Music/Mixxx/Rekordbox")
                         font.pixelSize: 11
-                        color: "#90a4ae"
+                        color: Theme.muted
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -804,9 +804,9 @@ Category {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 170
                             enabled: !Mixxx.MobileLibrary.rekordboxDrivesLoading
-                            activeColor: "#D85486"
-                            backgroundColor: "#14303a"
-                            normalColor: "#80deea"
+                            activeColor: Theme.amber
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.paper
                             font.bold: true
                             text: Mixxx.MobileLibrary.rekordboxDrivesLoading ? qsTr("Looking…") : qsTr("🔍 Find sticks")
                             onClicked: {
@@ -820,7 +820,7 @@ Category {
                             visible: !Mixxx.MobileLibrary.rekordboxDrivesLoading && Mixxx.MobileLibrary.rekordboxDrives.length === 0
                             text: qsTr("Plug in a stick and tap Find sticks.")
                             font.pixelSize: 11
-                            color: "#607d8b"
+                            color: Theme.muted2
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -851,9 +851,9 @@ Category {
                                 Layout.preferredHeight: 40
                                 Layout.preferredWidth: 130
                                 enabled: !Mixxx.MobileLibrary.driveBackupRunning && driveBackupName.text.trim().length > 0
-                                activeColor: "#00e676"
-                                backgroundColor: "#1b3a2a"
-                                normalColor: "#69f0ae"
+                                activeColor: Theme.amber
+                                backgroundColor: Theme.ink800
+                                normalColor: Theme.amber
                                 font.bold: true
                                 text: qsTr("BACK UP")
                                 onClicked: {
@@ -891,9 +891,9 @@ Category {
                         Skin.Button {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 130
-                            activeColor: "#ff8a80"
-                            backgroundColor: "#3a1b1b"
-                            normalColor: "#ff8a80"
+                            activeColor: Theme.clip
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.clip
                             font.bold: true
                             text: qsTr("STOP")
                             onClicked: Mixxx.MobileLibrary.cancelDriveBackup()
@@ -905,7 +905,7 @@ Category {
                         visible: driveBackupCard.message.length > 0
                         text: driveBackupCard.message
                         font.pixelSize: 11
-                        color: driveBackupCard.messageIsError ? "#ff8a80" : "#69f0ae"
+                        color: driveBackupCard.messageIsError ? Theme.clip : Theme.amber
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -917,7 +917,7 @@ Category {
                 Layout.preferredHeight: searchCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 ColumnLayout {
@@ -957,7 +957,7 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#282c37"
+                        color: Theme.hair2
                     }
 
                     RowLayout {
@@ -988,7 +988,7 @@ Category {
                 Layout.preferredHeight: analysisCol.implicitHeight + 24
                 color: Theme.darkGray3
                 radius: 8
-                border.color: "#303440"
+                border.color: Theme.ink700
                 border.width: 1
 
                 ColumnLayout {
@@ -1001,14 +1001,14 @@ Category {
                         text: qsTr("⚡ Collection pre-analysis (BPM & Camelot key)")
                         font.bold: true
                         font.pixelSize: 14
-                        color: "#D85486"
+                        color: Theme.amber
                         Layout.fillWidth: true
                     }
 
                     Text {
                         text: qsTr("Calculates the BPM, beatgrid and musical key of your tracks in the background. Pre-analyzed tracks load instantly and the harmonic assistant can highlight compatible tracks.")
                         font.pixelSize: 11
-                        color: "#90a4ae"
+                        color: Theme.muted
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -1022,9 +1022,9 @@ Category {
                             Layout.preferredHeight: 38
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
-                            activeColor: "#00e676"
-                            backgroundColor: "#004d40"
-                            normalColor: "#ffffff"
+                            activeColor: Theme.amber
+                            backgroundColor: Theme.ink700
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: qsTr("⚡ Analyze tracks without BPM/key")
@@ -1039,9 +1039,9 @@ Category {
                             Layout.preferredHeight: 38
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
-                            activeColor: "#ff9100"
-                            backgroundColor: "#263238"
-                            normalColor: "#ffe082"
+                            activeColor: Theme.amber
+                            backgroundColor: Theme.ink800
+                            normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 11
                             text: qsTr("🔄 Re-analyze the whole collection")
@@ -1060,8 +1060,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.ink800
+        border.color: Theme.hair2
         border.width: 1
         radius: 8
 
@@ -1075,8 +1075,8 @@ Category {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: statusRow.implicitWidth + 24
                 radius: 17
-                color: root.isScanning ? "#332200" : (root.dirty ? "#332200" : "#0d2b1a")
-                border.color: root.isScanning ? "#ffb300" : (root.dirty ? "#ffb300" : "#00c853")
+                color: root.isScanning ? Theme.ink800 : (root.dirty ? Theme.ink800 : Theme.ink800)
+                border.color: root.isScanning ? Theme.amber : (root.dirty ? Theme.amber : Theme.amber)
                 border.width: 1
 
                 RowLayout {
@@ -1087,13 +1087,13 @@ Category {
                         text: root.isScanning ? "⏳" : (root.dirty ? "●" : "✓")
                         font.bold: true
                         font.pixelSize: 13
-                        color: (root.isScanning || root.dirty) ? "#ffb300" : "#00e676"
+                        color: (root.isScanning || root.dirty) ? Theme.amber : Theme.amber
                     }
                     Text {
                         text: root.isScanning ? qsTr("Scanning...") : (root.dirty ? qsTr("Unsaved changes") : qsTr("Collection ready"))
                         font.bold: true
                         font.pixelSize: 12
-                        color: (root.isScanning || root.dirty) ? "#ffe082" : "#b9f6ca"
+                        color: (root.isScanning || root.dirty) ? Theme.paper : Theme.amber
                     }
                 }
             }
@@ -1105,8 +1105,8 @@ Category {
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 160
                 radius: 6
-                color: rescanMouse.pressed ? "#1565c0" : (rescanMouse.containsMouse ? "#1e88e5" : "#0d47a1")
-                border.color: "#64b5f6"
+                color: rescanMouse.pressed ? Theme.ink700 : (rescanMouse.containsMouse ? Theme.amber : Theme.ink700)
+                border.color: Theme.paper
                 border.width: 1
 
                 RowLayout {
@@ -1117,7 +1117,7 @@ Category {
                         text: root.isScanning ? qsTr("Scanning...") : qsTr("Scan tracks")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 
@@ -1141,8 +1141,8 @@ Category {
                 Layout.preferredWidth: 110
                 radius: 6
                 visible: root.dirty
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.hair2 : (discardMouse.containsMouse ? Theme.ink700 : Theme.ink800)
+                border.color: Theme.hair2
                 border.width: 1
 
                 Text {
@@ -1150,7 +1150,7 @@ Category {
                     text: qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.paper
                 }
 
                 MouseArea {
@@ -1171,9 +1171,9 @@ Category {
                 Layout.preferredWidth: 220
                 radius: 6
                 color: root.dirty
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00e676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: root.dirty ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.amber : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                       : (saveMouse.pressed ? Theme.ink700 : (saveMouse.containsMouse ? Theme.amber : Theme.amber))
+                border.color: root.dirty ? Theme.amber : Theme.paper
                 border.width: 1.5
 
                 RowLayout {
@@ -1183,14 +1183,14 @@ Category {
                     Text {
                         text: root.dirty ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
 
                     Text {
                         text: root.dirty ? qsTr("Save library") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.paper
                     }
                 }
 
@@ -1219,9 +1219,9 @@ Category {
         padding: 18
 
         background: Rectangle {
-            color: "#181b24"
+            color: Theme.ink800
             radius: 10
-            border.color: "#ffab40"
+            border.color: Theme.amber
             border.width: 1
         }
 
@@ -1241,7 +1241,7 @@ Category {
                 Layout.fillWidth: true
                 text: qsTr("The waveforms, keys and the rest of the analysis are done again in the background. You can keep the beatgrids or analyze them again too.")
                 font.pixelSize: 12
-                color: "#b0bec5"
+                color: Theme.muted
                 wrapMode: Text.WordWrap
             }
 
@@ -1249,7 +1249,7 @@ Category {
                 Layout.fillWidth: true
                 text: qsTr("⚠ Analyzing the beatgrids again replaces the ones you corrected by hand, unless you locked them. Locked beatgrids and those of Rekordbox are always kept.")
                 font.pixelSize: 12
-                color: "#ffcc80"
+                color: Theme.paper
                 wrapMode: Text.WordWrap
             }
 
@@ -1271,9 +1271,9 @@ Category {
                 Skin.Button {
                     Layout.preferredHeight: 40
                     Layout.preferredWidth: 170
-                    activeColor: "#ffffff"
-                    backgroundColor: "#1e5f3a"
-                    normalColor: "#ffffff"
+                    activeColor: Theme.paper
+                    backgroundColor: Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("KEEP BEATGRIDS")
                     onClicked: {
@@ -1285,9 +1285,9 @@ Category {
                 Skin.Button {
                     Layout.preferredHeight: 40
                     Layout.preferredWidth: 170
-                    activeColor: "#ffab40"
-                    backgroundColor: "#3a2a14"
-                    normalColor: "#ffd180"
+                    activeColor: Theme.amber
+                    backgroundColor: Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("ALSO BEATGRIDS")
                     onClicked: {
@@ -1318,9 +1318,9 @@ Category {
         }
 
         background: Rectangle {
-            color: "#181b24"
+            color: Theme.ink800
             radius: 10
-            border.color: "#ffab40"
+            border.color: Theme.amber
             border.width: 1
         }
 
@@ -1340,7 +1340,7 @@ Category {
                 Layout.fillWidth: true
                 text: qsTr("Your current library and settings are replaced by the backup (a copy of them is kept). Mixxx closes; open it again to finish.")
                 font.pixelSize: 12
-                color: "#b0bec5"
+                color: Theme.muted
                 wrapMode: Text.WordWrap
             }
 
@@ -1350,7 +1350,7 @@ Category {
                 Layout.fillWidth: true
                 visible: text.length > 0
                 font.pixelSize: 12
-                color: restorePopup.restoring ? "#69f0ae" : "#ff8a80"
+                color: restorePopup.restoring ? Theme.amber : Theme.clip
                 wrapMode: Text.WordWrap
             }
 
@@ -1373,9 +1373,9 @@ Category {
                 Skin.Button {
                     Layout.preferredHeight: 40
                     Layout.preferredWidth: 150
-                    activeColor: "#ffab40"
-                    backgroundColor: "#3a2a14"
-                    normalColor: "#ffd180"
+                    activeColor: Theme.amber
+                    backgroundColor: Theme.ink800
+                    normalColor: Theme.paper
                     font.bold: true
                     text: qsTr("Restore")
                     onClicked: {

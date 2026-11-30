@@ -13,8 +13,8 @@ Item {
     // between the two decks instead of a horizontal strip below them.
     property bool columnLayout: false
 
-    readonly property color deck1Accent: Theme.libraryDeck1Background
-    readonly property color deck2Accent: Theme.libraryDeck2Background
+    readonly property color deck1Accent: Theme.muted
+    readonly property color deck2Accent: Theme.muted
 
     implicitHeight: columnLayout ? 420 : 132
     implicitWidth: columnLayout ? 300 : 320
@@ -22,8 +22,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#11141b"
-        border.color: "#252b36"
+        color: Theme.ink900
+        border.color: Theme.hair
         border.width: 1
     }
 
@@ -57,7 +57,7 @@ Item {
             Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 1
-                color: "#303744"
+                color: Theme.hair2
             }
 
             ChannelStrip {
@@ -81,7 +81,7 @@ Item {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 height: 1
-                color: "#252b36"
+                color: Theme.hair
             }
 
             RowLayout {
@@ -172,9 +172,9 @@ Item {
                     anchors.bottom: parent.bottom
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottomMargin: 2
-                    color: "#9aa4b3"
+                    color: Theme.muted
                     font.bold: true
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontMicro
                     text: "XF"
                 }
             }
@@ -197,12 +197,41 @@ Item {
         required property string label
         spacing: 5
 
+        // Level meter: the strip's only live element, so it keeps the accent.
+        Item {
+            Layout.fillHeight: true
+            Layout.preferredWidth: 4
+
+            Mixxx.ControlProxy {
+                id: stripMeter
+
+                group: strip.group
+                key: "VuMeter"
+                updateInterval: 50
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                color: Theme.ink900
+                radius: 2
+            }
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: Theme.amber
+                height: Math.max(0, Math.min(1, stripMeter.parameter)) * parent.height
+                radius: 2
+                width: 3
+            }
+        }
+
         Rectangle {
             Layout.fillHeight: true
             Layout.preferredWidth: 28
-            color: "#171b23"
+            color: Theme.ink800
             radius: 5
-            border.color: "#303744"
+            border.color: Theme.hair2
 
             Text {
                 anchors.top: parent.top
@@ -210,7 +239,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: strip.accent
                 font.bold: true
-                font.pixelSize: 9
+                font.pixelSize: Theme.fontMicro
                 text: strip.label
             }
 
@@ -258,9 +287,9 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    color: "#9aa4b3"
+                    color: Theme.muted
                     font.bold: true
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontMicro
                     text: modelData.label
                 }
             }
@@ -281,8 +310,38 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             color: column.accent
             font.bold: true
-            font.pixelSize: 10
+            font.pixelSize: Theme.fontLabel
             text: column.label
+        }
+
+        // Landscape column has no width for a bar beside the fader, so the
+        // level sits under the channel digit.
+        Item {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 4
+
+            Mixxx.ControlProxy {
+                id: columnMeter
+
+                group: column.group
+                key: "VuMeter"
+                updateInterval: 50
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                color: Theme.ink900
+                radius: 2
+            }
+
+            Rectangle {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                color: Theme.amber
+                height: 3
+                radius: 2
+                width: Math.max(0, Math.min(1, columnMeter.parameter)) * parent.width
+            }
         }
 
         RowLayout {
@@ -313,9 +372,9 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        color: "#9aa4b3"
+                        color: Theme.muted
                         font.bold: true
-                        font.pixelSize: 8
+                        font.pixelSize: Theme.fontMicro
                         text: modelData.label
                     }
                 }

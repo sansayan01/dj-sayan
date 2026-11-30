@@ -363,7 +363,7 @@ Rectangle {
         width: Math.min(320, Overlay.overlay ? Overlay.overlay.width - 24 : 320)
 
         Overlay.modal: Rectangle {
-            color: "#99000000"
+            color: Theme.ink900
         }
         background: Rectangle {
             border.color: Theme.darkGray3
@@ -472,7 +472,7 @@ Rectangle {
         width: Math.min(340, Overlay.overlay ? Overlay.overlay.width - 24 : 340)
 
         Overlay.modal: Rectangle {
-            color: "#99000000"
+            color: Theme.ink900
         }
         background: Rectangle {
             border.color: Theme.darkGray3

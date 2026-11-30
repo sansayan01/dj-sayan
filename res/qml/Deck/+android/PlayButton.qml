@@ -5,77 +5,74 @@ import QtQuick.Controls 2.12
 import ".." as Skin
 import "../Theme"
 
+// PLAY. The one filled control on the deck: amber while the deck runs,
+// ink with a paper triangle while it waits, muted when nothing is loaded.
 Skin.ControlButton {
     id: root
 
     property bool minimized: false
 
-    activeColor: "#00e676"
     key: "play"
     toggleable: trackLoadedControl.value == 1
+    armedFilled: true
 
     contentItem: Item {
         id: content
 
-        Shape {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: parent.top
-            anchors.topMargin: 4
-            antialiasing: true
-            height: 28
-            layer.enabled: true
-            layer.samples: 4
-            visible: !root.minimized
-            width: 26
+        anchors.fill: parent
 
-            ShapePath {
-                capStyle: ShapePath.RoundCap
-                fillColor: root.value > 0 ? "#00e676" : (trackLoadedControl.value > 0 ? "#ffffff" : Theme.buttonDisableColor)
-                fillRule: ShapePath.WindingFill
-                startX: 4
-                startY: 0
-                strokeColor: 'transparent'
+        Column {
+            anchors.centerIn: parent
+            spacing: root.minimized ? 0 : 5
 
-                PathLine {
-                    x: 24
-                    y: 14
-                }
-                PathLine {
-                    x: 4
-                    y: 28
-                }
-                PathLine {
-                    x: 4
-                    y: 0
-                }
-            }
-        }
-        Label {
-            id: label
+            // Fixed box so the triangle stays centred over the label.
+            Item {
+                height: 24
+                width: Math.max(22, playLabel.implicitWidth)
 
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 4
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: root.value > 0 ? "#00e676" : (trackLoadedControl.value > 0 ? "#ffffff" : "#626262")
-            font.bold: true
-            font.capitalization: Font.AllUppercase
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.buttonFontPixelSize
-            horizontalAlignment: Text.AlignHCenter
-            text: "Play"
-            verticalAlignment: Text.AlignVCenter
+                Shape {
+                    anchors.centerIn: parent
+                    antialiasing: true
+                    height: 24
+                    layer.enabled: true
+                    layer.samples: 4
+                    width: 22
 
-            states: [
-                State {
-                    when: root.minimized
+                    ShapePath {
+                        capStyle: ShapePath.RoundCap
+                        fillColor: root.highlight ? Theme.onAmber : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
+                        fillRule: ShapePath.WindingFill
+                        startX: 1
+                        startY: 1
+                        strokeColor: "transparent"
 
-                    AnchorChanges {
-                        anchors.bottom: undefined
-                        anchors.verticalCenter: content.verticalCenter
-                        target: label
+                        PathLine {
+                            x: 20
+                            y: 12
+                        }
+                        PathLine {
+                            x: 1
+                            y: 23
+                        }
+                        PathLine {
+                            x: 1
+                            y: 1
+                        }
                     }
                 }
-            ]
+            }
+
+            Text {
+                id: playLabel
+
+                color: root.highlight ? Theme.onAmber : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
+                font.bold: true
+                font.capitalization: Font.AllUppercase
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontMicro
+                text: qsTr("Play")
+                visible: !root.minimized
+            }
         }
     }
 

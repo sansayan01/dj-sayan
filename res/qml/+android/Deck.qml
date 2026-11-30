@@ -172,7 +172,7 @@ Item {
 
             LayoutItem {
                 Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 28 : 44
+                Layout.preferredHeight: root.minimized ? 28 : 36
                 editOverlay.visible: false
 
                 DeckComponent.InfoBar {
@@ -296,11 +296,12 @@ Item {
 
             LayoutItem {
                 Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 38 : 54
+                Layout.minimumWidth: 96
+                Layout.preferredHeight: root.minimized ? 38 : 68
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Play\nButton")
-                editOverlay.border.color: '#000000'
+                editOverlay.border.color: Theme.ink900
                 editOverlay.border.width: 2
                 editOverlay.color: Theme.darkGray2
 
@@ -315,12 +316,13 @@ Item {
             roleValue: "cue"
 
             LayoutItem {
-                Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 38 : 54
+                Layout.fillWidth: false
+                Layout.preferredHeight: root.minimized ? 38 : 68
+                Layout.preferredWidth: 64
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Cue\nButton")
-                editOverlay.border.color: '#000000'
+                editOverlay.border.color: Theme.ink900
                 editOverlay.border.width: 2
                 editOverlay.color: Theme.darkGray2
 
@@ -342,7 +344,7 @@ Item {
                 editLabel.color: Theme.midGray
                 editLabel.font.pixelSize: 14
                 editLabel.text: "Spinny"
-                editOverlay.color: "#BDBDBD"
+                editOverlay.color: Theme.muted
                 editOverlay.radius: height
 
                 DeckComponent.Spinny {
@@ -355,12 +357,13 @@ Item {
             roleValue: "sync"
 
             LayoutItem {
-                Layout.fillWidth: true
-                Layout.preferredHeight: root.minimized ? 38 : 54
+                Layout.fillWidth: false
+                Layout.preferredHeight: root.minimized ? 38 : 68
+                Layout.preferredWidth: 64
                 editLabel.color: Theme.white
                 editLabel.horizontalAlignment: Text.AlignHCenter
                 editLabel.text: qsTr("Sync\nButton")
-                editOverlay.border.color: "#000000"
+                editOverlay.border.color: Theme.ink900
                 editOverlay.border.width: 2
                 editOverlay.color: Theme.darkGray2
 
@@ -394,7 +397,7 @@ Item {
 
             LayoutItem {
                 Layout.fillWidth: true
-                Layout.minimumHeight: 22
+                Layout.minimumHeight: 28
                 blurRadius: 4
                 editLabel.color: Theme.white
                 editLabel.font.pixelSize: 14

@@ -5,10 +5,11 @@ import ".." as Skin
 import "." as DeckComponent
 import "../Theme"
 
+// Deck tools: reverse, pad page and eject. One hairline row, no deck hue.
 Item {
     id: root
 
-    property color buttonColor: trackLoadedControl.value > 0 ? Theme.buttonActiveColor : Theme.buttonDisableColor
+    property color buttonColor: trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2
     required property string group
     property var deck: null
 
@@ -18,14 +19,18 @@ Item {
         group: root.group
         key: "track_loaded"
     }
+
+    // Reverse
     Skin.ControlButton {
         id: reverseButton
 
-        activeColor: Theme.deckActiveColor
         anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        activeColor: Theme.onAmber
+        armedFilled: true
         group: root.group
-        implicitHeight: 22
-        implicitWidth: 22
+        implicitHeight: 24
+        implicitWidth: 24
         key: "reverse"
 
         contentItem: Shape {
@@ -35,18 +40,18 @@ Item {
             layer.samples: 4
 
             ShapePath {
-                fillColor: root.buttonColor
+                fillColor: reverseButton.highlight ? Theme.onAmber : root.buttonColor
                 startX: 5
                 startY: 11
-                strokeColor: 'transparent'
+                strokeColor: "transparent"
 
                 PathLine {
-                    x: 20
-                    y: 4
+                    x: 19
+                    y: 5
                 }
                 PathLine {
-                    x: 20
-                    y: 18
+                    x: 19
+                    y: 17
                 }
                 PathLine {
                     x: 5
@@ -55,139 +60,123 @@ Item {
             }
         }
     }
-    // Opens the beatgrid corrections. Compact next to the pad switcher of
-    // narrow decks.
+
+    // Beatgrid corrections
     Skin.Button {
         id: beatgridButton
 
         readonly property bool compact: padSwitcher.visible
 
         anchors.right: ejectButton.left
-        anchors.rightMargin: 5
-        implicitHeight: 22
-        implicitWidth: Math.max(40, implicitContentWidth + leftPadding + rightPadding)
+        anchors.rightMargin: 6
+        anchors.verticalCenter: parent.verticalCenter
         enabled: trackLoadedControl.value > 0
-        text: compact ? qsTr("GRID") : qsTr("Beatgrid")
-        visible: compact ? (root.width - padSwitcher.width) / 2 >= implicitWidth + ejectButton.width + 10 : root.width > 165
+        font.pixelSize: Theme.fontMicro
+        implicitHeight: 24
+        implicitWidth: 56
+        text: qsTr("Grid")
+        visible: compact ? (root.width - padSwitcher.width) / 2 >= 56 + ejectButton.width + 12 : root.width > 165
 
         onClicked: beatgridPopup.open()
     }
+
     DeckComponent.BeatgridPopup {
         id: beatgridPopup
 
         group: root.group
     }
+
+    // Pad page: hotcues and stems, or loop and in/out
     Row {
         id: padSwitcher
+
         anchors.centerIn: parent
         spacing: 4
         visible: root.deck ? root.deck.width < 520 : false
 
-        Rectangle {
-            id: cueBtn
-            width: 50
-            height: 22
-            radius: 3
-            color: (root.deck && root.deck.mobilePadView === 0) ? ((root.group === "[Channel2]") ? "#e65100" : "#1565c0") : "#1a1e24"
-            border.color: (root.deck && root.deck.mobilePadView === 0) ? "#ffffff" : "#2f3745"
-            border.width: 1
+        Skin.Button {
+            height: 24
+            highlight: root.deck && root.deck.mobilePadView === 0
+            armedFilled: true
+            font.pixelSize: Theme.fontMicro
+            text: qsTr("Pads")
+            width: 52
 
-            Text {
-                anchors.centerIn: parent
-                text: "PADS"
-                font.bold: true
-                font.pixelSize: 9
-                color: (root.deck && root.deck.mobilePadView === 0) ? "#ffffff" : "#9da5b4"
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: {
-                    if (root.deck) root.deck.mobilePadView = 0;
-                }
+            onClicked: {
+                if (root.deck)
+                    root.deck.mobilePadView = 0;
             }
         }
 
-        Rectangle {
-            id: loopBtn
-            width: 54
-            height: 22
-            radius: 3
-            color: (root.deck && root.deck.mobilePadView === 1) ? "#00838f" : "#1a1e24"
-            border.color: (root.deck && root.deck.mobilePadView === 1) ? "#ffffff" : "#2f3745"
-            border.width: 1
+        Skin.Button {
+            height: 24
+            highlight: root.deck && root.deck.mobilePadView === 1
+            armedFilled: true
+            font.pixelSize: Theme.fontMicro
+            text: qsTr("Loop")
+            width: 52
 
-            Text {
-                anchors.centerIn: parent
-                text: "IN / OUT"
-                font.bold: true
-                font.pixelSize: 8
-                color: (root.deck && root.deck.mobilePadView === 1) ? "#ffffff" : "#9da5b4"
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: {
-                    if (root.deck) root.deck.mobilePadView = 1;
-                }
+            onClicked: {
+                if (root.deck)
+                    root.deck.mobilePadView = 1;
             }
         }
     }
+
+    // Eject
     Skin.ControlButton {
         id: ejectButton
 
-        activeColor: Theme.deckActiveColor
         anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        activeColor: Theme.onAmber
+        armedFilled: true
         group: root.group
-        implicitHeight: 22
-        implicitWidth: 22
+        implicitHeight: 24
+        implicitWidth: 24
         key: "eject"
 
         contentItem: Item {
             anchors.fill: parent
 
             Shape {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.topMargin: 4
                 antialiasing: true
-                height: 10
+                height: 9
                 layer.enabled: true
                 layer.samples: 4
-                width: 15
+                width: 14
 
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    top: parent.top
-                    topMargin: 5
-                }
                 ShapePath {
-                    fillColor: root.buttonColor
-                    startX: 7.5
+                    fillColor: ejectButton.highlight ? Theme.onAmber : root.buttonColor
+                    startX: 7
                     startY: 0
-                    strokeColor: 'transparent'
+                    strokeColor: "transparent"
 
                     PathLine {
-                        x: 15
-                        y: 10
+                        x: 14
+                        y: 9
                     }
                     PathLine {
                         x: 0
-                        y: 10
+                        y: 9
                     }
                     PathLine {
-                        x: 7.5
+                        x: 7
                         y: 0
                     }
                 }
             }
-            Rectangle {
-                color: root.buttonColor
-                height: 2
-                width: 15
 
-                anchors {
-                    bottom: parent.bottom
-                    bottomMargin: 3
-                    horizontalCenter: parent.horizontalCenter
-                }
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 4
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: ejectButton.highlight ? Theme.onAmber : root.buttonColor
+                height: 2
+                width: 14
             }
         }
     }

@@ -55,7 +55,7 @@ Item {
     }
 
     Rectangle {
-        color: '#0E0E0E'
+        color: Theme.ink900
 
         anchors {
             bottom: parent.bottom
@@ -127,14 +127,14 @@ Item {
 
                             Label {
                                 Layout.alignment: Qt.AlignHCenter
-                                color: hotcue.isSet ? "#ffffff" : "#9aaec4"
+                                color: hotcue.isSet ? Theme.paper : Theme.muted2
                                 font.pixelSize: 13
                                 font.weight: Font.Bold
                                 text: `${index + 1}`
                             }
                             Label {
                                 Layout.alignment: Qt.AlignHCenter
-                                color: hotcue.isSet ? "#ffffff" : "#7c8d9e"
+                                color: hotcue.isSet ? Theme.paper : Theme.muted2
                                 font.pixelSize: 10
                                 text: hotcue.label ?? ""
                                 visible: !!hotcue.label
@@ -204,9 +204,9 @@ Item {
                             anchors.fill: parent
                             radius: 4
                             color: (loopEnabledProxy.value > 0)
-                                ? "#00e5ff"
-                                : (loopPadMouse.pressed ? "#374151" : "#1a222e")
-                            border.color: (loopEnabledProxy.value > 0) ? "#ffffff" : "#2c3b4d"
+                                ? Theme.amber
+                                : (loopPadMouse.pressed ? Theme.hair2 : Theme.ink800)
+                            border.color: (loopEnabledProxy.value > 0) ? Theme.paper : Theme.ink700
                             border.width: (loopEnabledProxy.value > 0) ? 2 : 1
 
                             ColumnLayout {
@@ -217,7 +217,7 @@ Item {
                                     Layout.alignment: Qt.AlignHCenter
                                     font.bold: true
                                     font.pixelSize: 15
-                                    color: (loopEnabledProxy.value > 0) ? "#001018" : "#00e5ff"
+                                    color: (loopEnabledProxy.value > 0) ? Theme.ink900 : Theme.amber
                                     text: loopPadItem.modelData.label
                                 }
 
@@ -225,7 +225,7 @@ Item {
                                     Layout.alignment: Qt.AlignHCenter
                                     font.bold: true
                                     font.pixelSize: 8
-                                    color: (loopEnabledProxy.value > 0) ? "#00364a" : "#78909c"
+                                    color: (loopEnabledProxy.value > 0) ? Theme.ink700 : Theme.muted2
                                     text: "BEATS"
                                 }
                             }
@@ -291,8 +291,8 @@ Item {
                         Layout.fillWidth: true
                         radius: 4
                         // A playing stem is tinted with its color
-                        color: stemMouse.pressed ? "#2e3440" : (stem.muted ? "#14171d" : Qt.darker(stem.color, 2.2))
-                        border.color: stemMouse.pressed ? "#ffffff" : stem.color
+                        color: stemMouse.pressed ? Theme.ink700 : (stem.muted ? Theme.ink800 : Qt.darker(stem.color, 2.2))
+                        border.color: stemMouse.pressed ? Theme.paper : stem.color
                         border.width: stem.muted ? 1 : 2
 
                         Text {
@@ -304,7 +304,7 @@ Item {
                             fontSizeMode: Text.Fit
                             minimumPixelSize: 7
                             text: root.stemName(stem.label)
-                            color: stem.muted ? "#5c6068" : "#ffffff"
+                            color: stem.muted ? Theme.muted2 : Theme.paper
                             font.bold: true
                             font.pixelSize: root.width < 260 ? 11 : 14
                             font.strikeout: stem.muted
@@ -327,15 +327,15 @@ Item {
     Rectangle {
         id: tabs
 
-        readonly property color deckColor: root.group === "[Channel2]" ? "#e65100" : "#1565c0"
+        readonly property color deckColor: root.group === "[Channel2]" ? Theme.amber : Theme.ink700
 
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         anchors.rightMargin: root.width < 260 ? 3 : 6
         anchors.top: parent.top
-        border.color: "#2c3544"
+        border.color: Theme.hair2
         border.width: 1
-        color: "#14171d"
+        color: Theme.ink800
         radius: 5
         width: root.width < 260 ? 38 : 46
 
@@ -357,7 +357,7 @@ Item {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     Layout.preferredHeight: 1
-                    color: modeTabMouse.pressed ? "#2e3440" : (active ? Qt.darker(tabs.deckColor, 1.4) : "transparent")
+                    color: modeTabMouse.pressed ? Theme.ink700 : (active ? Qt.darker(tabs.deckColor, 1.4) : "transparent")
                     radius: 4
 
                     // The line between two modes
@@ -367,7 +367,7 @@ Item {
                         anchors.right: parent.right
                         anchors.rightMargin: 6
                         anchors.top: parent.top
-                        color: "#2c3544"
+                        color: Theme.hair2
                         height: 1
                         visible: modeTab.index > 0 && !modeTab.active && root.activePadMode !== modeTab.index - 1
                     }
@@ -378,7 +378,7 @@ Item {
                         anchors.left: parent.left
                         anchors.top: parent.top
                         anchors.topMargin: 5
-                        color: "#ffffff"
+                        color: Theme.paper
                         radius: 1.5
                         visible: modeTab.active
                         width: 3
@@ -387,7 +387,7 @@ Item {
                         anchors.fill: parent
                         anchors.leftMargin: 4
                         anchors.rightMargin: 2
-                        color: modeTab.active ? "#ffffff" : "#8293a7"
+                        color: modeTab.active ? Theme.paper : Theme.muted2
                         font.bold: true
                         font.pixelSize: root.width < 260 ? 9 : 10
                         fontSizeMode: Text.HorizontalFit

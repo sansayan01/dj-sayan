@@ -24,8 +24,8 @@ Item {
     readonly property var currentTrack: deckPlayer?.currentTrack
     readonly property bool isDeck1: group === "[Channel1]"
     readonly property bool isDeck2: group === "[Channel2]"
-    readonly property color deckColor: isDeck1 ? "#00b0ff" : (isDeck2 ? "#ff6d00" : (group === "[Channel3]" ? "#00e676" : "#e040fb"))
-    readonly property color deckBgColor: isDeck1 ? "#0d47a1" : (isDeck2 ? "#bf360c" : "#263238")
+    readonly property color deckColor: isDeck1 ? Theme.amber : (isDeck2 ? Theme.paper : (group === "[Channel3]" ? Theme.amber : Theme.muted))
+    readonly property color deckBgColor: isDeck1 ? Theme.ink700 : (isDeck2 ? Theme.ink700 : Theme.ink800)
     readonly property string deckName: isDeck1 ? "DECK 1" : (isDeck2 ? "DECK 2" : (group === "[Channel3]" ? "DECK 3" : "DECK 4"))
 
     onEnabledChanged: {
@@ -111,17 +111,17 @@ Item {
         }
 
         Mixxx.WaveformRendererEndOfTrack {
-            color: '#ff8872'
+            color: Theme.clip
             endOfTrackWarningTime: Mixxx.Config.waveformEndOfTrackWarningTime
         }
         Mixxx.WaveformRendererPreroll {
-            color: '#ff8872'
+            color: Theme.clip
         }
         Mixxx.WaveformRendererMarkRange {
             // Loop
             Mixxx.WaveformMarkRange {
-                color: '#00b400'
-                disabledColor: '#FFFFFF'
+                color: Theme.amber
+                disabledColor: Theme.paper
                 disabledOpacity: 0.6
                 enabledControl: "loop_enabled"
                 endControl: "loop_end_position"
@@ -130,8 +130,8 @@ Item {
             }
             // Intro
             Mixxx.WaveformMarkRange {
-                color: '#2c5c9a'
-                durationTextColor: '#ffffff'
+                color: Theme.ink700
+                durationTextColor: Theme.paper
                 durationTextLocation: 'after'
                 endControl: "intro_end_position"
                 opacity: 0.6
@@ -139,8 +139,8 @@ Item {
             }
             // Outro
             Mixxx.WaveformMarkRange {
-                color: '#2c5c9a'
-                durationTextColor: '#ffffff'
+                color: Theme.ink700
+                durationTextColor: Theme.paper
                 durationTextLocation: 'before'
                 endControl: "outro_end_position"
                 opacity: 0.6
@@ -148,37 +148,37 @@ Item {
             }
         }
         Mixxx.WaveformRendererFiltered {
-            axesColor: '#a1a1a1a1'
+            axesColor: "#55F1ECE3"
             enabled: root.activeWaveformType === Mixxx.WaveformDisplay.Type.Filtered
             gainAll: Mixxx.Config.waveformVisualGainAll
             gainHigh: Mixxx.Config.waveformVisualGainHigh
             gainLow: Mixxx.Config.waveformVisualGainLow
             gainMid: Mixxx.Config.waveformVisualGainMedium
-            highColor: '#D5C2A2'
-            lowColor: '#2154D7'
-            midColor: '#97632D'
+            highColor: Theme.paper
+            lowColor: Theme.amber
+            midColor: Theme.muted2
         }
         Mixxx.WaveformRendererFiltered {
-            axesColor: '#a1a1a1a1'
+            axesColor: "#55F1ECE3"
             enabled: root.activeWaveformType === Mixxx.WaveformDisplay.Type.Stacked
             gainAll: Mixxx.Config.waveformVisualGainAll
             gainHigh: Mixxx.Config.waveformVisualGainHigh
             gainLow: Mixxx.Config.waveformVisualGainLow
             gainMid: Mixxx.Config.waveformVisualGainMedium
-            highColor: '#D5C2A2'
-            lowColor: '#2154D7'
-            midColor: '#97632D'
+            highColor: Theme.paper
+            lowColor: Theme.amber
+            midColor: Theme.muted2
             stacked: true
         }
         Mixxx.WaveformRendererSimple {
-            axesColor: '#a1a1a1a1'
-            color: '#D5C2A2'
+            axesColor: "#55F1ECE3"
+            color: Theme.paper
             enabled: root.activeWaveformType === Mixxx.WaveformDisplay.Type.Simple
             gain: Mixxx.Config.waveformVisualGainAll
         }
         Mixxx.WaveformRendererHSV {
-            axesColor: '#a1a1a1a1'
-            color: '#D5C2A2'
+            axesColor: "#55F1ECE3"
+            color: Theme.paper
             enabled: root.activeWaveformType === Mixxx.WaveformDisplay.Type.HSV
             gainAll: Mixxx.Config.waveformVisualGainAll
             gainHigh: Mixxx.Config.waveformVisualGainHigh
@@ -186,15 +186,15 @@ Item {
             gainMid: Mixxx.Config.waveformVisualGainMedium
         }
         Mixxx.WaveformRendererRGB {
-            axesColor: '#a1a1a1a1'
+            axesColor: "#55F1ECE3"
             enabled: root.activeWaveformType === Mixxx.WaveformDisplay.Type.RGB
             gainAll: Mixxx.Config.waveformVisualGainAll
             gainHigh: Mixxx.Config.waveformVisualGainHigh
             gainLow: Mixxx.Config.waveformVisualGainLow
             gainMid: Mixxx.Config.waveformVisualGainMedium
-            highColor: '#D5C2A2'
-            lowColor: '#2154D7'
-            midColor: '#97632D'
+            highColor: Theme.paper
+            lowColor: Theme.amber
+            midColor: Theme.muted2
         }
         Mixxx.WaveformRendererStem {
             // The visual gain of the other waveforms
@@ -209,8 +209,8 @@ Item {
             color: Qt.rgba(161 / 255, 161 / 255, 161 / 255, Mixxx.Config.waveformBeatGridAlpha / 100)
         }
         Mixxx.WaveformRendererMark {
-            playMarkerBackground: '#D9D9D9'
-            playMarkerColor: '#D9D9D9'
+            playMarkerBackground: Theme.muted2
+            playMarkerColor: Theme.muted2
             playMarkerPosition: Mixxx.Config.waveformPlayMarkerPosition
             untilMark.align: Mixxx.Config.waveformUntilMarkAlign === 0 ? Qt.AlignTop : Mixxx.Config.waveformUntilMarkAlign === 2 ? Qt.AlignBottom : Qt.AlignVCenter
             untilMark.showBeats: Mixxx.Config.waveformUntilMarkShowBeats
@@ -220,10 +220,10 @@ Item {
 
             defaultMark: Mixxx.WaveformMark {
                 align: "bottom|right"
-                color: "#00d9ff"
+                color: Theme.amber
                 endIcon: Qt.resolvedUrl("images/jump_%1.svg")
                 text: " %1 "
-                textColor: "#1a1a1a"
+                textColor: Theme.onAmber
             }
 
             Mixxx.WaveformMark {
@@ -231,48 +231,48 @@ Item {
                 color: 'red'
                 control: "cue_point"
                 text: 'CUE'
-                textColor: '#1a1a1a'
+                textColor: Theme.onAmber
             }
             Mixxx.WaveformMark {
                 align: 'top|left'
                 color: 'green'
                 control: "loop_start_position"
                 text: '↻'
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
             Mixxx.WaveformMark {
                 align: 'bottom|right'
                 color: 'green'
                 control: "loop_end_position"
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
             Mixxx.WaveformMark {
                 align: 'top|right'
                 color: 'blue'
                 control: "intro_start_position"
                 text: '◢'
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
             Mixxx.WaveformMark {
                 align: 'top|left'
                 color: 'blue'
                 control: "intro_end_position"
                 text: '◢'
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
             Mixxx.WaveformMark {
                 align: 'top|right'
                 color: 'blue'
                 control: "outro_start_position"
                 text: '◣'
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
             Mixxx.WaveformMark {
                 align: 'top|left'
                 color: 'blue'
                 control: "outro_end_position"
                 text: '◣'
-                textColor: '#FFFFFF'
+                textColor: Theme.paper
             }
         }
     }
@@ -433,7 +433,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 text: root.deckName
-                color: "#ffffff"
+                color: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -460,7 +460,7 @@ Item {
             height: 22
             width: keyBadgeText.implicitWidth + 12
             radius: 4
-            color: "#d0121722"
+            color: "#d00B0A09"
             border.color: root.deckColor
             border.width: 1
 
@@ -468,7 +468,7 @@ Item {
                 id: keyBadgeText
                 anchors.centerIn: parent
                 text: keyControl.value ? keyControl.value.toString() : ""
-                color: "#ffffff"
+                color: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
             }
@@ -484,8 +484,8 @@ Item {
             height: 22
             width: Math.min(320, trackInfoText.implicitWidth + 18)
             radius: 11
-            color: "#d0121722"
-            border.color: "#2a3547"
+            color: "#d00B0A09"
+            border.color: Theme.hair2
             border.width: 1
 
             Text {
@@ -494,7 +494,7 @@ Item {
                 width: parent.width - 16
                 elide: Text.ElideRight
                 text: (root.currentTrack ? (root.currentTrack.artist ? root.currentTrack.artist + " - " : "") + root.currentTrack.title : "")
-                color: "#e0e6ed"
+                color: Theme.paper
                 font.bold: true
                 font.pixelSize: 10
             }
