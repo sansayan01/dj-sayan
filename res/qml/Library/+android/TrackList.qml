@@ -594,10 +594,12 @@ Rectangle {
         Popup {
             id: moreMenu
 
-            anchors.bottom: quickLoadBar.top
-            anchors.right: quickLoadBar.right
-            padding: 8
+            // Popup has no anchors in this Qt version, so place it above the
+            // bar it belongs to with explicit coordinates.
             parent: quickLoadBar
+            x: quickLoadBar.width - width
+            y: -height
+            padding: 8
             width: 236
 
             background: Rectangle {
