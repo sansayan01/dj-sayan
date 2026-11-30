@@ -40,7 +40,7 @@ Skin.ControlButton {
 
                     ShapePath {
                         capStyle: ShapePath.RoundCap
-                        fillColor: root.highlight ? Theme.onAmber : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
+                        fillColor: root.highlight ? Theme.amberInk : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
                         fillRule: ShapePath.WindingFill
                         startX: 1
                         startY: 1
@@ -65,7 +65,7 @@ Skin.ControlButton {
             Text {
                 id: playLabel
 
-                color: root.highlight ? Theme.onAmber : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
+                color: root.highlight ? Theme.amberInk : (trackLoadedControl.value > 0 ? Theme.paper : Theme.muted2)
                 font.bold: true
                 font.capitalization: Font.AllUppercase
                 font.family: Theme.fontFamily

@@ -235,7 +235,7 @@ Rectangle {
                                         : qsTr("Scan Bluetooth")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: Theme.onAmber
+                                    color: Theme.amberInk
                                 }
                             }
 
@@ -426,7 +426,7 @@ Rectangle {
                                             text: modelData.name || modelData.address
                                             font.pixelSize: 13
                                             font.bold: true
-                                            color: Theme.onAmber
+                                            color: Theme.amberInk
                                             elide: Text.ElideRight
                                         }
                                         Rectangle {
@@ -468,7 +468,7 @@ Rectangle {
                                         text: modelData.connected ? qsTr("Disconnect") : qsTr("Connect")
                                         font.pixelSize: 12
                                         font.bold: true
-                                        color: Theme.onAmber
+                                        color: Theme.amberInk
                                     }
 
                                     MouseArea {
@@ -656,7 +656,7 @@ Rectangle {
                                 Text {
                                     text: qsTr("Tablets only supply ~500mA. To keep your controller (Pioneer DDJ-400, etc.) from flickering or disconnecting, connect the tablet charger to the USB-C PD port of the hub, the controller to a USB port of the hub, and the hub cable to the tablet.")
                                     font.pixelSize: 11
-                                    color: Theme.onAmber
+                                    color: Theme.amberInk
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -747,7 +747,7 @@ Rectangle {
                                         text: qsTr("🎧 Go to audio outputs and profiles")
                                         font.bold: true
                                         font.pixelSize: 11
-                                        color: Theme.onAmber
+                                        color: Theme.amberInk
                                     }
                                     MouseArea {
                                         id: audioBtnMouse
@@ -833,7 +833,7 @@ Rectangle {
                                             text: copyTimer.running ? qsTr("✓ Copied!") : qsTr("📋 Copy path")
                                             font.pixelSize: 11
                                             font.bold: true
-                                            color: Theme.onAmber
+                                            color: Theme.amberInk
                                         }
 
                                         MouseArea {

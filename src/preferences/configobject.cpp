@@ -3,8 +3,13 @@
 #include <QApplication>
 #include <QDir>
 #include <QIODevice>
+#include <QStringList>
 #include <QTextStream>
 #include <QtDebug>
+
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#endif
 
 #include "util/cmdlineargs.h"
 #include "util/color/rgbcolor.h"
@@ -77,12 +82,42 @@ QString computeResourcePathImpl() {
         }
 #elif defined(__ANDROID__)
         else {
-            const QString devResourcePath = QStringLiteral(
-                    "/sdcard/Android/data/org.mixxx/files/dev-res");
-            qResourcePath = QFileInfo::exists(
-                                   devResourcePath + QStringLiteral("/qml/main.qml"))
-                    ? devResourcePath
-                    : QStringLiteral("assets:/");
+            // Development QML tree pushed by tools/android-live.ps1. The
+            // app-private external files dir is the one location that stays
+            // readable before any storage permission is granted: /sdcard is
+            // not mounted yet at that point, so the plain path test failed
+            // and the app silently fell back to the bundled resources.
+            QStringList devRoots;
+            const QJniObject context =
+                    QNativeInterface::QAndroidApplication::context();
+            if (context.isValid()) {
+                jstring nullString = nullptr;
+                const QJniObject filesDir = context.callObjectMethod(
+                        "getExternalFilesDir",
+                        "(Ljava/lang/String;)Ljava/io/File;",
+                        nullString);
+                if (filesDir.isValid()) {
+                    devRoots.append(filesDir.callObjectMethod(
+                                                   "getAbsolutePath",
+                                                   "()Ljava/lang/String;")
+                                            .toString());
+                }
+            }
+            devRoots.append(QStringLiteral("/sdcard/Android/data/org.mixxx/files"));
+            devRoots.append(
+                    QStringLiteral("/storage/emulated/0/Android/data/org.mixxx/files"));
+
+            qResourcePath = QStringLiteral("assets:/");
+            for (const QString& devRoot : devRoots) {
+                const QString devResourcePath = devRoot + QStringLiteral("/dev-res");
+                if (QFileInfo::exists(devResourcePath +
+                            QStringLiteral("/qml/main.qml"))) {
+                    qResourcePath = devResourcePath;
+                    break;
+                }
+            }
+            qDebug() << "Android resource path:" << qResourcePath
+                     << "dev roots:" << devRoots;
         }
 #elif defined(Q_OS_IOS)
         // On iOS the bundle contains the resources directly.

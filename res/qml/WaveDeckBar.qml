@@ -176,7 +176,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: "Q"
-                        color: quantizeControl.value > 0 ? Theme.onAmber : Theme.muted2
+                        color: quantizeControl.value > 0 ? Theme.amberInk : Theme.muted2
                         font.bold: true
                         font.pixelSize: 10
                     }
@@ -349,7 +349,7 @@ Item {
                                 text: (syncModeControl.value >= 2) ? "MSTR" : (syncEnabledControl.value > 0 ? "LOCK" : "SYNC")
                                 font.bold: true
                                 font.pixelSize: 9
-                                color: (syncModeControl.value >= 2 || syncEnabledControl.value > 0) ? Theme.onAmber : Theme.muted
+                                color: (syncModeControl.value >= 2 || syncEnabledControl.value > 0) ? Theme.amberInk : Theme.muted
                             }
 
                             MouseArea {
@@ -389,7 +389,7 @@ Item {
                         text: "CUE"
                         font.bold: true
                         font.pixelSize: 10
-                        color: cueMouse.pressed ? Theme.onAmber : Theme.amber
+                        color: cueMouse.pressed ? Theme.amberInk : Theme.amber
                     }
 
                     MouseArea {
@@ -419,7 +419,7 @@ Item {
                             model: 2
 
                             Rectangle {
-                                color: Theme.onAmber
+                                color: Theme.amberInk
                                 height: 11
                                 width: 3
                             }

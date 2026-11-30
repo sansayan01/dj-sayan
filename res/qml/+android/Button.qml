@@ -47,7 +47,7 @@ AbstractButton {
             id: label
 
             anchors.fill: parent
-            color: root.isArmed ? (root.armedFilled ? Theme.onAmber : root.activeColor) : (root.pressed ? root.pressedColor : root.normalColor)
+            color: root.isArmed ? (root.armedFilled ? Theme.amberInk : root.activeColor) : (root.pressed ? root.pressedColor : root.normalColor)
             font.bold: true
             font.capitalization: Font.AllUppercase
             font.family: Theme.fontFamily

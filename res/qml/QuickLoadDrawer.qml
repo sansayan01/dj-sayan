@@ -133,7 +133,7 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 66 : 130
-                    activeColor: Theme.onAmber
+                    activeColor: Theme.amberInk
                     normalColor: Theme.paper
                     font.bold: true
                     font.pixelSize: root.width < 500 ? 8 : 10
@@ -151,7 +151,7 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 72 : 110
-                    activeColor: Theme.onAmber
+                    activeColor: Theme.amberInk
                     normalColor: root.activeTab === 0 ? Theme.paper : Theme.muted2
                     font.bold: true
                     font.pixelSize: 10
@@ -162,7 +162,7 @@ Popup {
                 Skin.Button {
                     Layout.preferredHeight: 30
                     Layout.preferredWidth: root.width < 500 ? 84 : 120
-                    activeColor: Theme.onAmber
+                    activeColor: Theme.amberInk
                     normalColor: root.activeTab === 1 ? Theme.paper : Theme.muted2
                     font.bold: true
                     font.pixelSize: 10
@@ -215,7 +215,7 @@ Popup {
                         Skin.Button {
                             Layout.preferredHeight: 32
                             Layout.preferredWidth: 210
-                            activeColor: Theme.onAmber
+                            activeColor: Theme.amberInk
                             normalColor: Theme.paper
                             font.bold: true
                             font.pixelSize: 11

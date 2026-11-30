@@ -445,7 +445,7 @@ Category {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 32
                                     text: root.currentBrowserPath
-                                    color: Theme.onAmber
+                                    color: Theme.amberInk
                                     font.pixelSize: 11
                                     background: Rectangle {
                                         color: Theme.ink800
@@ -489,7 +489,7 @@ Category {
                                             Text {
                                                 id: dirLabel
                                                 text: modelData
-                                                color: Theme.onAmber
+                                                color: Theme.amberInk
                                                 font.pixelSize: 11
                                             }
                                         }

@@ -6,7 +6,7 @@ Skin.ControlButton {
 
     property bool minimized: false
 
-    activeColor: Theme.onAmber
+    activeColor: Theme.amberInk
     key: "cue_default"
     armedFilled: true
     text: "CUE"

@@ -20,7 +20,7 @@ QtObject {
     property color muted: "#A39B90"
     property color muted2: "#6F685F"
     property color amber: "#F2A63B"
-    property color onAmber: "#0B0A09"
+    property color amberInk: "#0B0A09"
     property color clip: "#E5484D"
 
     // ---------------------------------------------------------------------
@@ -114,7 +114,7 @@ QtObject {
     property color samplerColor: amber
     property color sunkenBackgroundColor: ink900
     property color textColor: paper
-    property color toolbarActiveColor: onAmber
+    property color toolbarActiveColor: amberInk
     property color toolbarBackgroundColor: ink800
     property color volumeSliderBarColor: amber
     property color warningColor: clip

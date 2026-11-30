@@ -223,7 +223,7 @@ Item {
                 color: Theme.amber
                 endIcon: Qt.resolvedUrl("images/jump_%1.svg")
                 text: " %1 "
-                textColor: Theme.onAmber
+                textColor: Theme.amberInk
             }
 
             Mixxx.WaveformMark {
@@ -231,7 +231,7 @@ Item {
                 color: 'red'
                 control: "cue_point"
                 text: 'CUE'
-                textColor: Theme.onAmber
+                textColor: Theme.amberInk
             }
             Mixxx.WaveformMark {
                 align: 'top|left'

@@ -225,7 +225,7 @@ Category {
 
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
-                            color: Theme.onAmber
+                            color: Theme.amberInk
                             font.pixelSize: 11
                             text: qsTr("Stems kept in the app (tracks of folders that can't be written): %1 MB. The stems next to your tracks are deleted from the library, with 🎚 STEMS.").arg(storedMb)
 

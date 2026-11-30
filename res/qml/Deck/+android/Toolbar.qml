@@ -26,7 +26,7 @@ Item {
 
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        activeColor: Theme.onAmber
+        activeColor: Theme.amberInk
         armedFilled: true
         group: root.group
         implicitHeight: 24
@@ -40,7 +40,7 @@ Item {
             layer.samples: 4
 
             ShapePath {
-                fillColor: reverseButton.highlight ? Theme.onAmber : root.buttonColor
+                fillColor: reverseButton.highlight ? Theme.amberInk : root.buttonColor
                 startX: 5
                 startY: 11
                 strokeColor: "transparent"
@@ -129,7 +129,7 @@ Item {
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        activeColor: Theme.onAmber
+        activeColor: Theme.amberInk
         armedFilled: true
         group: root.group
         implicitHeight: 24
@@ -150,7 +150,7 @@ Item {
                 width: 14
 
                 ShapePath {
-                    fillColor: ejectButton.highlight ? Theme.onAmber : root.buttonColor
+                    fillColor: ejectButton.highlight ? Theme.amberInk : root.buttonColor
                     startX: 7
                     startY: 0
                     strokeColor: "transparent"
@@ -174,7 +174,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 4
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: ejectButton.highlight ? Theme.onAmber : root.buttonColor
+                color: ejectButton.highlight ? Theme.amberInk : root.buttonColor
                 height: 2
                 width: 14
             }

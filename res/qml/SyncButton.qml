@@ -23,7 +23,7 @@ Skin.Button {
         leaderControl.value = !leaderControl.value;
     }
 
-    activeColor: Theme.onAmber
+    activeColor: Theme.amberInk
     armedFilled: true
     text: {
         switch (mode) {
