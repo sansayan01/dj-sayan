@@ -16,6 +16,10 @@ set(OVERRIDE_COUNT 0)
 foreach(OVERRIDE ${QML_FILES})
   if(OVERRIDE MATCHES "/\\+android/")
     string(REGEX REPLACE "/\\+android/" "/" TARGET "${OVERRIDE}")
+    # A component may exist only as an Android override, so its folder in the
+    # upstream layout has to be created before the copy.
+    get_filename_component(TARGET_DIR "${TARGET}" DIRECTORY)
+    file(MAKE_DIRECTORY "${TARGET_DIR}")
     file(COPY_FILE "${OVERRIDE}" "${TARGET}")
     math(EXPR OVERRIDE_COUNT "${OVERRIDE_COUNT} + 1")
   endif()
