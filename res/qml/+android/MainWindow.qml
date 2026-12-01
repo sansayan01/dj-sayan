@@ -639,6 +639,10 @@ Item {
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
                     show4decks: root.show4decks
                     visible: true
+
+                    onSettingsRequested: settingsPopup.open()
+                    onQuickLoadRequested: group => root.openQuickLoad(group)
+                    onWaveViewRequested: root.viewMode = root.viewMode === 3 ? 1 : 3
                     x: lowerSection.landscape ? lowerSection.deckWidth : 0
                     y: lowerSection.landscape ? lowerSection.stageTop : lowerSection.stageTop + lowerSection.deckHeight
                     width: lowerSection.landscape ? lowerSection.mixerWidth : lowerSection.width
