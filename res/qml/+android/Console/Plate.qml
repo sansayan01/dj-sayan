@@ -18,12 +18,15 @@ Rectangle {
     property int labelSize: 11
     property int subSize: 10
     property real labelSpacing: 1.2
+    readonly property bool isPressed: tapHandler.pressed
 
     signal clicked
+    signal pressed
+    signal released
 
     border.color: root.checked && root.checkedBorderColor.a > 0 ? root.checkedBorderColor : root.borderColor
     border.width: 1
-    color: root.checked ? root.checkedFillColor : root.fillColor
+    color: root.checked ? root.checkedFillColor : (tapHandler.pressed ? "#262320" : root.fillColor)
     radius: 4
 
     Column {
@@ -51,8 +54,19 @@ Rectangle {
         }
     }
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.clicked()
+    TapHandler {
+        id: tapHandler
+
+        acceptedButtons: Qt.LeftButton
+        gesturePolicy: TapHandler.ReleaseWithinBounds
+
+        onPressedChanged: {
+            if (tapHandler.pressed) {
+                root.pressed();
+            } else {
+                root.released();
+            }
+        }
+        onTapped: root.clicked()
     }
 }

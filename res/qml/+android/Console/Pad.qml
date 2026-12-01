@@ -9,6 +9,7 @@ Item {
     required property string group
     required property int hotcue
     property color accentColor: "#00DEFF"
+    property bool clearMode: false
 
     implicitHeight: 28
     implicitWidth: 24
@@ -72,32 +73,86 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        border.color: root.accentColor
+        border.color: root.clearMode && !root.isSet ? "#3A3A3A" : root.accentColor
         border.width: 2
-        color: root.isSet ? root.accentColor : (mouse.pressed ? "#2A2A2A" : "#0E0E0E")
+        color: root.isSet ? root.accentColor : (tapHandler.pressed ? "#2A2A2A" : "#0E0E0E")
+        opacity: root.clearMode && !root.isSet ? 0.45 : 1.0
         radius: 3
 
         Text {
             anchors.centerIn: parent
-            color: root.isSet ? "#080808" : root.accentColor
+            color: root.isSet ? "#080808" : (root.clearMode ? "#6F6F6F" : root.accentColor)
             font.bold: true
             font.family: Theme.fontFamily
             font.pixelSize: root.isSet ? 9 : 11
+            opacity: root.clearMode && root.isSet ? 0.45 : 1.0
             text: root.isSet ? root.cueText() : root.hotcue
             width: parent.width - 4
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideNone
         }
+
+        Canvas {
+            anchors.centerIn: parent
+            height: 12
+            visible: root.clearMode && root.isSet
+            width: 12
+
+            onVisibleChanged: {
+                if (visible) {
+                    requestPaint();
+                }
+            }
+
+            onPaint: {
+                const ctx = getContext("2d");
+                ctx.clearRect(0, 0, width, height);
+                ctx.strokeStyle = "#FFFFFF";
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(2, 2);
+                ctx.lineTo(10, 10);
+                ctx.moveTo(10, 2);
+                ctx.lineTo(2, 10);
+                ctx.stroke();
+            }
+        }
     }
 
-    MouseArea {
-        id: mouse
+    TapHandler {
+        id: tapHandler
 
-        anchors.fill: parent
+        property bool longPressedFlag: false
 
-        onClicked: {
+        acceptedButtons: Qt.LeftButton
+        gesturePolicy: TapHandler.ReleaseWithinBounds
+
+        onPressedChanged: {
+            if (tapHandler.pressed) {
+                longPressedFlag = false;
+            }
+        }
+        onLongPressed: {
+            longPressedFlag = true;
+            if (enabledControl.value > 0) {
+                clearControl.parameter = 1;
+                clearControl.parameter = 0;
+            }
+        }
+        onTapped: {
+            if (longPressedFlag) {
+                return;
+            }
             // Pulse the trigger: setParameter() never toggles a push button,
             // so the key has to be released again by hand.
+            if (root.clearMode) {
+                if (enabledControl.value > 0) {
+                    clearControl.parameter = 1;
+                    clearControl.parameter = 0;
+                }
+                return;
+            }
             if (enabledControl.value > 0) {
                 activateControl.parameter = 1;
                 activateControl.parameter = 0;
@@ -105,10 +160,6 @@ Item {
                 setControl.parameter = 1;
                 setControl.parameter = 0;
             }
-        }
-        onPressAndHold: {
-            clearControl.parameter = 1;
-            clearControl.parameter = 0;
         }
     }
 }

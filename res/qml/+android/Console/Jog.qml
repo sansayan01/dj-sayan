@@ -1,5 +1,5 @@
 import Mixxx 1.0 as Mixxx
-import QtQuick 2.12
+import QtQuick 2.15
 import "../Theme"
 
 // Jog wheel of the reference console: a ring of rubber bumps around a black
@@ -14,15 +14,63 @@ Item {
     property real angle: 0
     required property string group
 
+    readonly property real rpm: vinylSpeedTypeControl.value > 0
+        ? vinylSpeedTypeControl.value : 33.33
+    readonly property real rps: Math.PI * rpm / 60.0
+    readonly property real frameRate: sampleRateControl.value
+    readonly property bool positionDataValid: root.loaded &&
+        spinnyPosition.valid &&
+        isFinite(samplesControl.value) && samplesControl.value > 0 &&
+        isFinite(sampleRateControl.value) && sampleRateControl.value > 0
+    readonly property real totalFrames: samplesControl.value / 2
+    readonly property real positionSeconds: positionDataValid
+        ? spinnyPosition.playPosition * totalFrames / sampleRateControl.value : 0
+    readonly property real rotationFactor: (rps / Math.PI) * positionSeconds % 1
+
     implicitHeight: 200
     implicitWidth: 200
 
-    Timer {
-        interval: 40
-        repeat: true
-        running: root.spinning
+    Mixxx.ControlProxy {
+        id: samplesControl
 
-        onTriggered: root.angle = (root.angle + 2.4) % 360
+        group: root.group
+        key: "track_samples"
+    }
+
+    Mixxx.ControlProxy {
+        id: sampleRateControl
+
+        group: root.group
+        key: "track_samplerate"
+    }
+
+    Mixxx.ControlProxy {
+        id: vinylSpeedTypeControl
+
+        group: root.group
+        key: "vinylcontrol_speed_type"
+    }
+
+    Mixxx.SpinnyPosition {
+        id: spinnyPosition
+
+        group: root.group
+        visible: root.visible && root.loaded
+    }
+
+    Mixxx.ControlProxy {
+        id: scratchEnableControl
+
+        group: root.group
+        key: "scratch_position_enable"
+        value: scratchHandler.active
+    }
+
+    Mixxx.ControlProxy {
+        id: scratchPositionControl
+
+        group: root.group
+        key: "scratch_position"
     }
 
     Canvas {
@@ -83,7 +131,7 @@ Item {
 
         anchors.centerIn: parent
         height: parent.height * 0.76
-        rotation: root.angle
+        rotation: root.positionDataValid ? 360 * root.rotationFactor : root.angle
         width: height
 
         Canvas {
@@ -131,6 +179,16 @@ Item {
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
             }
+        }
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 3
+            color: root.loaded ? root.accent : "#333333"
+            height: parent.height * 0.13
+            radius: 1
+            width: 2
         }
     }
 
@@ -197,25 +255,43 @@ Item {
         text: "-REV"
     }
 
-    MouseArea {
-        anchors.fill: parent
-        property real lastY: 0
+    PointHandler {
+        id: scratchHandler
 
-        onPressed: mouse => lastY = mouse.y
-        onPositionChanged: mouse => {
-            if (pressed) {
-                const dy = lastY - mouse.y;
-                lastY = mouse.y;
-                wheelControl.parameter = Math.max(0, Math.min(1, wheelControl.parameter + dy * 0.002));
+        property real lastAngle: 0
+
+        function getAngle(position) {
+            return Math.atan2(position.y - root.height / 2, position.x - root.width / 2);
+        }
+
+        acceptedButtons: Qt.LeftButton
+        enabled: root.visible && root.loaded && isFinite(root.frameRate) && root.frameRate > 0
+
+        onActiveChanged: {
+            if (scratchHandler.active) {
+                scratchPositionControl.value = 0.0;
+                scratchHandler.lastAngle = scratchHandler.getAngle(scratchHandler.point.position);
+            } else {
+                scratchPositionControl.value = 0.0;
             }
         }
-        onReleased: wheelControl.parameter = 0.5
-    }
 
-    Mixxx.ControlProxy {
-        id: wheelControl
+        onPointChanged: {
+            if (!scratchHandler.active) {
+                return;
+            }
+            const position = scratchHandler.point.position;
+            const currentAngle = scratchHandler.getAngle(position);
+            let delta = currentAngle - scratchHandler.lastAngle;
+            const radius = Math.hypot(position.x - root.width / 2, position.y - root.height / 2);
+            const grip = Math.min(1, radius / (Math.min(root.width, root.height) / 6));
 
-        group: root.group
-        key: "wheel"
+            // Normalize to [-π, π] to handle atan2 boundary crossing.
+            while (delta > Math.PI) delta -= 2 * Math.PI;
+            while (delta < -Math.PI) delta += 2 * Math.PI;
+
+            scratchHandler.lastAngle = currentAngle;
+            scratchPositionControl.value += grip * delta * root.frameRate / root.rps;
+        }
     }
 }

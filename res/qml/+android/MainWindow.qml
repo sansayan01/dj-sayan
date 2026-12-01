@@ -48,9 +48,23 @@ Item {
     readonly property int numSamplers: 16
     readonly property int waveformOverviewTypeRgb: 2
     readonly property bool show4decks: show4DecksButton.checked && show4DecksButton.visible
-    property bool showEffects: false
-    property bool showSamplers: false
+    property alias showEffects: fxOverlay.visible
+    property alias showSamplers: samplerOverlay.visible
     property bool navOpen: false
+
+    function hideOverlays() {
+        fxOverlay.visible = false;
+        samplerOverlay.visible = false;
+        xyPadOverlay.visible = false;
+    }
+
+    function toggleOverlay(target) {
+        const opening = !target.visible;
+        hideOverlays();
+        if (opening) {
+            target.visible = true;
+        }
+    }
 
     onViewModeChanged: navOpen = false
 
@@ -361,12 +375,12 @@ Item {
                         Layout.preferredWidth: 42
 
                         checkable: true
-                        checked: root.showEffects
+                        checked: fxOverlay.visible
                         armedFilled: true
                         text: "FX"
                         font.bold: true
                         font.pixelSize: 12
-                        onClicked: root.showEffects = !root.showEffects
+                        onClicked: root.toggleOverlay(fxOverlay)
                     }
 
                     Skin.Button {
@@ -376,12 +390,12 @@ Item {
                         Layout.preferredWidth: 54
 
                         checkable: true
-                        checked: root.showSamplers
+                        checked: samplerOverlay.visible
                         armedFilled: true
                         text: "SMPL"
                         font.bold: true
                         font.pixelSize: 12
-                        onClicked: root.showSamplers = !root.showSamplers
+                        onClicked: root.toggleOverlay(samplerOverlay)
                     }
 
                     Skin.Button {
@@ -396,7 +410,7 @@ Item {
                         text: "XY"
                         font.bold: true
                         font.pixelSize: 12
-                        onClicked: xyPadOverlay.visible = !xyPadOverlay.visible
+                        onClicked: root.toggleOverlay(xyPadOverlay)
                     }
 
                     // The FX Station panel
@@ -459,35 +473,6 @@ Item {
                     }
                 }
             }
-        }
-
-        Item {
-            id: effectsOverlay
-
-            // 1 instead of 0: a zero-height item is never painted
-            height: 1
-            width: parent.width
-            z: 80
-
-            Skin.EffectRow {
-                id: effects
-                visible: root.showEffects && !fxStationLoader.covering
-                width: parent.width
-            }
-
-            Rectangle {
-                anchors.fill: effects
-                color: Theme.ink900
-                visible: effects.visible
-                z: -1
-            }
-        }
-
-        Skin.SamplerRow {
-            id: samplers
-            visible: root.showSamplers
-            width: parent.width
-            samplerOffset: 0
         }
 
         Item {
@@ -631,6 +616,14 @@ Item {
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
                     }
+                    onFxRequested: {
+                        root.hideOverlays();
+                        fxOverlay.openUnit(0);
+                    }
+                    onSamplerRequested: {
+                        root.hideOverlays();
+                        samplerOverlay.openBank(0);
+                    }
                 }
                 Mixer {
                     id: mixer
@@ -682,6 +675,14 @@ Item {
                     onToggleChrome: root.navOpen = true
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
+                    }
+                    onFxRequested: {
+                        root.hideOverlays();
+                        fxOverlay.openUnit(1);
+                    }
+                    onSamplerRequested: {
+                        root.hideOverlays();
+                        samplerOverlay.openBank(1);
                     }
                 }
                 Loader {
@@ -864,7 +865,7 @@ Item {
         key: root.fxControlCreated ? "mobile_fx_toggle" : ""
         onValueChanged: value => {
             if (value > 0) {
-                root.showEffects = !root.showEffects;
+                root.toggleOverlay(fxOverlay);
             }
         }
     }
@@ -947,6 +948,34 @@ Item {
         sourceComponent: Skin.FxStation {
             onCloseRequested: fxStationLoader.active = false
         }
+    }
+
+    Skin.FxOverlay {
+        id: fxOverlay
+
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.topMargin: 48
+        visible: false
+        z: 90
+
+        onCloseRequested: visible = false
+    }
+
+    Skin.SamplerOverlay {
+        id: samplerOverlay
+
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.topMargin: 48
+        visible: false
+        z: 90
+
+        onCloseRequested: visible = false
     }
 
     Skin.XYPad {

@@ -18,9 +18,13 @@ Item {
     property bool editMode: false
     property bool minimized: false
     property int page: 0
+    property bool clearMode: false
+    property bool hasHotcues: false
 
     signal toggleChrome
     signal toggleFocus
+    signal fxRequested(string group)
+    signal samplerRequested(string group)
 
     readonly property var deckPlayer: Mixxx.PlayerManager.getPlayer(group)
     readonly property var currentTrack: deckPlayer ? deckPlayer.currentTrack : null
@@ -67,78 +71,26 @@ Item {
         key: "loop_enabled"
     }
 
-    Mixxx.ControlProxy {
-        id: clearProxy1
-
-        group: root.group
-        key: "hotcue_1_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy2
-
-        group: root.group
-        key: "hotcue_2_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy3
-
-        group: root.group
-        key: "hotcue_3_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy4
-
-        group: root.group
-        key: "hotcue_4_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy5
-
-        group: root.group
-        key: "hotcue_5_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy6
-
-        group: root.group
-        key: "hotcue_6_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy7
-
-        group: root.group
-        key: "hotcue_7_clear"
-    }
-
-    Mixxx.ControlProxy {
-        id: clearProxy8
-
-        group: root.group
-        key: "hotcue_8_clear"
-    }
-
-    // Push buttons are not toggled by setParameter(), so every clear has to be
-    // released again after it fired.
+    // Push buttons are not toggled by setParameter(), so every trigger has to
+    // be released again after it fired.
     function pulseControl(control) {
         control.parameter = 1;
         control.parameter = 0;
     }
 
-    function clearHotcues() {
-        pulseControl(clearProxy1);
-        pulseControl(clearProxy2);
-        pulseControl(clearProxy3);
-        pulseControl(clearProxy4);
-        pulseControl(clearProxy5);
-        pulseControl(clearProxy6);
-        pulseControl(clearProxy7);
-        pulseControl(clearProxy8);
+    function refreshHotcues() {
+        let any = false;
+        for (let i = 0; i < padRepeater.count; i++) {
+            const cell = padRepeater.itemAt(i);
+            if (cell && cell.isSet) {
+                any = true;
+                break;
+            }
+        }
+        root.hasHotcues = any;
+        if (!any) {
+            root.clearMode = false;
+        }
     }
 
     function remainingText() {
@@ -431,12 +383,16 @@ Item {
 
                 Console.Plate {
                     borderColor: "#2E2E2E"
+                    checked: loopEnabledControl.value > 0
+                    checkedFillColor: root.accent
+                    checkedTextColor: "#081013"
                     height: 26
                     label: "↺"
                     labelSize: 14
+                    textColor: loadedControl.value > 0 ? root.accent : "#6F6F6F"
                     width: 26
 
-                    onClicked: pulseControl(loopInControl)
+                    onClicked: pulseControl(reloopControl)
                 }
 
                 Console.Plate {
@@ -451,13 +407,6 @@ Item {
                             root.applicationWindow.openQuickLoad(root.group);
                         }
                     }
-                }
-
-                Mixxx.ControlProxy {
-                    id: loopInControl
-
-                    group: root.group
-                    key: "loop_in"
                 }
             }
 
@@ -580,17 +529,26 @@ Item {
                 rowSpacing: 2
 
                 Repeater {
+                    id: padRepeater
+
                     model: 8
 
                     Item {
+                        readonly property bool isSet: pad.isSet
+
                         height: 24
                         width: (padGrid.width - 2) / 2
 
                         Console.Pad {
+                            id: pad
+
                             anchors.fill: parent
                             accentColor: root.hotcueColors[index]
+                            clearMode: root.clearMode
                             group: root.group
                             hotcue: index + 1
+
+                            onIsSetChanged: root.refreshHotcues()
                         }
                     }
                 }
@@ -604,14 +562,21 @@ Item {
                 spacing: 2
 
                 Console.Plate {
-                    borderColor: "#2E2E2E"
+                    borderColor: root.hasHotcues ? root.accent : "#2E2E2E"
+                    checked: root.clearMode
+                    checkedFillColor: root.accent
+                    checkedTextColor: "#081013"
                     height: 22
-                    label: qsTr("CLEAR")
+                    label: root.clearMode ? qsTr("DONE") : qsTr("CLEAR")
                     labelSize: 10
-                    textColor: root.accent
+                    textColor: root.hasHotcues ? root.accent : "#6F6F6F"
                     width: parent.width
 
-                    onClicked: clearHotcues()
+                    onClicked: {
+                        if (root.hasHotcues || root.clearMode) {
+                            root.clearMode = !root.clearMode;
+                        }
+                    }
                 }
 
                 Console.Plate {
@@ -620,6 +585,8 @@ Item {
                     label: qsTr("FX")
                     labelSize: 10
                     width: parent.width
+
+                    onClicked: root.fxRequested(root.group)
                 }
 
                 Console.Plate {
@@ -628,6 +595,8 @@ Item {
                     label: qsTr("SAMPLER")
                     labelSize: 10
                     width: parent.width
+
+                    onClicked: root.samplerRequested(root.group)
                 }
             }
         }
@@ -652,12 +621,16 @@ Item {
 
             Console.Plate {
                 borderColor: "#2E2E2E"
+                checked: backControl.value > 0
+                checkedFillColor: root.accent
+                checkedTextColor: "#081013"
                 height: parent.height
                 label: "◀◀"
                 labelSize: 15
                 width: 30
 
-                onClicked: pulseControl(beatjumpBackControl)
+                onPressed: transport.startSeek(-1)
+                onReleased: transport.stopSeek(-1)
             }
 
             Console.Round {
@@ -672,41 +645,88 @@ Item {
 
             Console.Plate {
                 borderColor: "#2E2E2E"
+                checked: fwdControl.value > 0
+                checkedFillColor: root.accent
+                checkedTextColor: "#081013"
                 height: parent.height
                 label: "▶▶"
                 labelSize: 15
                 width: 30
 
-                onClicked: pulseControl(beatjumpForwardControl)
+                onPressed: transport.startSeek(1)
+                onReleased: transport.stopSeek(1)
             }
 
             Console.Plate {
-                borderColor: "#2E2E2E"
+                borderColor: loadedControl.value > 0 ? "#4A4A4A" : "#2E2E2E"
                 height: parent.height
                 label: qsTr("CUES")
                 labelSize: 10
+                textColor: loadedControl.value > 0 ? Theme.paper : "#6F6F6F"
                 width: 44
 
-                onClicked: {
-                    if (root.applicationWindow) {
-                        root.applicationWindow.openQuickLoad(root.group);
+                onClicked: pulseControl(cueSetControl)
+            }
+
+            Console.Plate {
+                id: callCueButton
+
+                readonly property bool hasCue: loadedControl.value > 0 && cuePointControl.value >= 0
+
+                borderColor: hasCue ? "#4A4A4A" : "#2E2E2E"
+                height: parent.height
+                label: ""
+                width: 38
+
+                onClicked: pulseControl(cueGotoControl)
+
+                onHasCueChanged: cueRecallGlyph.requestPaint()
+
+                Canvas {
+                    id: cueRecallGlyph
+
+                    anchors.centerIn: parent
+                    height: 16
+                    width: 24
+
+                    onPaint: {
+                        const ctx = getContext("2d");
+                        ctx.clearRect(0, 0, width, height);
+                        const arrowColor = callCueButton.hasCue ? root.accent : "#6F6F6F";
+                        const dotColor = callCueButton.hasCue ? "#E5484D" : "#4A4A4A";
+
+                        ctx.strokeStyle = arrowColor;
+                        ctx.fillStyle = arrowColor;
+                        ctx.lineWidth = 2;
+                        ctx.lineCap = "round";
+                        ctx.lineJoin = "round";
+
+                        // Curved return arrow pointing to the cue dot on the right.
+                        ctx.beginPath();
+                        ctx.moveTo(4, 12);
+                        ctx.quadraticCurveTo(6, 4, 14, 5);
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.moveTo(15, 5);
+                        ctx.lineTo(10, 2);
+                        ctx.lineTo(11, 8);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.fillStyle = dotColor;
+                        ctx.arc(20, 10, 3, 0, Math.PI * 2);
+                        ctx.fill();
                     }
                 }
             }
 
             Console.Plate {
-                borderColor: "#2E2E2E"
-                height: parent.height
-                label: "↺"
-                labelSize: 14
-                textColor: root.accent
-                width: 38
-
-                onClicked: pulseControl(reloopControl)
-            }
-
-            Console.Plate {
-                borderColor: "#2E2E2E"
+                borderColor: syncControl.parameter > 0 ? root.accent : "#2E2E2E"
+                checked: syncControl.parameter > 0
+                checkedFillColor: root.accent
+                checkedTextColor: "#081013"
                 height: parent.height
                 label: qsTr("SYNC")
                 labelSize: 10
@@ -716,29 +736,99 @@ Item {
             }
 
             Console.Plate {
-                borderColor: "#2E2E2E"
+                readonly property bool canReset: Math.abs(rateControl.value) > 0.0005 || syncControl.parameter > 0
+
+                borderColor: canReset ? root.accent : "#2E2E2E"
                 height: parent.height
                 label: qsTr("RESET")
                 labelSize: 10
-                textColor: "#6F6F6F"
+                textColor: canReset ? root.accent : "#6F6F6F"
                 width: 44
 
-                onClicked: rateControl.value = 0
+                onClicked: {
+                    if (syncControl.parameter > 0) {
+                        syncControl.parameter = 0;
+                    }
+                    rateControl.value = 0;
+                }
+            }
+        }
+
+        property int seekDir: 0
+        property bool seekHeld: false
+
+        function seekControlFor(dir) {
+            return dir < 0 ? backControl : fwdControl;
+        }
+
+        function startSeek(dir) {
+            const other = seekControlFor(-dir);
+            if (other.parameter > 0) {
+                other.parameter = 0;
+            }
+            seekDir = dir;
+            seekHeld = true;
+            seekTapTimer.restart();
+            seekControlFor(dir).parameter = 1;
+        }
+
+        function stopSeek(dir) {
+            if (seekDir !== dir) {
+                return;
+            }
+            seekHeld = false;
+            if (!seekTapTimer.running) {
+                seekControlFor(dir).parameter = 0;
+                seekDir = 0;
+            }
+        }
+
+        Timer {
+            id: seekTapTimer
+
+            interval: 90
+
+            onTriggered: {
+                if (!transport.seekHeld && transport.seekDir !== 0) {
+                    transport.seekControlFor(transport.seekDir).parameter = 0;
+                    transport.seekDir = 0;
+                }
             }
         }
 
         Mixxx.ControlProxy {
-            id: beatjumpBackControl
+            id: backControl
 
             group: root.group
-            key: "beatjump_backward"
+            key: "back"
         }
 
         Mixxx.ControlProxy {
-            id: beatjumpForwardControl
+            id: fwdControl
 
             group: root.group
-            key: "beatjump_forward"
+            key: "fwd"
+        }
+
+        Mixxx.ControlProxy {
+            id: cueSetControl
+
+            group: root.group
+            key: "cue_set"
+        }
+
+        Mixxx.ControlProxy {
+            id: cueGotoControl
+
+            group: root.group
+            key: "cue_goto"
+        }
+
+        Mixxx.ControlProxy {
+            id: cuePointControl
+
+            group: root.group
+            key: "cue_point"
         }
 
         Mixxx.ControlProxy {
