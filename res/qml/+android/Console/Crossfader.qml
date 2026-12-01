@@ -66,7 +66,7 @@ Item {
         height: 22
         radius: 3
         width: 30
-        x: 1 + (1 - root.position) * (parent.width - width - 2)
+        x: 1 + root.position * (parent.width - width - 2)
 
         Rectangle {
             anchors.centerIn: parent
@@ -111,7 +111,7 @@ Item {
     }
 
     function setFromX(px) {
-        const p = 1 - Math.max(0, Math.min(width, px)) / width;
+        const p = Math.max(0, Math.min(width, px)) / width;
         control.parameter = Math.max(0, Math.min(1, p));
     }
 }

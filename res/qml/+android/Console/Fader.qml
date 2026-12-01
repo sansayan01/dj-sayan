@@ -73,7 +73,7 @@ Item {
         height: root.handleHeight
         radius: 3
         width: root.handleWidth
-        x: root.horizontal ? track.x + (1 - root.position) * (trackLength - width) : track.x + (track.width - width) / 2
+        x: root.horizontal ? track.x + root.position * (trackLength - width) : track.x + (track.width - width) / 2
         y: root.horizontal ? (track.y + (track.height - height) / 2) : track.y + (1 - root.position) * (trackLength - height)
 
         Rectangle {
@@ -106,7 +106,8 @@ Item {
     function setFromMouse(coord) {
         const trackLength = root.horizontal ? track.width : track.height;
         const offset = root.horizontal ? (coord - track.x) : (coord - track.y);
-        const p = 1 - Math.max(0, Math.min(trackLength, offset)) / trackLength;
+        const clamped = Math.max(0, Math.min(trackLength, offset));
+        const p = root.horizontal ? clamped / trackLength : 1 - clamped / trackLength;
         control.parameter = Math.max(0, Math.min(1, p));
     }
 }
