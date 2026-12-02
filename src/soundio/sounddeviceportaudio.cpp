@@ -258,12 +258,30 @@ SoundDeviceStatus SoundDevicePortAudio::open(bool isClkRefDevice, int syncBuffer
     PaOboeStreamInfo obeoStreamInfo;
     if (m_deviceTypeId == PaHostApiTypeId::paOboe) {
         PaOboe_InitializeStreamInfo(&obeoStreamInfo);
+        // Bluetooth A2DP/BLE outputs have no MMAP endpoint. Requesting an
+        // exclusive low-latency stream makes AAudio fall back to a FAST legacy
+        // track, which this audio HAL can only attach to the built-in speaker.
+        // The stream is then disconnected and restarted in a loop, so the
+        // Bluetooth route stays silent and the audio crackles on the phone
+        // speaker instead. A shared stream without the low-latency request is
+        // routed to the selected Bluetooth device properly.
+        const bool isBluetoothDevice =
+                m_deviceId.name.endsWith(QStringLiteral(": Bluetooth"));
         obeoStreamInfo.androidOutputUsage = PaOboe_Usage::Media,
         obeoStreamInfo.androidInputPreset = PaOboe_InputPreset::Generic,
-        obeoStreamInfo.performanceMode = PaOboe_PerformanceMode::LowLatency,
-        obeoStreamInfo.sharingMode = PaOboe_SharingMode::Exclusive,
+        obeoStreamInfo.performanceMode = isBluetoothDevice
+                ? PaOboe_PerformanceMode::None
+                : PaOboe_PerformanceMode::LowLatency,
+        obeoStreamInfo.sharingMode = isBluetoothDevice
+                ? PaOboe_SharingMode::Shared
+                : PaOboe_SharingMode::Exclusive,
         obeoStreamInfo.contentType = PaOboe_ContentType::Music,
         obeoStreamInfo.packageName = ANDROID_PACKAGE_NAME;
+
+        qDebug() << "Oboe stream for" << m_deviceId.name
+                 << "- sharing:" << (isBluetoothDevice ? "Shared" : "Exclusive")
+                 << "- performance:"
+                 << (isBluetoothDevice ? "None" : "LowLatency");
 
         m_outputParams.hostApiSpecificStreamInfo = (void*)&obeoStreamInfo;
     } else {
