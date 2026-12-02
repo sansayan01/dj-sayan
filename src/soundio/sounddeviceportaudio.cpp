@@ -278,10 +278,10 @@ SoundDeviceStatus SoundDevicePortAudio::open(bool isClkRefDevice, int syncBuffer
         obeoStreamInfo.contentType = PaOboe_ContentType::Music,
         obeoStreamInfo.packageName = ANDROID_PACKAGE_NAME;
 
-        qDebug() << "Oboe stream for" << m_deviceId.name
-                 << "- sharing:" << (isBluetoothDevice ? "Shared" : "Exclusive")
-                 << "- performance:"
-                 << (isBluetoothDevice ? "None" : "LowLatency");
+        qWarning() << "Oboe stream for" << m_deviceId.name
+                   << "- sharing:" << (isBluetoothDevice ? "Shared" : "Exclusive")
+                   << "- performance:"
+                   << (isBluetoothDevice ? "None" : "LowLatency");
 
         m_outputParams.hostApiSpecificStreamInfo = (void*)&obeoStreamInfo;
     } else {
