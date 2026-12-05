@@ -513,6 +513,12 @@ Rectangle {
                 Layout.bottomMargin: 3
                 Layout.topMargin: 6
 
+                Text {
+                    Layout.alignment: Qt.AlignVCenter
+                    color: root.newConnection ? Theme.accentColor : Theme.muted2
+                    font.pixelSize: 13
+                    text: root.newConnection ? qsTr("Now tap the other dot") : qsTr("Tap a dot, then the dot it should reach")
+                }
                 Item {
                     Layout.fillWidth: true
                 }

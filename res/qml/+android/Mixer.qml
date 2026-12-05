@@ -402,6 +402,20 @@ Item {
         key: "toggle_recording"
     }
 
+    Mixxx.ControlProxy {
+        id: headphoneControl1
+
+        group: root.groups[0]
+        key: "pfl"
+    }
+
+    Mixxx.ControlProxy {
+        id: headphoneControl2
+
+        group: root.groups[1]
+        key: "pfl"
+    }
+
     // FILTER | GAIN | GAIN | FILTER.
     KnobCell {
         caption: qsTr("FILTER")
@@ -605,33 +619,193 @@ Item {
         y: root.faderTop
     }
 
-    // Sampler keys, tinted per channel.
+    // Headphone cue (PFL) toggles, tinted per channel.
     Console.Plate {
+        id: cueListenButton1
+
         borderColor: root.deck1Accent
+        checked: headphoneControl1.value > 0
+        checkedBorderColor: root.deck1Accent
+        checkedFillColor: root.deck1Accent
         fillColor: "#141312"
         height: 36
-        label: "♫+"
-        labelSize: 15
-        textColor: root.deck1Accent
+        label: ""
         width: 52
         x: Math.round(root.columnLeft - width / 2)
         y: root.samplerTop
 
-        onClicked: root.quickLoadRequested(root.groups[0])
+        onClicked: headphoneControl1.parameter = headphoneControl1.value > 0 ? 0 : 1
+
+        Canvas {
+            id: cueListenGlyph1
+
+            property bool active: headphoneControl1.value > 0
+
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -3
+            height: 18
+            width: 20
+
+            onActiveChanged: requestPaint()
+
+            onPaint: {
+                const ctx = getContext("2d");
+                ctx.clearRect(0, 0, width, height);
+                const glyphColor = cueListenGlyph1.active ? "#081013" : root.deck1Accent;
+                ctx.strokeStyle = glyphColor;
+                ctx.lineCap = "round";
+                // Headband.
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(width / 2, height - 7, 7, Math.PI, 0, false);
+                ctx.stroke();
+                // Ear cups.
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(3.5, height - 9);
+                ctx.lineTo(3.5, height - 3);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(width - 3.5, height - 9);
+                ctx.lineTo(width - 3.5, height - 3);
+                ctx.stroke();
+            }
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -4
+            border.color: root.deck1Accent
+            border.width: 2
+            color: "transparent"
+            radius: 7
+            visible: cueListenButton1.checked
+
+            SequentialAnimation on opacity {
+                loops: Animation.Infinite
+                running: cueListenButton1.checked
+
+                NumberAnimation {
+                    duration: 650
+                    easing.type: Easing.InOutQuad
+                    from: 0.15
+                    to: 0.8
+                }
+                NumberAnimation {
+                    duration: 650
+                    easing.type: Easing.InOutQuad
+                    from: 0.8
+                    to: 0.15
+                }
+            }
+        }
+
+        Text {
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 2
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#081013"
+            font.bold: true
+            font.family: Theme.fontFamily
+            font.letterSpacing: 1.2
+            font.pixelSize: 7
+            text: "PFL"
+            visible: cueListenButton1.checked
+        }
     }
 
     Console.Plate {
+        id: cueListenButton2
+
         borderColor: root.deck2Accent
+        checked: headphoneControl2.value > 0
+        checkedBorderColor: root.deck2Accent
+        checkedFillColor: root.deck2Accent
         fillColor: "#141312"
         height: 36
-        label: "♫+"
-        labelSize: 15
-        textColor: root.deck2Accent
+        label: ""
         width: 52
         x: Math.round(root.columnRight - width / 2)
         y: root.samplerTop
 
-        onClicked: root.quickLoadRequested(root.groups[1])
+        onClicked: headphoneControl2.parameter = headphoneControl2.value > 0 ? 0 : 1
+
+        Canvas {
+            id: cueListenGlyph2
+
+            property bool active: headphoneControl2.value > 0
+
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -3
+            height: 18
+            width: 20
+
+            onActiveChanged: requestPaint()
+
+            onPaint: {
+                const ctx = getContext("2d");
+                ctx.clearRect(0, 0, width, height);
+                const glyphColor = cueListenGlyph2.active ? "#081013" : root.deck2Accent;
+                ctx.strokeStyle = glyphColor;
+                ctx.lineCap = "round";
+                // Headband.
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(width / 2, height - 7, 7, Math.PI, 0, false);
+                ctx.stroke();
+                // Ear cups.
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(3.5, height - 9);
+                ctx.lineTo(3.5, height - 3);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(width - 3.5, height - 9);
+                ctx.lineTo(width - 3.5, height - 3);
+                ctx.stroke();
+            }
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -4
+            border.color: root.deck2Accent
+            border.width: 2
+            color: "transparent"
+            radius: 7
+            visible: cueListenButton2.checked
+
+            SequentialAnimation on opacity {
+                loops: Animation.Infinite
+                running: cueListenButton2.checked
+
+                NumberAnimation {
+                    duration: 650
+                    easing.type: Easing.InOutQuad
+                    from: 0.15
+                    to: 0.8
+                }
+                NumberAnimation {
+                    duration: 650
+                    easing.type: Easing.InOutQuad
+                    from: 0.8
+                    to: 0.15
+                }
+            }
+        }
+
+        Text {
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 2
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#081013"
+            font.bold: true
+            font.family: Theme.fontFamily
+            font.letterSpacing: 1.2
+            font.pixelSize: 7
+            text: "PFL"
+            visible: cueListenButton2.checked
+        }
     }
 
     // Crossfader.
@@ -665,6 +839,42 @@ Item {
             anchors.centerIn: parent
             height: 24
             width: parent.width - 62
+        }
+    }
+
+    // The Android build has no QWidget preferences dialog, so the mixer
+    // profile controls keep their ControlObject defaults. xFaderCurve
+    // defaults to the middle of 0.6..1000 (500.3), which makes the
+    // crossfader act like a switch. Use a smooth constant-power curve.
+    Mixxx.ControlProxy {
+        id: xFaderCurveControl
+
+        group: "[Mixer Profile]"
+        key: "xFaderCurve"
+    }
+
+    Mixxx.ControlProxy {
+        id: xFaderCalibrationControl
+
+        group: "[Mixer Profile]"
+        key: "xFaderCalibration"
+    }
+
+    Mixxx.ControlProxy {
+        id: xFaderModeControl
+
+        group: "[Mixer Profile]"
+        key: "xFaderMode"
+    }
+
+    Component.onCompleted: {
+        // Only replace untouched defaults, so controller values are kept.
+        if (Math.abs(xFaderCurveControl.value - 500.3) < 0.01 &&
+                Math.abs(xFaderModeControl.value) < 0.01 &&
+                Math.abs(xFaderCalibrationControl.value - 0.65) < 0.01) {
+            xFaderCurveControl.value = 1.0;
+            xFaderCalibrationControl.value = 0.5;
+            xFaderModeControl.value = 1.0;
         }
     }
 }

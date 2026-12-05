@@ -89,7 +89,9 @@ Category {
             plan.message = qsTr("Main output through: %1").arg(dev.displayName);
         } else if (presetType === "splitter") {
             // Mixxx's head split mode: left = CUE (mono), right = Master (mono)
-            let dev = k.wired || k.speaker || k.other;
+            // Wired and Bluetooth headphones both work; the phone speaker is
+            // only the fallback. Any other device can be wired in the matrix.
+            let dev = k.wired || k.bluetooth || k.speaker || k.other;
             if (!dev) {
                 plan.error = true;
                 plan.message = qsTr("The headphone output of the tablet was not found.");
@@ -97,7 +99,7 @@ Category {
             }
             plan.outputs.push({ device: dev, type: 1, channel: 0 });
             plan.headSplit = 1;
-            plan.message = qsTr("Left channel = CUE (pre-listening), right channel = Main, through: %1").arg(dev.displayName);
+            plan.message = qsTr("Left channel = CUE (pre-listening), right channel = Main, through: %1. Pick another device in the routing matrix below if you want.").arg(dev.displayName);
         } else if (presetType === "controller") {
             if (!k.usb) {
                 plan.error = true;
@@ -154,6 +156,9 @@ Category {
         let plan = presetPlan(presetType);
         root.activePreset = presetType;
         root.presetChosen = true;
+        // A preset replaces the whole routing: drop leftover matrix edits, or
+        // save() would rebuild the old cables on top of the preset.
+        router.hasChanges = false;
         root.presetMessage = plan.message;
         root.presetError = plan.error;
         // Only the form is updated here; the engine changes on save
@@ -1195,6 +1200,36 @@ Category {
                                 color: Theme.muted
                             }
                             Item { Layout.fillWidth: true }
+
+                            // Split mode is a mixer setting, not a device one:
+                            // any stereo output can carry CUE on the left and
+                            // Main on the right.
+                            Rectangle {
+                                visible: root.showAdvancedRouter
+                                width: 210
+                                height: 28
+                                radius: 6
+                                color: headSplit.value > 0 ? Theme.amber : Theme.ink800
+                                border.color: Theme.amber
+                                border.width: 1
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: qsTr("Head split: L = CUE, R = Main")
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                    color: headSplit.value > 0 ? Theme.ink900 : Theme.paper
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        headSplit.value = headSplit.value > 0 ? 0 : 1;
+                                        root.hasChanges = true;
+                                    }
+                                }
+                            }
 
                             Rectangle {
                                 width: 150

@@ -11,10 +11,17 @@ Rectangle {
     property string label: ""
     property int labelSize: 9
     property bool momentary: false
+    // Momentary play: hold the key to play, release to stop, while a quick tap
+    // still toggles play/pause.
+    property bool holdPreview: false
     property color ringColor: Theme.hair2
     property bool toggle: false
     required property string group
     required property string key
+
+    property bool holdFired: false
+    property bool holdStartedPlay: false
+    property bool wasOnBeforePress: false
 
     readonly property bool on: control.parameter > 0
 
@@ -38,12 +45,14 @@ Rectangle {
             id: glyph
 
             anchors.horizontalCenter: parent.horizontalCenter
-            height: 14
-            width: 14
+            height: Math.max(14, Math.round(root.height * 0.5))
+            width: height
 
             onPaint: {
                 const ctx = getContext("2d");
                 ctx.clearRect(0, 0, width, height);
+                ctx.save();
+                ctx.scale(width / 14, height / 14);
                 ctx.fillStyle = root.on ? "#F2A63B" : "#F1ECE3";
                 if (root.on) {
                     ctx.fillRect(2, 1, 4, 12);
@@ -56,6 +65,7 @@ Rectangle {
                     ctx.closePath();
                     ctx.fill();
                 }
+                ctx.restore();
             }
         }
 
@@ -67,6 +77,21 @@ Rectangle {
             font.letterSpacing: 1
             font.pixelSize: root.labelSize
             text: root.label
+            visible: root.label !== ""
+        }
+    }
+
+    Timer {
+        id: holdTimer
+
+        interval: 100
+
+        onTriggered: {
+            root.holdFired = true;
+            if (!root.wasOnBeforePress) {
+                control.parameter = 1;
+                root.holdStartedPlay = true;
+            }
         }
     }
 
@@ -78,18 +103,37 @@ Rectangle {
             // new state is derived from the current one.
             // Read the control itself: the `on` property is a binding and can
             // still hold the previous state inside this handler.
-            if (!root.momentary) {
+            if (!root.momentary && !root.holdPreview) {
                 control.parameter = control.parameter > 0 ? 0 : 1;
             }
         }
         onPressed: {
             if (root.momentary) {
                 control.parameter = 1;
+                return;
+            }
+            if (root.holdPreview) {
+                root.holdFired = false;
+                root.holdStartedPlay = false;
+                root.wasOnBeforePress = control.parameter > 0;
+                holdTimer.start();
             }
         }
         onReleased: {
             if (root.momentary) {
                 control.parameter = 0;
+                return;
+            }
+            if (root.holdPreview) {
+                holdTimer.stop();
+                if (root.holdFired) {
+                    if (root.holdStartedPlay) {
+                        control.parameter = 0;
+                    }
+                } else {
+                    control.parameter = root.wasOnBeforePress ? 0 : 1;
+                }
+                root.holdFired = false;
             }
         }
     }

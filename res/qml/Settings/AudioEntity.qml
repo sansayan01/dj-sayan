@@ -124,6 +124,22 @@ Item {
                             counted = channel.visible;
                         }
 
+                        // Whole row is a tap target: the 15 px dot is hard to hit
+                        // with a finger, the label next to it is not.
+                        MouseArea {
+                            id: rowTapArea
+
+                            anchors.fill: parent
+                            anchors.rightMargin: node.channels.length > 2 ? 118 : 4
+                            onClicked: {
+                                if (edge.connection) {
+                                    root.disconnect(edge.connection);
+                                } else {
+                                    root.connect(edge);
+                                }
+                            }
+                        }
+
                         RowLayout {
                             id: inputLabel
 
@@ -195,7 +211,7 @@ Item {
                             color: Theme.midGray
                             height: width
                             radius: width / 2
-                            width: 15
+                            width: 18
                             z: 100
 
                             states: [
@@ -209,7 +225,7 @@ Item {
 
                                     PropertyChanges {
                                         edge.color: Theme.warningColor
-                                        edge.width: 20
+                                        edge.width: 24
                                     }
                                 },
                                 State {
@@ -226,7 +242,7 @@ Item {
 
                                     PropertyChanges {
                                         edge.color: Theme.accentColor
-                                        edge.width: 15
+                                        edge.width: 18
                                     }
                                 },
                                 State {
@@ -235,7 +251,7 @@ Item {
 
                                     PropertyChanges {
                                         edge.color: Theme.accentColor
-                                        edge.width: 15
+                                        edge.width: 18
                                     }
                                 }
                             ]
@@ -290,7 +306,12 @@ Item {
                             MouseArea {
                                 id: edgeMouseArea
 
+                                // Finger-sized target around the small dot
                                 anchors.fill: parent
+                                anchors.leftMargin: -10
+                                anchors.rightMargin: -10
+                                anchors.topMargin: -10
+                                anchors.bottomMargin: -10
                                 hoverEnabled: edge.connection != null && edge.connection.visible
 
                                 onEntered: {
@@ -303,11 +324,11 @@ Item {
                                         edge.connection.flags &= ~AudioConnection.Flags.AboutToDelete;
                                     }
                                 }
-                                onPressed: {
-                                    if (edge.connection && edge.connection.flags & AudioConnection.Flags.AboutToDelete) {
+                                onClicked: {
+                                    if (edge.connection) {
                                         root.disconnect(edge.connection);
-                                    } else if (edge.connection == null) {
-                                        root.connect(parent);
+                                    } else {
+                                        root.connect(edge);
                                     }
                                 }
                             }

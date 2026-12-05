@@ -41,6 +41,50 @@ Item {
     }
     onHiddenTopBarItemsChanged: root.leaveHiddenView()
     Component.onCompleted: root.leaveHiddenView()
+
+    // Audio routing made of a single headphones output (the "DJ splitter
+    // cable" profile: left = cue, right = main) used to be replaced at startup
+    // by the bare speaker default, because Android picks a fallback device
+    // before the saved devices are validated. Persist the live routing once the
+    // engine runs, so the next launch starts from the same setup.
+    readonly property bool hasHeadphonesOutput: {
+        for (let i = 0; i < audioOutputDevices.length; i++) {
+            const connections = audioOutputDevices[i].connections(Mixxx.SoundManager);
+            if (!connections) {
+                continue;
+            }
+            for (let j = 0; j < connections.length; j++) {
+                if (connections[j].type === 1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    readonly property var audioOutputDevices: {
+        const api = Mixxx.SoundManager.getAPI();
+        return api ? Mixxx.SoundManager.availableOutputDevices(api) : [];
+    }
+    function persistHeadphonesRouting() {
+        if (!root.hasHeadphonesOutput) {
+            return;
+        }
+        try {
+            // Reload first: the proxy keeps its own copy of the config, and
+            // commit() applies that copy.
+            Mixxx.SoundManager.reload();
+            Mixxx.SoundManager.commit();
+        } catch (error) {
+            console.error("Unable to persist the headphones audio routing:", error);
+        }
+    }
+
+    Timer {
+        interval: 6000
+        repeat: false
+        running: true
+        onTriggered: root.persistHeadphonesRouting()
+    }
     // Library browsing is exclusively handled by the modal track drawer.
     readonly property bool maximizeLibrary: false
     readonly property int numDecks: 4
@@ -344,58 +388,6 @@ Item {
                                 visible: root.topBarItemShown("ctl")
                             }
                         }
-                    }
-
-                    Skin.Button {
-                        id: quickLoadD1Button
-                        visible: root.topBarItemShown("load1")
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: 62
-                        font.bold: true
-                        font.pixelSize: 12
-                        text: qsTr("LOAD %1").arg(1)
-                        onClicked: root.openQuickLoad("[Channel1]")
-                    }
-
-                    Skin.Button {
-                        id: quickLoadD2Button
-                        visible: root.topBarItemShown("load2")
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: 62
-                        font.bold: true
-                        font.pixelSize: 12
-                        text: qsTr("LOAD %1").arg(2)
-                        onClicked: root.openQuickLoad("[Channel2]")
-                    }
-
-                    Skin.Button {
-                        id: showEffectsButton
-                        visible: root.topBarItemShown("fx")
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: 42
-
-                        checkable: true
-                        checked: fxOverlay.visible
-                        armedFilled: true
-                        text: "FX"
-                        font.bold: true
-                        font.pixelSize: 12
-                        onClicked: root.toggleOverlay(fxOverlay)
-                    }
-
-                    Skin.Button {
-                        id: showSamplersButton
-                        visible: root.topBarItemShown("smpl")
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: 54
-
-                        checkable: true
-                        checked: samplerOverlay.visible
-                        armedFilled: true
-                        text: "SMPL"
-                        font.bold: true
-                        font.pixelSize: 12
-                        onClicked: root.toggleOverlay(samplerOverlay)
                     }
 
                     Skin.Button {

@@ -51,6 +51,13 @@ Item {
     }
 
     Mixxx.ControlProxy {
+        id: previewControl
+
+        group: root.group
+        key: "hotcue_" + root.hotcue + "_activate_preview"
+    }
+
+    Mixxx.ControlProxy {
         id: setControl
 
         group: root.group
@@ -84,7 +91,7 @@ Item {
             color: root.isSet ? "#080808" : (root.clearMode ? "#6F6F6F" : root.accentColor)
             font.bold: true
             font.family: Theme.fontFamily
-            font.pixelSize: root.isSet ? 9 : 11
+            font.pixelSize: root.isSet ? 11 : 12
             opacity: root.clearMode && root.isSet ? 0.45 : 1.0
             text: root.isSet ? root.cueText() : root.hotcue
             width: parent.width - 4
@@ -120,6 +127,28 @@ Item {
         }
     }
 
+    Timer {
+        id: holdTimer
+
+        interval: 100
+
+        onTriggered: {
+            tapHandler.longPressedFlag = true;
+            if (root.clearMode) {
+                if (enabledControl.value > 0) {
+                    clearControl.parameter = 1;
+                    clearControl.parameter = 0;
+                }
+                return;
+            }
+            // Hold a set hotcue to play it while held; releasing stops and
+            // returns to the cue point, like a preview button.
+            if (enabledControl.value > 0) {
+                previewControl.parameter = 1;
+            }
+        }
+    }
+
     TapHandler {
         id: tapHandler
 
@@ -131,17 +160,21 @@ Item {
         onPressedChanged: {
             if (tapHandler.pressed) {
                 longPressedFlag = false;
-            }
-        }
-        onLongPressed: {
-            longPressedFlag = true;
-            if (enabledControl.value > 0) {
-                clearControl.parameter = 1;
-                clearControl.parameter = 0;
+                holdTimer.start();
+            } else {
+                holdTimer.stop();
+                if (tapHandler.longPressedFlag) {
+                    if (!root.clearMode && enabledControl.value > 0) {
+                        previewControl.parameter = 0;
+                    }
+                    // Keep the flag until onTapped so a trailing tapped()
+                    // signal cannot re-trigger the cue after a hold.
+                }
             }
         }
         onTapped: {
             if (longPressedFlag) {
+                longPressedFlag = false;
                 return;
             }
             // Pulse the trigger: setParameter() never toggles a push button,

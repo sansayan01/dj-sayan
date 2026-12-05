@@ -18,9 +18,14 @@ Rectangle {
     property int labelSize: 11
     property int subSize: 10
     property real labelSpacing: 1.2
+    // When enabled, a long press fires held() instead of clicked(), so a key
+    // can carry a second, hold-only action.
+    property bool holdable: false
     readonly property bool isPressed: tapHandler.pressed
 
     signal clicked
+    signal held
+    signal holdReleased
     signal pressed
     signal released
 
@@ -54,19 +59,48 @@ Rectangle {
         }
     }
 
+    Timer {
+        id: holdTimer
+
+        interval: 100
+
+        onTriggered: {
+            tapHandler.longPressedFlag = true;
+            root.held();
+        }
+    }
+
     TapHandler {
         id: tapHandler
+
+        property bool longPressedFlag: false
 
         acceptedButtons: Qt.LeftButton
         gesturePolicy: TapHandler.ReleaseWithinBounds
 
         onPressedChanged: {
             if (tapHandler.pressed) {
+                tapHandler.longPressedFlag = false;
+                if (root.holdable) {
+                    holdTimer.start();
+                }
                 root.pressed();
             } else {
+                if (root.holdable) {
+                    holdTimer.stop();
+                    if (tapHandler.longPressedFlag) {
+                        root.holdReleased();
+                    }
+                }
                 root.released();
             }
         }
-        onTapped: root.clicked()
+        onTapped: {
+            if (tapHandler.longPressedFlag) {
+                tapHandler.longPressedFlag = false;
+                return;
+            }
+            root.clicked();
+        }
     }
 }
